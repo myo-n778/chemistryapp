@@ -10,9 +10,13 @@ export function InorganicLearningSelector({ reactions, onSelectSettings, onBack 
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const units = getInorganicUnits(reactions);
   const [mode, setMode] = useState<InorganicLearningMode>('unit-sequential');
-  const [unitId, setUnitId] = useState(() => units.find(u => u.reactions.length)?.id ?? '');
+  // The data can arrive after this selector mounts, including on cache hits.
+  // Store only the user's choice. Derive the initial unit from the current data.
+  const [chosenUnit, setChosenUnit] = useState('');
   const [count, setCount] = useState<number | null>(10);
-  const selected = units.find(u => u.id === unitId);
+  const selected = units.find(u => u.id === chosenUnit && u.reactions.length)
+    ?? units.find(u => u.reactions.length);
+  const unitId = selected?.id;
   const total = mode === 'global-shuffle' ? Math.min(count ?? reactions.length, reactions.length) : selected?.reactions.length ?? 0;
   return <section className="inorganic-learning-selector">
     <div className="learning-mode-list" role="group" aria-label="出題の進め方">
@@ -28,7 +32,7 @@ export function InorganicLearningSelector({ reactions, onSelectSettings, onBack 
       {[10,20,null].map(n => <button key={n ?? 'all'} aria-pressed={count === n} onClick={() => setCount(n)}>{n === null ? '全問' : `${n}問`}</button>)}
     </fieldset> : <>
       <div className="learning-unit-list" role="group" aria-label="単元">
-        {units.map((u, index) => <button key={u.id} disabled={!u.reactions.length} aria-pressed={unitId === u.id} onClick={() => setUnitId(u.id)}>
+        {units.map((u, index) => <button key={u.id} disabled={!u.reactions.length} aria-pressed={unitId === u.id} onClick={() => setChosenUnit(u.id)}>
           <strong>{index + 1}. {u.title}</strong><span>{u.description}</span>
           <span>{u.reactions.length ? `${u.reactions.length}問` : 'この出題タイプの問題はありません'}</span>
         </button>)}

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { ThemeControl } from './ThemeControl';
 import './TextSizeControl.css';
 
 const sizes = [
@@ -42,9 +43,10 @@ export function TextSizeControl() {
   }, []);
 
   return (
-    <div ref={barRef} className="text-size-bar" role="group" aria-label="文字の大きさ">
+    <div ref={barRef} className="text-size-bar" onKeyDown={event => event.stopPropagation()}>
+      <ThemeControl />
       <span className="text-size-label">文字サイズ</span>
-      <div className="text-size-options">
+      <div className="text-size-options" role="group" aria-label="文字の大きさ">
         {sizes.map(size => (
           <button key={size.id} type="button" aria-pressed={selected === size.id}
             onClick={() => setSelected(size.id)}>{size.label}</button>

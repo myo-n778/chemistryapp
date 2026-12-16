@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useLayoutEffect, useMemo, useCallback } from 'react';
 import { Quiz } from './components/Quiz';
 import { ModeSelector, QuizMode } from './components/ModeSelector';
 import { CategorySelector, Category } from './components/CategorySelector';
@@ -40,7 +40,11 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
   const [selectedMode, setSelectedMode] = useState<QuizMode | null>(null);
   const [quizSettings, setQuizSettings] = useState<QuizSettings | null>(null);
-  useEffect(() => { if (quizSettings?.learningMode) window.scrollTo(0, 0); }, [quizSettings]);
+  // A long menu or a scrolled range must not obscure the next screen's header.
+  // Changing the palette or text size in place should keep the current position.
+  useLayoutEffect(() => {
+    if (quizSettings?.learningMode || document.documentElement.dataset.theme) window.scrollTo(0, 0);
+  }, [activeUser, selectedCategory, selectedMode, quizSettings]);
   const [compounds, setCompounds] = useState<Compound[]>([]);
   const [reactions, setReactions] = useState<number>(0); // モード④⑤用のreactions数
   const [experiments, setExperiments] = useState<ExperimentCSVRow[]>([]); // モード⑥用のexperiments
@@ -594,4 +598,3 @@ function App() {
 }
 
 export default App;
-

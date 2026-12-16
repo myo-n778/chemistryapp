@@ -92,7 +92,7 @@ export const StructureViewer: React.FC<StructureViewerProps> = ({
           const base = atom.element.replace(/[⁺⁻]/g, '');
           const color = colors[base] ?? colors.H;
           return (
-            <g key={atom.id}>
+            <g key={atom.id} data-atom={base}>
               <circle cx={atom.x} cy={atom.y} r={radius(atom.element)}
                 fill={color} stroke={color} strokeWidth={2} />
               <text x={atom.x} y={atom.y} textAnchor="middle" dominantBaseline="central"

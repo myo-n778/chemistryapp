@@ -1,0 +1,436 @@
+/* A common header for modes that put the progress in different parts of
+   the DOM. Preserve the score and question counters from the running quiz. */
+html[data-theme] .App .quiz-container {
+  width: min(1080px, var(--width));
+  padding: clamp(16px, 3.1vw, 32px) 0 50px;
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--ui-font);
+  background: transparent;
+  min-width: 0;
+}
+html[data-theme] .quiz-header {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(12px, 1.7vw, 22px) 8px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: 100%;
+}
+html[data-theme] .quiz-header :is(.quiz-header-right, .reaction-progress-inline) { display: contents; }
+html[data-theme] .App .quiz-header h1 {
+  font: 750 clamp(20px, min(6.8vw, 1.92rem), 40px)/1.22 var(--ui-font);
+  color: var(--head);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin: 0;
+  grid-area: 1/1;
+}
+html[data-theme] .quiz-header-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: clamp(6px, 1.5vw, 12px);
+  grid-area: 1/2;
+}
+html[data-theme] .App .quiz-header-buttons :is(.back-button, .reset-button) {
+  min-height: 44px;
+  padding: .35em .85em;
+  font: 500 clamp(15px, min(3.7vw, 1rem), 22px)/1.2 var(--ui-font);
+  letter-spacing: .01em;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  box-shadow: none;
+}
+html[data-theme] .quiz-header-right > .score-text {
+  grid-area: 2/1;
+  display: block;
+  text-align: left;
+  max-width: 100%;
+  min-width: 0;
+  text-shadow: none;
+}
+html[data-theme] .quiz-header:not(:has(.reaction-progress-inline)) .score-text { grid-column: 1 / -1; }
+html[data-theme] .quiz-header .score-display {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 4px clamp(9px, 2.3vw, 22px);
+  align-items: baseline;
+  justify-content: flex-start;
+  text-shadow: none;
+  animation: none;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme] .App .quiz-header .score-display > *,
+html[data-theme] .App .quiz-container .progress-text {
+  color: var(--muted);
+  font: 550 clamp(13px, .85rem, 21px)/1.35 var(--ui-font);
+  text-shadow: none;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+html[data-theme] .App .quiz-header .score-display .score-text {
+  color: var(--accent);
+  font-weight: 750;
+  font-size: clamp(14px, .95rem, 23px);
+}
+html[data-theme] .App .quiz-container .progress-text {
+  color: var(--ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme] .App .quiz-header .progress-text-wrapper { grid-area: 2/2; justify-content: end; margin: 0; }
+html[data-theme] .App .quiz-container :is(.progress-bar-mini, .progress-bar) {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+  height: clamp(7px, 1.5vw, 10px);
+  background: var(--subtle);
+  border-radius: 9px;
+  box-shadow: none;
+}
+html[data-theme] .quiz-container :is(.progress-fill, .progress-fill-mini) {
+  background: var(--accent);
+  height: 100%;
+  border-radius: 9px;
+  box-shadow: none;
+}
+html[data-theme] .quiz-container .quiz-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: right;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+html[data-theme] .quiz-progress .progress-text { grid-row: 1; }
+html[data-theme] .quiz-header:has(.progress-bar-mini) + .progress-bar { display: none; }
+html[data-theme] .App .quiz-container :is(.next-button-mobile, .next-button-inline, .next-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  text-shadow: none;
+  border: 1px solid var(--accent);
+  min-width: 88px;
+  min-height: 56px;
+  border-radius: var(--r);
+  font-weight: 750;
+  font-size: clamp(16px, .95rem, 23px);
+  line-height: 1.3;
+  padding: 10px 16px;
+  transform: none;
+}
+html[data-theme] .App .quiz-container :is(.next-button-mobile, .next-button-inline, .next-button):focus-visible {
+  outline: 3px solid var(--focus);
+}
+html[data-theme] .App .quiz-container > :is(div,p)[style*="color"] { color: var(--ink) !important; }
+
+/* Study material */
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  box-shadow: none;
+  padding: 0;
+  margin: clamp(20px, 4.4vw, 42px) auto 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+html[data-theme] .App :is(.question-header, .question-section, .question-area, .reaction-question-line) {
+  margin: 0 auto;
+  max-width: 100%;
+  width: 100%;
+  text-align: center;
+  color: var(--ink);
+}
+html[data-theme] .App .reaction-question-line {
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 10px 15px;
+}
+html[data-theme] .App :is(.question-title, .question-text-inline) {
+  color: var(--ink);
+  font: 700 clamp(20px, min(4.62vw, 1.5rem), 36px)/1.28 Georgia, "Times New Roman", var(--ui-font);
+  letter-spacing: -.012em;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+html[data-theme] .App :is(.question-section .question-text-inline, .question-area .question-title) {
+  font-family: var(--ui-font);
+  font-size: clamp(18px, 1.14rem, 28px);
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-align: left;
+}
+html[data-theme] .App .question-area .question-title { text-align: center; }
+html[data-theme] .App .question-context { color: var(--muted); text-align: left; }
+html[data-theme] .App .question-name-area,
+html[data-theme] .App .question-name-area h2 {
+  font: 700 clamp(21px, 1.45rem, 35px)/1.4 var(--ui-font);
+  margin: 0 0 10px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+html[data-theme] .App .result-action-inline { flex-wrap: wrap; }
+html[data-theme] .App .question-text button, html[data-theme] .App .show-names-button {
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--edge) !important;
+  font: 550 clamp(14px, .78rem, 19px)/1.4 var(--ui-font);
+  padding: .55em .82em !important;
+  border-radius: var(--r);
+  min-height: 44px;
+  cursor: pointer;
+}
+html[data-theme] .App .show-names-button.active {
+  color: var(--on-accent) !important;
+  background: var(--accent) !important;
+}
+html[data-theme] .App :is(.reaction-description-area p, .reactant-block .label,
+    .product-block .label, .reagent-box, .option-compound-name-hint) {
+  color: var(--muted);
+  font-size: clamp(15px, .89rem, 21px);
+  line-height: 1.5;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+html[data-theme] .App :is(.reagent-box, .name-box, .structure-placeholder, .question-text .blank) {
+  color: var(--ink);
+  background: var(--soft);
+  border-color: var(--line);
+  box-shadow: none;
+}
+html[data-theme] .App :is(.reaction-arrow, .placeholder) { color: var(--accent); }
+html[data-theme] .App .question-text .blank { border-color: var(--accent); }
+html[data-theme] .App .compound-type-mobile-layout { display: block; }
+html[data-theme] .App .compound-type-mobile-layout .structure-viewer-wrapper { width: 100%; max-width: none; }
+/* Keep all element colours and the actual bond geometry. Oxygen is white,
+   so outline it on light paper. Colour the polymer brackets and n as well. */
+html[data-theme="white"] .structure-viewer :is(line, path) { stroke: #142120; }
+html[data-theme="white"] .structure-viewer g:not([data-atom]) text { fill: #142120; }
+html[data-theme="white"] .structure-viewer [data-atom="O"] circle { stroke: #526565; }
+html[data-theme] .App :is(.structure-container, .structure-viewer-wrapper) > .structure-viewer {
+  max-height: none;
+  margin: clamp(12px, 3.2vw, 26px) auto;
+  background-image: var(--grid, none);
+  background-position: center;
+  background-size: clamp(18px, 4.6vw, 30px) clamp(18px, 4.6vw, 30px);
+}
+html[data-theme] .App :is(.structure-container, .structure-viewer-wrapper) > .structure-viewer:not(.structure-dense) svg {
+  max-height: clamp(165px, min(47vw, 26dvh), 310px);
+}
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .option-compound-name-hint { color: inherit; margin-top: 6px; }
+
+html[data-theme] .App .reaction-quiz-wrapper { display: flex; }
+html[data-theme] .App .reaction-quiz-wrapper .options-container { margin-top: 0; }
+/* Answers and feedback */
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) :is(.options-container, .options-container-structure, .options-grid-compact) {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.1vw, 16px);
+  margin: clamp(16px, 3.5vw, 27px) auto 0;
+}
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) :is(.option-button, .option-button-structure, .option-button-compact) {
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow: none;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--r);
+  padding: clamp(13px, 2.9vw, 20px) clamp(16px, 4vw, 28px);
+  width: 100%;
+  height: auto;
+  min-height: clamp(54px, 11.6vw, 76px);
+  opacity: 1;
+  font: 600 clamp(17px, 1.06rem, 25px)/1.45 var(--ui-font);
+  text-shadow: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  animation: none;
+  transition: border-color .12s ease, background-color .12s ease;
+  transform: none;
+}
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .option-button-structure { padding: 10px; font-size: .9rem; }
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .option-text-small { color: inherit; font-size: .9em; }
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .option-button-structure:has(.result-icon) { padding-top: 30px; }
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) :is(.result-icon, .result-icon-small) {
+  color: inherit; font-size: 1.12em; font-weight: 800; margin-inline-start: .5em; text-shadow: none;
+}
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .option-button-structure .result-icon { top: 4px; right: 10px; }
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) button:is(.incorrect, .correct) {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) button.correct { background: var(--positive-bg); color: var(--positive); }
+html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) button.incorrect { background: var(--negative-bg); color: var(--negative); }
+html[data-theme] .App :is(.result-correct, .correct-message-inline, .correct-status) { color: var(--positive); }
+html[data-theme] .App :is(.result-incorrect, .incorrect-message-inline, .incorrect-status) { color: var(--negative); }
+html[data-theme] .App .result-status { padding: 0; background: transparent; line-height: 1.3; }
+html[data-theme] .App :is(.result-correct, .result-incorrect, .result-status *) { text-shadow: none; }
+html[data-theme] .App .result-status * { color: inherit; }
+
+/* Explanation, questions, personal notes */
+html[data-theme] :is(.quiz-content, .reaction-quiz-wrapper) .learning-point {
+  background: var(--soft) !important;
+  color: var(--ink);
+  border-color: var(--subtle) !important;
+}
+html[data-theme] :is(.quiz-content, .reaction-quiz-wrapper) .learning-point strong { color: var(--accent); }
+html[data-theme] .App :is(.inorganic-explanation-panel, .explanation-section, .ai-tutor) {
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: none;
+  min-width: 0;
+}
+html[data-theme] .App .inorganic-explanation-panel { padding: clamp(10px, 2vw, 19px); margin-top: 16px; }
+html[data-theme] .App .inorganic-explanation-panel .explanation-section {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+html[data-theme] .App .inorganic-explanation-panel .explanation-section:not(:last-child) { border-bottom: 1px solid var(--line); }
+html[data-theme] .App :is(.explanation-content, .explanation-content-inline, .explanation-text, .summary-card-content,
+    .result-explanation, .explanation-section-title) { color: var(--ink); text-shadow: none; }
+html[data-theme] .App .summary-card { background: var(--paper); box-shadow: none; border-color: var(--blue); }
+html[data-theme] .App .summary-products { border-color: var(--accent); }
+html[data-theme] .App .summary-card-label { color: var(--muted); }
+html[data-theme] .App :is(.ai-tutor, .inorganic-explanation-panel) :is(button, textarea, summary) {
+  color: var(--ink);
+  border-color: var(--edge);
+  background: var(--paper);
+  border-radius: 7px;
+  min-height: 44px;
+}
+html[data-theme] .App .ai-tutor { border-color: var(--edge); }
+html[data-theme] .App .ai-tutor .ai-tutor-toggle { color: var(--accent); background: transparent; }
+html[data-theme] .App .ai-tutor :is(.ai-tutor-count, .ai-tutor-hint, .ai-tutor-preview) {
+  color: var(--muted);
+}
+html[data-theme] .App .ai-tutor textarea::placeholder { color: var(--muted); }
+html[data-theme] .App .ai-tutor :is(.ai-tutor-request, strong) { color: var(--accent); }
+html[data-theme] .App .ai-tutor .ai-tutor-reply { border-color: var(--line); }
+html[data-theme] .App .ai-tutor .ai-tutor-error { border-color: var(--negative); color: var(--negative); }
+
+/* Results */
+html[data-theme] .App .quiz-summary-card .score-display {
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  text-shadow: none;
+}
+html[data-theme] .App .quiz-summary-card .score-display > * { color: var(--muted); text-shadow: none; }
+html[data-theme] .App .quiz-summary-card .score-display .score-text {
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+html[data-theme] .App .quiz-summary-overlay { background: #051322ac; }
+html[data-theme] .App .quiz-summary-card {
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: var(--r);
+  box-shadow: 0 12px 54px #05132242;
+  border: 1px solid var(--line);
+  width: min(100%, 680px);
+}
+html[data-theme] .App .quiz-summary-card :is(h2, .summary-score-large, .summary-message, .ranking-title,
+    .ranking-rank, .ranking-score, .ranking-count, .ranking-date, .summary-message-normal, .summary-message-en,
+    .summary-message-rankin, .summary-button) {
+  color: var(--ink);
+  text-shadow: none;
+  font-family: var(--ui-font);
+  box-shadow: none;
+}
+html[data-theme] .App .quiz-summary-card :is(.summary-score-large, .summary-ranking) {
+  background: var(--soft);
+  border-color: var(--line);
+}
+html[data-theme] .App .quiz-summary-card :is(.ranking-row, .ranking-title) { border-color: var(--line); }
+html[data-theme] .App .quiz-summary-card :is(.ranking-new, .ranking-new-badge) {
+  background: var(--selected); color: var(--accent); border-color: var(--accent); text-shadow: none;
+}
+html[data-theme] .App .quiz-summary-card :is(.summary-score-large, .ranking-score, .summary-message-rankin) {
+  color: var(--accent);
+}
+html[data-theme] .App .quiz-summary-card :is(.ranking-date, .summary-message-en) { color: var(--muted); }
+html[data-theme] .App .quiz-summary-card .summary-button {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  min-height: 44px;
+  white-space: normal;
+  transform: none;
+}
+html[data-theme] .App .quiz-summary-card .summary-button.next {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+@media (hover: hover) {
+  html[data-theme] .App .quiz-container :is(:is(.quiz-content, .reaction-quiz-wrapper) button, :is(.quiz-content, .reaction-quiz-wrapper) summary, .quiz-header button,
+      .quiz-summary-card button):hover:not(:disabled) {
+    color: var(--accent);
+    background: var(--selected);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+    transform: none;
+  }
+}
+@media (max-width: 767px) {
+  html[data-theme] .App .quiz-container { width: calc(100% - 2 * var(--gutter)); }
+  html[data-theme] .App .quiz-header h1 { font-size: clamp(20px, min(7.1vw, 1.92rem), 42px); }
+  html[data-theme] .App .quiz-header:not(:has(.reaction-progress-inline)) h1 {
+    font-size: clamp(19px, .99rem, 24px);
+    letter-spacing: -.01em;
+  }
+  html[data-theme] .App .quiz-header:has(.result-status) .quiz-header-buttons { grid-area: 2/1/3/-1; }
+  html[data-theme] .App .quiz-header:has(.result-status) h1 { grid-column: 1/-1; }
+  html[data-theme] .App .quiz-header:has(.result-status) .quiz-header-right > .score-text { grid-row: 3; }
+  html[data-theme] .App .quiz-header:has(.result-status) .result-status { margin-right: auto; }
+  html[data-theme] .quiz-header .score-display { gap: 4px 10px; }
+  html[data-theme] .App .quiz-header .score-display > *, html[data-theme] .App .quiz-container .progress-text {
+    font-size: clamp(12px, min(3.36vw, .82rem), 19px);
+  }
+  html[data-theme] .App .quiz-header .score-display .score-text { font-size: clamp(13px, min(3.65vw, .9rem), 21px); }
+  html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) :is(.options-container, .options-container-structure, .options-grid-compact) {
+    width: 100% !important;
+    gap: clamp(9px, 2.3vw, 15px) !important;
+    margin-block: 16px 0 !important;
+  }
+  html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .options-container { grid-template-columns: minmax(0, 1fr) !important; }
+  html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .options-grid-compact { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .option-button-compact { padding: 9px; }
+}
+@media (min-width: 369px) and (max-width: 767px) {
+  /* Let the score share the middle track with the buttons in the previous
+     row. The progress label then measures only the width it really needs. */
+  html[data-theme] .quiz-header:has(.reaction-progress-inline) {
+    grid-template-columns: minmax(0, 1fr) clamp(52px, 14.6vw, 84px) auto;
+  }
+  html[data-theme] .quiz-header:has(.reaction-progress-inline) .quiz-header-buttons { grid-column: 2/-1; }
+  html[data-theme] .quiz-header:has(.reaction-progress-inline) .quiz-header-right > .score-text { grid-column: 1/3; }
+  html[data-theme] .App .quiz-header .progress-text-wrapper { grid-column: 3; }
+}
+@media (max-width: 510px) {
+  html[data-theme] .App .quiz-header-buttons :is(.back-button, .reset-button) { padding: 6px 10px; }
+  html[data-theme] .App .quiz-header .score-display { column-gap: 7px; }
+  html[data-theme] .App .quiz-header .score-display > * { font-size: clamp(12px, 3.2vw, 15px); }
+  html[data-theme] .App .quiz-header .progress-text-wrapper:has(button) { flex-direction: column; align-items: flex-end; }
+  html[data-theme] .App .quiz-container .question-text-inline { font-size: clamp(17px, min(4.8vw, 1.2rem), 26px); }
+  html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .option-button { font-size: clamp(17px, .99rem, 24px); }
+}
+@media (max-width: 368px) {
+  html[data-theme] .App .quiz-header-buttons :is(.back-button, .reset-button) { padding: 5px 8px; }
+  html[data-theme] .App :is(.quiz-content, .reaction-quiz-wrapper) .options-grid-compact { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .App .quiz-container * { animation: none; transition: none; }
+}

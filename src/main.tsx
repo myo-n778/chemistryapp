@@ -2,6 +2,9 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import { TextSizeControl } from './components/TextSizeControl'
+import './styles/themes.css'
+import './styles/theme-learning.css'
+import './styles/theme-quiz.css'
 
 // エラーハンドリングの改善
 const rootElement = document.getElementById('root');
@@ -33,4 +36,3 @@ if (!rootElement) {
     `;
   }
 }
-

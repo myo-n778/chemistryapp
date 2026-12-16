@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getSoundSet, setSoundSet, playTestSound, SoundSet } from '../utils/soundManager';
+import { ThemeIcon } from './ThemeIcon';
 import './SoundSelector.css';
 
 export const SoundSelector: React.FC = () => {
@@ -27,7 +28,7 @@ export const SoundSelector: React.FC = () => {
   };
 
   return (
-    <div className="sound-selector-global">
+    <div className="sound-selector-global" onKeyDown={event => event.stopPropagation()}>
       <button
         className="sound-selector-toggle"
         onClick={handleToggle}
@@ -35,6 +36,7 @@ export const SoundSelector: React.FC = () => {
         aria-expanded={isExpanded}
         aria-label={`効果音 ${soundSet === 0 ? 'OFF' : 'ON'}`}
       >
+        <ThemeIcon name="sound" />
         {soundSet === 0 ? '音 OFF' : `音 ON (${soundSet})`}
       </button>
       {isExpanded && (

@@ -1,0 +1,272 @@
+/* Account, record, mode and range views. Scope these rules so switching back
+   to Classic restores the complete original cascade, including status colours. */
+html[data-theme] .App :is(.user-manager, .mode-selector, .question-count-selector,
+    .inorganic-learning-selector, .status-panel) {
+  width: min(1040px, var(--width));
+  margin: 0 auto;
+  padding: clamp(18px, 3.4vw, 46px) 0 44px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--ui-font);
+  min-height: auto;
+  border: none;
+}
+html[data-theme] .App :is(.user-manager, .mode-selector, .question-count-selector,
+    .inorganic-learning-selector) h1 {
+  color: var(--head);
+  font-size: clamp(22px, 1.42rem, 34px);
+  font-weight: 750;
+  line-height: 1.25;
+  margin: 0;
+}
+html[data-theme] .App :is(.back-button, .back-to-category-button, .mode-selector .logout-button,
+    .user-manager button, .inorganic-learning-selector button, .status-action,
+    .mode-button, .start-index-button, .order-toggle-button, .tex-toggle-button, .reset-button) {
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow: none;
+  border-radius: var(--r);
+  min-height: 44px;
+  height: auto;
+  padding: .52em .85em;
+  font-weight: 600;
+  font-size: clamp(14px, .8rem, 19px);
+  white-space: normal;
+  line-height: 1.45;
+  transition: background-color .14s ease, border-color .14s ease;
+  transform: none;
+  text-shadow: none;
+}
+html[data-theme] .App :is(.user-create-form, .user-item, .user-stats-panel, .public-ranking-panel) {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  font-family: var(--ui-font);
+  color: var(--ink);
+  padding: clamp(12px, 1.3vw, 18px);
+  box-shadow: none;
+}
+html[data-theme] .App :is(.user-name, .user-create-form h2, .form-group label,
+    .stats-name, .stats-value, .ranking-header, .mode-title) { color: var(--ink); }
+html[data-theme] .App :is(.user-manager-description, .user-key, .user-public, .no-users,
+    .question-count-description, .learning-hint, .stats-label, .mode-subtitle,
+    .ranking-empty, .ranking-loading, .stats-loading) {
+  color: var(--muted);
+  font-size: clamp(14px, .79rem, 19px);
+  line-height: 1.55;
+}
+html[data-theme] .App :is(.user-manager-error, .ranking-error, .stats-error) {
+  background: var(--negative-bg);
+  border-color: var(--negative);
+  color: var(--negative);
+  line-height: 1.55;
+  border-radius: var(--r);
+}
+/* Old status and reload components specify fixed foregrounds inline. */
+html[data-theme] .App .status-panel p { color: var(--ink) !important; }
+html[data-theme] .App .status-panel [role="alert"] { color: var(--negative) !important; }
+html[data-theme] .App :is(.stats-error,.ranking-error) button {
+  color: var(--ink) !important;
+  background: var(--paper) !important;
+  border-color: var(--edge) !important;
+}
+
+/* Account */
+html[data-theme] .App .user-manager { max-width: 620px; padding-top: clamp(42px, 10vh, 112px); }
+html[data-theme] .App .user-manager h1 {
+  font: 700 clamp(34px, min(9.4vw, 3.1rem), 66px)/1.15 var(--display);
+  letter-spacing: -.045em;
+}
+html[data-theme] .user-manager-description { margin: 12px auto 32px; }
+html[data-theme] .App .user-create-form, html[data-theme] .App .user-item { text-align: left; }
+html[data-theme] .App .user-item { gap: 12px; }
+html[data-theme] .App .user-item .select-button { flex-shrink: 0; }
+html[data-theme] .App .user-manager .form-group input[type="text"] {
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  padding: 10px;
+  min-height: 44px;
+  background: var(--paper);
+}
+html[data-theme] .App .user-manager input::placeholder { color: var(--muted); }
+html[data-theme] .App .user-manager input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px; }
+html[data-theme] .App .user-manager .create-new-button { padding: .8em; }
+
+/* Record and ranking */
+html[data-theme] .App :is(.user-stats-panel, .public-ranking-panel) {
+  max-width: 1030px;
+  margin: 12px auto;
+}
+html[data-theme] .App .public-ranking-panel { max-height: none; background: var(--paper); }
+html[data-theme] .App :is(.stats-header, .ranking-header) { border-color: var(--line); }
+html[data-theme] .App .stats-name { overflow-wrap: anywhere; }
+html[data-theme] .App .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+html[data-theme] .App .stats-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  text-align: left;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+html[data-theme] .App .stats-value { text-align: left; margin-top: auto; font-size: clamp(16px, .94rem, 23px); overflow-wrap: anywhere; }
+html[data-theme] .App .stats-value-date { font-size: clamp(14px, .79rem, 19px); white-space: normal; }
+html[data-theme] .App .ranking-header { font-size: clamp(16px, .9rem, 22px); }
+html[data-theme] .App :is(.ranking-empty, .ranking-loading, .stats-loading) { padding: 4px; }
+html[data-theme] .App .ranking-table { min-width: max(780px, 43rem); }
+html[data-theme] .App .public-ranking-panel :is(.ranking-row, .ranking-table-header) {
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 clamp(14px, .78rem, 19px)/1.55 var(--ui-font);
+  border-color: var(--line);
+  grid-template-columns: 3em minmax(7em, 1fr) 3em 5em 6em 5em 10em;
+}
+html[data-theme] .App .public-ranking-panel .ranking-table-header {
+  background: var(--soft);
+  color: var(--muted);
+  font-weight: 650;
+}
+html[data-theme] .App .public-ranking-panel :is(.ranking-row, .ranking-table-header) > * { color: inherit; }
+html[data-theme] .App .public-ranking-panel .ranking-row:is(.rankTop1,.rankTop2,.rankTop3) .ranking-col-rank { color: var(--accent); }
+html[data-theme] .App .public-ranking-panel .ranking-row:hover { background: var(--selected); }
+
+/* Mode, order and starting point */
+html[data-theme] .App :is(.question-count-selector h1, .mode-title, .mode-subtitle) { text-shadow: none; }
+html[data-theme] .App .back-button { width: auto; }
+html[data-theme] .App .header-main-row .back-button { min-width: 72px; }
+html[data-theme] .App .mode-selector-header { gap: 12px; margin-bottom: 20px; }
+html[data-theme] .App .mode-selector h1 { font-family: var(--display); letter-spacing: -.022em; }
+html[data-theme] .App .mode-grid-container { max-height: none; overflow: visible; }
+html[data-theme] .App .mode-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: none;
+  margin-top: 20px;
+  gap: 12px;
+}
+html[data-theme] .App .mode-grid .mode-button {
+  padding: clamp(14px, 1.7vw, 22px);
+  text-align: left;
+  min-height: 86px;
+}
+html[data-theme] .App .mode-title { font-size: clamp(16px, .96rem, 23px); line-height: 1.45; margin: 0; }
+html[data-theme] .App .mode-subtitle { font-weight: 450; margin-top: .4em; }
+html[data-theme] .App .question-count-selector { max-width: 920px; }
+html[data-theme] .App .header-main-row { justify-content: space-between; gap: 10px; padding: 0; }
+html[data-theme] .App .order-toggle-container {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--soft);
+  padding: 3px;
+}
+html[data-theme] .App .order-toggle-button {
+  border: 0;
+  background: transparent;
+  padding-inline: 10px;
+  border-radius: calc(var(--r) - 3px);
+}
+html[data-theme] .App .question-count-selector .selected-quiz-mode {
+  color: var(--accent);
+  border: 0;
+  padding: .4em 0;
+  background: transparent;
+  margin: 8px auto 0;
+  font-size: clamp(17px, 1rem, 24px);
+}
+html[data-theme] .App .question-count-description { margin: 8px 0 22px; text-align: center; }
+html[data-theme] .App .question-count-selector :is(.mode-selection-container, .start-index-grid,
+    .all-modes-container-single, .range-selection-container) { gap: 10px; padding: 0; width: 100%; }
+html[data-theme] .App .mode-selection-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-bottom: 16px;
+}
+html[data-theme] .App .mode-selection-container .mode-button { padding: 10px 5px; font-size: clamp(15px, .87rem, 21px); }
+html[data-theme] .App .start-index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: auto; }
+html[data-theme] .App .start-index-button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 6px;
+  min-height: 60px;
+  font-size: clamp(16px, .9rem, 22px);
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme] .App .range-history {
+  color: var(--muted) !important;
+  position: static;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px .5em;
+  font-size: clamp(12px, .68rem, 16px);
+  line-height: 1.3;
+  white-space: normal;
+}
+html[data-theme] .range-history :is(.history-count, .history-date) { font-size: inherit; text-shadow: none; animation: none; }
+html[data-theme] .range-history .history-date.today { color: var(--positive); text-decoration: underline; }
+
+/* Inorganic units */
+html[data-theme] .App .inorganic-learning-selector { max-width: 1160px; }
+html[data-theme] .App .learning-mode-list { margin-bottom: 20px; }
+html[data-theme] .App .inorganic-learning-selector .learning-mode-list button { padding: .55em .28em; }
+html[data-theme] .App .learning-count { color: var(--ink); border-color: var(--line); border-radius: var(--r); }
+html[data-theme] .App .learning-unit-list button { padding: 1em; font-size: clamp(16px, .94rem, 23px); }
+html[data-theme] .App .learning-unit-list span { color: var(--muted); font-weight: 450; }
+html[data-theme] .App .learning-unit-list span:last-child { color: var(--accent); font-weight: 700; margin-top: auto; }
+html[data-theme] .App .learning-session-label { padding: 6px 12px; margin: 6px auto 0; color: var(--muted); font-size: .8rem; }
+html[data-theme] .App .learning-hint { text-align: center; margin: 18px auto; }
+html[data-theme] .App .inorganic-learning-selector .learning-start { padding: .8em; font-size: .95rem; }
+html[data-theme] .App .inorganic-learning-selector button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--selected);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+html[data-theme] .App :is(.mode-button.expanded, .order-toggle-button.active, .user-manager .create-button,
+    .user-manager .select-button, .inorganic-learning-selector .learning-start) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+@media (hover: hover) {
+  html[data-theme] .App :is(.user-manager button, .mode-selector button, .inorganic-learning-selector button,
+      .question-count-selector button, .status-action, .back-button, .reset-button, .tex-toggle-button):hover:enabled {
+    box-shadow: inset 0 0 0 1px var(--accent);
+    border-color: var(--accent);
+    background: var(--selected);
+    color: var(--accent);
+  }
+}
+@media (max-width: 840px) {
+  html[data-theme] .App .mode-selector-header { display: grid; grid-template-columns: 1fr auto; }
+  html[data-theme] .App .mode-selector-header h1 { grid-column: 1/-1; grid-row: 2; margin-top: 8px; }
+  html[data-theme] .App .mode-selector-header-left { justify-self: start; }
+  html[data-theme] .App .mode-grid { grid-template-columns: minmax(0, 1fr); }
+  html[data-theme] .App .mode-grid .mode-button { min-height: 60px; }
+}
+@media (max-width: 680px) {
+  html[data-theme] .App .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html[data-theme] .App .header-main-row h1 { order: 1; width: 100%; text-align: center; }
+  html[data-theme] .App .mode-selection-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-theme] .App .mode-selector-header { gap: 6px; }
+  html[data-theme] .App :is(.back-to-category-button, .mode-selector .logout-button, .header-main-row button) {
+    padding: 6px 8px; font-size: clamp(13px, .74rem, 16px);
+  }
+  html[data-theme] .App .learning-mode-list { grid-template-columns: .75fr 1.2fr 1.05fr; gap: 6px; }
+  html[data-theme] .App .inorganic-learning-selector .learning-mode-list button { font-size: clamp(13px, min(4.25vw, .8rem), 19px); text-wrap: balance; }
+}
+@media (max-width: 400px) {
+  html[data-theme] .App .start-index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-theme] .App .mode-selector-header { grid-template-columns: minmax(0, 1fr) auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .App .subject-art::before,
+  html[data-theme] .App :is(.mode-button, .range-selection-container, .category-button, .subject-art,
+      .subject-arrow, .subject-arrow svg, .option-button, .progress-fill, .progress-fill-mini) {
+    animation: none;
+    transition: none;
+  }
+}
