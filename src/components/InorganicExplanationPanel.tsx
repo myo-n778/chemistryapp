@@ -1,3 +1,4 @@
+import { ChoiceDisplay } from './ChoiceDisplay';
 import { LearningPoint } from './LearningPoint';
 import React from 'react';
 import { InorganicReactionNew } from '../types/inorganic';
@@ -10,7 +11,7 @@ import { colorCuesFor } from '../utils/inorganicColors';
 
 interface InorganicExplanationPanelProps {
   reaction: InorganicReactionNew;
-  correctAnswer?: string; // 未使用だが将来の拡張のため残す
+  correctAnswer?: string;
   className?: string;
   selectedAnswer?: string;
   mode?: 'a' | 'b' | 'c';
@@ -25,7 +26,7 @@ interface InorganicExplanationPanelProps {
  */
 export const InorganicExplanationPanel: React.FC<InorganicExplanationPanelProps> = ({
   reaction,
-  correctAnswer: _correctAnswer,
+  correctAnswer,
   className = '', selectedAnswer, mode = 'a',
 }) => {
   const [showEquationTeX, setShowEquationTeX] = React.useState(false);
@@ -33,82 +34,89 @@ export const InorganicExplanationPanel: React.FC<InorganicExplanationPanelProps>
   return (
     <div className={`inorganic-explanation-panel ${className}`}>
       <LearningPoint point={reaction.learning_point} reason={reaction[`${mode}_distractors`]?.find(choice => choice.text === selectedAnswer)?.reason} />
-      {/* 1. 反応式と要点を横並び */}
-      <div className="explanation-row">
-        {/* 反応式（A列） */}
-        <div className="explanation-section explanation-equation">
-          <div className="explanation-section-header-inline">
-            <h3 className="explanation-section-title">反応式</h3>
-            {reaction.equation_tex && (
-              <button
-                className="tex-toggle-button"
-                onClick={() => setShowEquationTeX(!showEquationTeX)}
-              >
-                {showEquationTeX ? '通常表示' : '化学式表示'}
-              </button>
-            )}
-            <div className="explanation-content-inline">
-              {showEquationTeX && reaction.equation_tex ? (
-                <TeXRenderer
-                  equation={reaction.equation_tex}
-                  displayMode={true}
-                />
-              ) : (
-                <RenderMaybeTeX value={reaction.equation} displayMode={true} />
+      <details className="inorganic-detail">
+        <summary>反応式・解説</summary>
+        {correctAnswer && <p><strong>正解　</strong>{mode === 'b'
+          ? <ChoiceDisplay text={correctAnswer} />
+          : <ColorAnnotatedText text={correctAnswer} cues={colorCuesFor(reaction, mode === 'a' ? 'products' : 'observations', true)} />}
+        </p>}
+        {/* 1. 反応式と要点を横並び */}
+        <div className="explanation-row">
+          {/* 反応式（A列） */}
+          <div className="explanation-section explanation-equation">
+            <div className="explanation-section-header-inline">
+              <h3 className="explanation-section-title">反応式</h3>
+              {reaction.equation_tex && (
+                <button
+                  className="tex-toggle-button"
+                  onClick={() => setShowEquationTeX(!showEquationTeX)}
+                >
+                  {showEquationTeX ? '通常表示' : '化学式表示'}
+                </button>
               )}
+              <div className="explanation-content-inline">
+                {showEquationTeX && reaction.equation_tex ? (
+                  <TeXRenderer
+                    equation={reaction.equation_tex}
+                    displayMode={true}
+                  />
+                ) : (
+                  <RenderMaybeTeX value={reaction.equation} displayMode={true} />
+                )}
+              </div>
             </div>
           </div>
+
+          {/* 2. 要点カード（G列：反応前要約、H列：生成要約） */}
+          {(reaction.reactants_summary || reaction.products_summary) && (
+            <div className="explanation-section explanation-summary">
+              <h3 className="explanation-section-title">要点</h3>
+              <div className="explanation-summary-cards">
+                {reaction.reactants_summary && (
+                  <div className="summary-card summary-reactants">
+                    <div className="summary-card-label">反応前</div>
+                    <div className="summary-card-content">
+                      <ColorAnnotatedText text={reaction.reactants_summary} cues={colorCuesFor(reaction, 'reactants', true)} />
+                    </div>
+                  </div>
+                )}
+                {reaction.products_summary && (
+                  <div className="summary-card summary-products">
+                    <div className="summary-card-label">生成</div>
+                    <div className="summary-card-content">
+                      <ColorAnnotatedText text={reaction.products_summary} cues={colorCuesFor(reaction, 'products', true)} />
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* 2. 要点カード（G列：反応前要約、H列：生成要約） */}
-        {(reaction.reactants_summary || reaction.products_summary) && (
-          <div className="explanation-section explanation-summary">
-            <h3 className="explanation-section-title">要点</h3>
-            <div className="explanation-summary-cards">
-              {reaction.reactants_summary && (
-                <div className="summary-card summary-reactants">
-                  <div className="summary-card-label">反応前</div>
-                  <div className="summary-card-content">
-                    <ColorAnnotatedText text={reaction.reactants_summary} cues={colorCuesFor(reaction, 'reactants', true)} />
-                  </div>
-                </div>
-              )}
-              {reaction.products_summary && (
-                <div className="summary-card summary-products">
-                  <div className="summary-card-label">生成</div>
-                  <div className="summary-card-content">
-                    <ColorAnnotatedText text={reaction.products_summary} cues={colorCuesFor(reaction, 'products', true)} />
-                  </div>
-                </div>
-              )}
+        {/* 3. 観察事項（E列）を視覚表現付きで表示 */}
+        {reaction.observations && (
+          <div className="explanation-section explanation-observations">
+            <div className="explanation-section-header">
+              <h3 className="explanation-section-title">観察事項</h3>
+            </div>
+            <div className="explanation-content">
+              <InorganicObservationDisplay observation={reaction.observations} colorCues={colorCuesFor(reaction, 'observations', true)} />
             </div>
           </div>
         )}
-      </div>
 
-      {/* 3. 観察事項（E列）を視覚表現付きで表示 */}
-      {reaction.observations && (
-        <div className="explanation-section explanation-observations">
-          <div className="explanation-section-header">
-            <h3 className="explanation-section-title">観察事項</h3>
+        {/* 4. 解説本文（F列） */}
+        {reaction.explanation && reaction.explanation !== reaction.learning_point && (
+          <div className="explanation-section explanation-text">
+            <div className="explanation-section-header">
+              <h3 className="explanation-section-title">解説</h3>
+            </div>
+            <div className="explanation-content">
+              <ColorAnnotatedText text={reaction.explanation} cues={['reactants', 'products', 'observations'].map(target => colorCuesFor(reaction, target as 'reactants' | 'products' | 'observations', true)).join(';')} />
+            </div>
           </div>
-          <div className="explanation-content">
-            <InorganicObservationDisplay observation={reaction.observations} colorCues={colorCuesFor(reaction, 'observations', true)} />
-          </div>
-        </div>
-      )}
-
-      {/* 4. 解説本文（F列） */}
-      {reaction.explanation && reaction.explanation !== reaction.learning_point && (
-        <div className="explanation-section explanation-text">
-          <div className="explanation-section-header">
-            <h3 className="explanation-section-title">解説</h3>
-          </div>
-          <div className="explanation-content">
-            <ColorAnnotatedText text={reaction.explanation} cues={['reactants', 'products', 'observations'].map(target => colorCuesFor(reaction, target as 'reactants' | 'products' | 'observations', true)).join(';')} />
-          </div>
-        </div>
-      )}
+        )}
+      </details>
     </div>
   );
 };

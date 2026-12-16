@@ -1,3 +1,5 @@
+import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
+import { FigureViewer } from '../FigureViewer';
 import { useAnswerFeedback } from '../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../utils/quizFeedback';
 import { AiTutorPanel } from '../ai/AiTutorPanel';
@@ -69,8 +71,6 @@ export const CompoundTypeQuiz: React.FC<CompoundTypeQuizProps> = ({ compounds, c
   const [lastQuestionId, setLastQuestionId] = useState<string | null>(null);
   const [consecutiveCount, setConsecutiveCount] = useState(0);
   const isProcessingRef = useRef(false);
-  const lastTapRef = useRef<number>(0);
-  const tapTimeoutRef = useRef<number | null>(null);
   const questionLogsRef = useRef<QuestionLog[]>([]); // セッション内の問題ログ
 
   // currentCompoundが存在しない場合の処理
@@ -389,156 +389,61 @@ export const CompoundTypeQuiz: React.FC<CompoundTypeQuizProps> = ({ compounds, c
     }
   }, [isFinished, totalAnswered, score, pointScore, category, quizSettings]);
 
-  // Enterキー、スペースキーで次に進む
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.key === 'Enter' || e.key === ' ') && showResult) {
-        e.preventDefault();
-        handleNext();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [showResult, currentIndex, compounds.length]);
-
-  // 画面全体をクリック/タップで次に進む（PCはシングルクリック、スマホはダブルタップ）
-  const handleGlobalInteraction = (e: React.MouseEvent) => {
-    if (showResult && !isProcessingRef.current) {
-      const target = e.target as HTMLElement;
-      // ボタンやインタラクティブな要素以外をクリックした場合に進む
-      if (!target.closest('button') && !target.closest('a')) {
-        // PCの場合はシングルクリックで進む
-        handleNext();
-      }
-    }
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (showResult && !isProcessingRef.current) {
-      const target = e.target as HTMLElement;
-      if (!target.closest('button') && !target.closest('a')) {
-        e.preventDefault();
-        const now = Date.now();
-        const timeSinceLastTap = now - lastTapRef.current;
-        
-        // 300ms以内に2回タップされたらダブルタップとみなす
-        if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
-          if (tapTimeoutRef.current !== null) {
-            window.clearTimeout(tapTimeoutRef.current);
-            tapTimeoutRef.current = null;
-          }
-          lastTapRef.current = 0;
-          handleNext();
-        } else {
-          // シングルタップの可能性があるので、タイムアウトを設定
-          lastTapRef.current = now;
-          if (tapTimeoutRef.current !== null) {
-            window.clearTimeout(tapTimeoutRef.current);
-          }
-          tapTimeoutRef.current = window.setTimeout(() => {
-            lastTapRef.current = 0;
-          }, 300) as unknown as number;
-        }
-      }
-    }
-  };
+  const displayRange = quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-10'
+    ? getRangeKey('batch-10', quizSettings.startIndex)
+    : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-20'
+    ? getRangeKey('batch-20', quizSettings.startIndex)
+    : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-40'
+    ? getRangeKey('batch-40', quizSettings.startIndex)
+    : getRangeKey(quizSettings?.questionCountMode || 'all', undefined, quizSettings?.allQuestionCount);
 
   return (
-    <div className="quiz-container">
-      <div className="quiz-header">
-        <h1>Organic Chemistry Drill</h1>
-        <div className="quiz-header-right">
-          <span className="score-text">{(() => {
-            const mode = `compound-type-${category}`;
-            const rangeKey = quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-10' 
-              ? getRangeKey('batch-10', quizSettings.startIndex)
-              : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-20'
-              ? getRangeKey('batch-20', quizSettings.startIndex)
-              : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-40'
-              ? getRangeKey('batch-40', quizSettings.startIndex)
-              : getRangeKey(quizSettings?.questionCountMode || 'all', undefined, quizSettings?.allQuestionCount);
-            return <ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore} showPoints={true} mode={mode} rangeKey={rangeKey} />;
-          })()}</span>
-          <div className="quiz-header-buttons">
-            <button className="back-button" onClick={onBack}>
-              return
-            </button>
-            <button className="reset-button" onClick={handleReset}>
-              reset
-            </button>
-          </div>
-          <div className="reaction-progress-inline">
-            <div className="progress-text-wrapper">
-              <span className="progress-text">問題 {currentIndex + 1} / {compounds.length}</span>
-              {showResult && (
-                <button className="next-button-mobile" onClick={handleNext}>
-                  Next
-                </button>
-              )}
-            </div>
-            <div className="progress-bar-mini">
-              <div className="progress-fill-mini" style={{ width: `${((currentIndex + 1) / compounds.length) * 100}%` }}></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <div className="quiz-container study" data-quiz="compound-type">
+      <StudyHeader title="有機化学Drill" current={currentIndex + 1} total={compounds.length}
+        onBack={onBack} onReset={handleReset}
+        score={<ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore}
+          showPoints mode={`compound-type-${category}`} rangeKey={displayRange} />} />
       {!isFinished && currentCompound && (
-        <div className="quiz-content" onClick={handleGlobalInteraction} onTouchEnd={handleTouchEnd} style={{ cursor: showResult ? 'pointer' : 'default' }}>
-          <div className="structure-container" onClick={(e) => { if (showResult && e.target === e.currentTarget) handleNext(); }}>
-            <div className="question-header">
-              <div className="question-line">
-                <div className="question-name-area">
-                  <h2>「{currentCompound.name}」</h2>
-                </div>
-              </div>
-              <div className="reaction-question-line">
-                <span className="question-text-inline">Which type is this compound?</span>
-                {showResult && (
-                  <div className="result-action-inline">
-                    <span className={selectedAnswer === correctType ? "result-correct" : "result-incorrect"}>
-                      {selectedAnswer === correctType ? "正解" : "✗ Wrong"}
-                    </span>
-                  </div>
-                )}
-              </div>
+        <StudyBoard onAdvance={showResult && !isFinished ? handleNext : undefined}>
+          <div className="question-header">
+            <div className="reaction-question-line">
+              <span className="question-text-inline">この化合物の分類は？</span>
+              <div className="question-name-area"><h2>{currentCompound.name}</h2></div>
             </div>
-            <div className="compound-type-mobile-layout">
-              <div className="structure-viewer-wrapper">
-                <StructureViewer structure={currentCompound.structure} compoundName={currentCompound.name} />
-              </div>
-              {showResult && <LearningPoint point={currentCompound.learningPoint} />}
-          {showResult && <AiTutorPanel question={{ id: currentCompound.id, mode: 'compound-type', category, prompt: `${currentCompound.name}の化合物の種類は？`, correct: correctType, selected: selectedAnswer || '', explanation: currentCompound.learningPoint,  }} />}
-              <div className="options-grid-compact">
-                {sortedTypes.map((option) => {
-                  const isSelected = selectedAnswer === option;
-                  const isCorrect = option === correctType;
-                  const showCorrect = showResult && isCorrect;
-                  const showIncorrect = showResult && isSelected && !isCorrect;
-
-                  return (
-                    <button
-                      key={option}
-                      className={`option-button-compact ${showCorrect ? 'correct' : ''} ${showIncorrect ? 'incorrect' : ''} ${isSelected ? 'selected' : ''}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleAnswer(option);
-                      }}
-                      disabled={showResult}
-                    >
-                      <span className="option-text-small">{option}</span>
-                      {showCorrect && <span className="result-icon-small">✓</span>}
-                      {showIncorrect && <span className="result-icon-small">✗</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <FigureViewer key={currentIndex} figures={[{ label: '問題の構造式', diagram: <StructureViewer structure={currentCompound.structure} /> }]} />
           </div>
-        </div>
+          <StructureViewer structure={currentCompound.structure} compoundName={currentCompound.name} />
+          <div className="options-grid-compact">
+            {sortedTypes.map((option) => {
+              const isSelected = selectedAnswer === option;
+              const isCorrect = option === correctType;
+              const showCorrect = showResult && isCorrect;
+              const showIncorrect = showResult && isSelected && !isCorrect;
+
+              return (
+                <button
+                  key={option}
+                  className={`option-button-compact ${showCorrect ? 'correct' : ''} ${showIncorrect ? 'incorrect' : ''} ${isSelected ? 'selected' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleAnswer(option);
+                  }}
+                  disabled={showResult}
+                >
+                  <span className="option-text-small">{option}</span>
+                  {showCorrect && <span className="result-icon-small">✓</span>}
+                  {showIncorrect && <span className="result-icon-small">✗</span>}
+                </button>
+              );
+            })}
+          </div>
+          {showResult && (
+            <StudyResult correct={selectedAnswer === correctType} next={handleNext}>
+              <AiTutorPanel question={{ id: currentCompound.id, mode: 'compound-type', category, prompt: `${currentCompound.name}の化合物の種類は？`, correct: correctType, selected: selectedAnswer || '', explanation: currentCompound.learningPoint,  }} />
+              <LearningPoint point={currentCompound.learningPoint} />
+            </StudyResult>
+          )}
+        </StudyBoard>
       )}
 
       {isFinished && (() => {

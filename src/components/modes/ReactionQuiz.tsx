@@ -1,3 +1,5 @@
+import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
+import { FigureViewer } from '../FigureViewer';
 import { ReactionProduct } from '../ReactionProduct';
 import { useAnswerFeedback } from '../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../utils/quizFeedback';
@@ -44,8 +46,6 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
   const [lastQuestionKey, setLastQuestionKey] = useState<string | null>(null); // 問題IDの代わりにreactionのキーを使用
   const [consecutiveCount, setConsecutiveCount] = useState(0);
   const isProcessingRef = useRef(false);
-  const lastTapRef = useRef<number>(0);
-  const tapTimeoutRef = useRef<number | null>(null);
   const questionLogsRef = useRef<QuestionLog[]>([]); // セッション内の問題ログ
 
   // モード④は常にtoを答えるため、パターンは不要
@@ -81,7 +81,6 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
     });
   }, [category, isShuffleMode, quizSettings]);
 
-  // キーボード操作のサポート
   // quizSettings.startIndexが変更された時（Next押下時）に状態をリセット
   useEffect(() => {
     if (quizSettings?.startIndex !== undefined) {
@@ -98,17 +97,6 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
       setConsecutiveCount(0);
     }
   }, [quizSettings?.startIndex]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (showResult && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        handleNext();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showResult, currentIndex, reactions.length]);
 
   const currentReaction = reactions[currentIndex];
 
@@ -391,48 +379,6 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
     questionLogsRef.current = []; // 問題ログをリセット
   };
 
-  // 画面全体をクリック/タップで次に進む（PCはシングルクリック、スマホはダブルタップ）
-  const handleContentClick = (e: React.MouseEvent) => {
-    if (showResult && !isProcessingRef.current) {
-      const target = e.target as HTMLElement;
-      // ボタンやインタラクティブな要素以外をクリックした場合に進む
-      if (!target.closest('button') && !target.closest('a')) {
-        // PCの場合はシングルクリックで進む
-        handleNext();
-      }
-    }
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (showResult && !isProcessingRef.current) {
-      const target = e.target as HTMLElement;
-      if (!target.closest('button') && !target.closest('a')) {
-        e.preventDefault();
-        const now = Date.now();
-        const timeSinceLastTap = now - lastTapRef.current;
-        
-        // 300ms以内に2回タップされたらダブルタップとみなす
-        if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
-          if (tapTimeoutRef.current !== null) {
-            window.clearTimeout(tapTimeoutRef.current);
-            tapTimeoutRef.current = null;
-          }
-          lastTapRef.current = 0;
-          handleNext();
-        } else {
-          // シングルタップの可能性があるので、タイムアウトを設定
-          lastTapRef.current = now;
-          if (tapTimeoutRef.current) {
-            clearTimeout(tapTimeoutRef.current);
-          }
-          tapTimeoutRef.current = window.setTimeout(() => {
-            lastTapRef.current = 0;
-          }, 300) as unknown as number;
-        }
-      }
-    }
-  };
-
   // 表示ロジックの分岐（Hooksの後）
   if (loading) {
     return (
@@ -481,111 +427,75 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
     );
   }
 
+  const displayRange = quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-10'
+    ? getRangeKey('batch-10', quizSettings.startIndex)
+    : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-20'
+    ? getRangeKey('batch-20', quizSettings.startIndex)
+    : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-40'
+    ? getRangeKey('batch-40', quizSettings.startIndex)
+    : getRangeKey(quizSettings?.questionCountMode || 'all', undefined, quizSettings?.allQuestionCount);
+
   return (
-    <div className="quiz-container" style={{ cursor: showResult ? 'pointer' : 'default' }} onClick={handleContentClick} onTouchEnd={handleTouchEnd}>
-      <div className="quiz-header">
-        <h1>Organic Chemistry Drill</h1>
-        <div className="quiz-header-right">
-          <span className="score-text">{(() => {
-            const mode = `reaction-${category}`;
-            const rangeKey = quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-10' 
-              ? getRangeKey('batch-10', quizSettings.startIndex)
-              : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-20'
-              ? getRangeKey('batch-20', quizSettings.startIndex)
-              : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-40'
-              ? getRangeKey('batch-40', quizSettings.startIndex)
-              : getRangeKey(quizSettings?.questionCountMode || 'all', undefined, quizSettings?.allQuestionCount);
-            return <ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore} showPoints={true} mode={mode} rangeKey={rangeKey} />;
-          })()}</span>
-          <div className="quiz-header-buttons">
-            <button className="back-button" onClick={onBack}>
-              return
-            </button>
-            <button className="reset-button" onClick={handleReset}>
-              reset
-            </button>
-          </div>
-          <div className="reaction-progress-inline">
-            <div className="progress-text-wrapper">
-              <span className="progress-text">問題 {currentIndex + 1} / {reactions.length}</span>
-              {showResult && (
-                <button className="next-button-mobile" onClick={handleNext}>
-                  Next
-                </button>
-              )}
-            </div>
-            <div className="progress-bar-mini">
-              <div className="progress-fill-mini" style={{ width: `${((currentIndex + 1) / reactions.length) * 100}%` }}></div>
-            </div>
-          </div>
-        </div>
-      </div>
-        <div className="reaction-quiz-wrapper">
-          {/* 質問文エリア - 余白を最小に */}
+    <div className="quiz-container study" data-quiz="reaction">
+      <StudyHeader title="有機化学Drill" current={currentIndex + 1} total={reactions.length}
+        onBack={onBack} onReset={handleReset}
+        score={<ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore}
+          showPoints mode={`reaction-${category}`} rangeKey={displayRange} />} />
+      <StudyBoard className="reaction-quiz-wrapper" onAdvance={showResult && !isFinished ? handleNext : undefined}>
+        <div className="question-header">
           <div className="reaction-question-line">
-            <span className="question-text-inline">
-              {currentReaction.to.endsWith('色になる') ? 'この反応でどんな変化が見られるか？' : 'この反応で、何ができるか？'}
-            </span>
-            {showResult && (
-              <div className="result-action-inline">
-                <span className={selectedAnswer === correctValue ? "result-correct" : "result-incorrect"}>
-                  {selectedAnswer === correctValue ? "正解" : "✗ Wrong"}
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* 説明文を最初から表示 */}
-          <div className="reaction-description-area">
-            {currentReaction.description ? (
-              <p><ChemicalText text={currentReaction.description} /></p>
-            ) : (
-              <p className="description-placeholder">&nbsp;</p>
-            )}
-          </div>
-
-          <div className="reaction-equation-area">
-            <div className="reactant-block">
-              <span className="label">Reactant</span>
-              <div className="name-box">{currentReaction.from}</div>
-              {fromCompound && <StructureViewer structure={fromCompound.structure} compoundName={fromCompound.name} size={200} />}
-            </div>
-
-            <div className="arrow-block">
-              <div className="reagent-box">
-                <ChemicalText text={currentReaction.reagent} />
-              </div>
-              <div className="reaction-arrow">→</div>
-            </div>
-
-            <ReactionProduct value={currentReaction.to} compound={toCompound} revealed={showResult} />
-          </div>
-
-          {showResult && <LearningPoint point={currentReaction.learningPoint} />}
-          {showResult && <AiTutorPanel question={{ id: currentReaction.questionId || `${currentReaction.from}-${currentReaction.to}-${currentReaction.reagent}`, mode: 'reaction', category, prompt: `${currentReaction.from}に${currentReaction.reagent}：何ができる？`, correct: currentReaction.to, selected: selectedAnswer || '', explanation: currentReaction.learningPoint,  }} />}
-          <div className="options-container reaction-options-grid">
-            {options.map((option) => {
-              const isSelected = selectedAnswer === option;
-              const isCorrect = option === correctValue;
-              const showCorrect = showResult && isCorrect;
-              const showIncorrect = showResult && isSelected && !isCorrect;
-
-              return (
-                <button
-                  key={option}
-                  className={`option-button ${showCorrect ? 'correct' : ''} ${showIncorrect ? 'incorrect' : ''} ${isSelected ? 'selected' : ''}`}
-                  onClick={(e) => { e.stopPropagation(); handleAnswer(option); }}
-                  disabled={showResult}
-                >
-                  <ChemicalText text={option} />
-                  {showCorrect && <span className="result-icon">✓</span>}
-                  {showIncorrect && <span className="result-icon">✗</span>}
-                </button>
-              );
-            })}
+            <span className="question-text-inline"><ChemicalText text={currentReaction.description || (currentReaction.to.endsWith('色になる') ? 'この反応でどんな変化が見られるか？' : 'この反応で、何ができるか？')} /></span>
           </div>
         </div>
+        <div className="reaction-equation-area">
+          <FigureViewer key={currentIndex} figures={[
+            ...(fromCompound ? [{ label: '反応前', diagram: <StructureViewer structure={fromCompound.structure} /> }] : []),
+            ...(showResult && (toCompound || currentReaction.to === '二酸化炭素')
+              ? [{ label: '生成物', diagram: <ReactionProduct value={currentReaction.to} compound={toCompound} revealed /> }] : []),
+          ]} />
+          <div className="reactant-block">
+            <span className="label">反応前</span>
+            <div className="name-box">{currentReaction.from}</div>
+            {fromCompound && <StructureViewer structure={fromCompound.structure} compoundName={fromCompound.name} size={200} />}
+          </div>
+
+          <div className="arrow-block">
+            <div className="reagent-box">
+              <ChemicalText text={currentReaction.reagent} />
+            </div>
+            <div className="reaction-arrow">→</div>
+          </div>
+
+          <ReactionProduct value={currentReaction.to} compound={toCompound} revealed={showResult} />
+        </div>
+        <div className="options-container reaction-options-grid">
+          {options.map((option) => {
+            const isSelected = selectedAnswer === option;
+            const isCorrect = option === correctValue;
+            const showCorrect = showResult && isCorrect;
+            const showIncorrect = showResult && isSelected && !isCorrect;
+
+            return (
+              <button
+                key={option}
+                className={`option-button ${showCorrect ? 'correct' : ''} ${showIncorrect ? 'incorrect' : ''} ${isSelected ? 'selected' : ''}`}
+                onClick={(e) => { e.stopPropagation(); handleAnswer(option); }}
+                disabled={showResult}
+              >
+                <ChemicalText text={option} />
+                {showCorrect && <span className="result-icon">✓</span>}
+                {showIncorrect && <span className="result-icon">✗</span>}
+              </button>
+            );
+          })}
+        </div>
+        {showResult && (
+          <StudyResult correct={selectedAnswer === correctValue} next={handleNext}>
+            <AiTutorPanel question={{ id: currentReaction.questionId || `${currentReaction.from}-${currentReaction.to}-${currentReaction.reagent}`, mode: 'reaction', category, prompt: `${currentReaction.from}に${currentReaction.reagent}：何ができる？`, correct: currentReaction.to, selected: selectedAnswer || '', explanation: currentReaction.learningPoint,  }} />
+            <LearningPoint point={currentReaction.learningPoint} />
+          </StudyResult>
+        )}
+      </StudyBoard>
     </div>
   );
 };
-

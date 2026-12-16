@@ -32,10 +32,14 @@ export const ScoreDisplay: React.FC<ScoreDisplayProps> = ({ score, totalAnswered
     return (
       <span className={`score-display ${isAnimating ? 'score-animating' : ''}`}>
         <span className="top-score-text">
-          TOP SCORE: {highScoreData.score.toLocaleString()}
+          <span className="score-label">TOP SCORE: </span><span className="score-short">最高 </span>
+          {highScoreData.score.toLocaleString()}
           {highScoreData.totalCount > 0 && ` (${highScoreData.correctCount}/${highScoreData.totalCount})`}
         </span>
-        <span className="score-text">SCORE: {pointScore.toLocaleString()}</span>
+        <span className="score-text">
+          <span className="score-label">SCORE: </span><span className="score-short">得点 </span>
+          {pointScore.toLocaleString()}
+        </span>
         <span className="percentage">
           (正解: {score}/{totalAnswered})
         </span>

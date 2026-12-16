@@ -1,3 +1,4 @@
+import { StudyHeader, StudyResult } from '../../StudyControls';
 import { useAnswerFeedback } from '../../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../../utils/quizFeedback';
 import { AiTutorPanel } from '../../ai/AiTutorPanel';
@@ -15,7 +16,6 @@ import { generateDistractorsForTypeC, shuffleChoices } from '../../../utils/inor
 import { InorganicExplanationPanel } from '../../InorganicExplanationPanel';
 import { TeXRenderer } from '../../TeXRenderer';
 import { ColorAnnotatedText } from '../../ColorAnnotatedText';
-import { colorCuesFor } from '../../../utils/inorganicColors';
 import { RenderMaybeTeX } from '../../RenderMaybeTeX';
 import { playCorrect, playWrong } from '../../../utils/soundManager';
 import { getActiveUser, generateUUID, saveSessionLog, saveQuestionLogsForSession, pushRecRowToSheetRec, QuestionLog, SessionLog, RecRow } from '../../../utils/sessionLogger';
@@ -59,6 +59,43 @@ const QuestionDisplay: React.FC<{ text: string; tex?: string; label?: string }> 
     </div>
   );
 };
+
+// Reuse the reaction conditions, without the instructions to identify
+// products in A. Match both source strings so future edits are preserved.
+function observationContext({ a_context: context, c_prompt: prompt }: InorganicReactionNew) {
+  if (!context || !prompt) return context;
+  return observationNotes.find(([original, question]) => original === context && question === prompt)?.[2] ?? context;
+}
+
+const observationNotes = [
+  // inorg-033
+  ['硫黄を燃焼させる。主に生じる物質を考える。',
+    '硫黄の燃焼時の炎の色はどれか。', '硫黄を燃焼させる。'],
+  // inorg-048
+  ['アンモニア水を十分に加える。銀を含む生成物を答える。',
+    '指定した試薬を十分過剰に加えたとき、沈殿はどう変化するか。', 'アンモニア水を十分に加える。'],
+  // inorg-049
+  ['アンモニア水を過剰に加える。銅を含む生成物を答える。',
+    'アンモニアを十分過剰に加えたあとの見た目はどれか。', 'アンモニア水を過剰に加える。'],
+  // inorg-065
+  ['水を含まない溶融状態で電気分解する。両極の生成物を考える。',
+    '指定した反応で発生する気体の色はどれか。', '水を含まない溶融状態で電気分解する。'],
+  // inorg-068
+  ['十分な濃度のCuSO4水溶液を不活性電極で電気分解する。開始直後に析出する物質と発生する気体を考える。',
+    'この反応で発生する気体の性質はどれか。金属の析出とは分けて考える。', '十分な濃度のCuSO4水溶液を不活性電極で電気分解する。開始直後を考える。'],
+  // inorg-073
+  ['硫酸酸性で、過マンガン酸イオンを過剰の鉄(Ⅱ)イオンと反応させる。反応で新たに生じる金属イオンに注目する。',
+    '十分な酸性でFe2+と反応するとき、過マンガン酸イオン由来の色はどう変わるか。', '硫酸酸性で、過マンガン酸イオンを過剰の鉄(Ⅱ)イオンと反応させる。'],
+  // inorg-079
+  ['二クロム酸イオンと水の平衡に塩基を加える。増えるクロムの化学種に注目する。',
+    '二クロム酸イオンを含む水溶液に塩基を加えると、どのように変化するか。', '二クロム酸イオンと水の平衡に塩基を加える。'],
+  // inorg-083
+  ['銅(Ⅱ)イオンを含む水溶液にアンモニア水を少量ずつ、最後には過剰になるまで加える。',
+    'アンモニア水を少量加えたときから、過剰に加えたあとまでの変化はどれか。', ''],
+  // inorg-086
+  ['水酸化物イオンが過剰なとき、溶液中のアルミニウムを含む主な化学種を考える。',
+    '指定した試薬を十分過剰に加えたとき、沈殿はどう変化するか。', '水酸化物イオンを過剰に加える。'],
+] as const;
 
 interface TypeCQuizProps {
   reactions: InorganicReactionNew[];
@@ -261,17 +298,6 @@ export const TypeCQuiz: React.FC<TypeCQuizProps> = ({
     }, 300);
   }, [totalAnswered, maxQuestions, currentIndex, filteredReactions.length, lastQuestionId, pointScore, score, quizSettings, category]);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (showResult && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        handleNext();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showResult, handleNext]);
-
   const handleAnswer = (selectedOption: number) => {
     if (isProcessingRef.current) return;
     if (showResult) return;
@@ -439,65 +465,19 @@ export const TypeCQuiz: React.FC<TypeCQuizProps> = ({
   }
 
   const isCorrect = selectedAnswer !== null && selectedAnswer === choices.correctIndex;
-  const progress = ((currentIndex + 1) / maxQuestions) * 100;
+  const context = observationContext(currentReaction);
 
   return (
-    <div className="quiz-container">
-      <div className="quiz-header">
-        <h1>Inorganic Chemistry Drill - Type C</h1>
-        <div className="quiz-header-right">
-          <span className="score-text">
-            <ScoreDisplay
-              score={score}
-              totalAnswered={totalAnswered}
-              pointScore={pointScore}
-              showPoints={true}
-              mode={`inorganic-type-c-${category}`}
-              rangeKey={inorganicRangeKey(quizSettings)}
-            />
-          </span>
-          <div className="quiz-header-buttons">
-            {showResult && (
-              <div className={`result-status ${isCorrect ? 'result-correct' : 'result-incorrect'}`}>
-                {isCorrect ? (
-                  <span className="correct-status">
-                    <span className="message-icon">✓</span>
-                    <span className="english-text">Correct!</span>
-                  </span>
-                ) : (
-                  <span className="incorrect-status">
-                    <span className="message-icon">✗</span>
-                    <span className="english-text">Wrong</span>
-                  </span>
-                )}
-              </div>
-            )}
-            <button className="back-button" onClick={onBack}>
-              return
-            </button>
-            {showResult && (
-              <button className="next-button-inline" onClick={handleNext}>
-                Next
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="quiz-progress">
-        <div className="progress-bar">
-          <div className="progress-fill" style={{ width: `${progress}%` }} />
-        </div>
-        <div className="progress-text">
-          問題 {currentIndex + 1} / {maxQuestions}
-        </div>
-      </div>
-
-      <div className="quiz-content">
+    <div className="quiz-container study" data-quiz="c">
+      <StudyHeader title="無機化学Drill C" current={currentIndex + 1} total={maxQuestions}
+        onBack={onBack}
+        score={<ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore}
+          showPoints mode={`inorganic-type-c-${category}`} rangeKey={inorganicRangeKey(quizSettings)} />} />
+      <div className="quiz-content study-board">
         <div className="question-area">
           <h2 className="question-title" style={{ fontSize: 'clamp(1.1rem, 2.2vw, 1.5rem)', lineHeight: 1.5 }}><ChemicalText text={currentReaction.c_prompt || 'この反応で観察される現象は？'} /></h2>
           <div className="question-text">
-            {currentReaction.a_context && <p className="question-context"><ChemicalText text={currentReaction.a_context} /></p>}
+            {context && <p className="question-context"><ChemicalText text={context} /></p>}
             <QuestionDisplay
               text={currentReaction.reactants}
               tex={currentReaction.reactants_tex}
@@ -505,7 +485,6 @@ export const TypeCQuiz: React.FC<TypeCQuizProps> = ({
             />
           </div>
         </div>
-
         <div className="options-container reaction-options-grid">
           {choices.choices.map((choice, index) => {
             const isSelected = selectedAnswer === index;
@@ -530,23 +509,13 @@ export const TypeCQuiz: React.FC<TypeCQuizProps> = ({
             );
           })}
         </div>
-
         {showResult && (
-          <div className="result-panel">
-            <div className="result-explanation">
-              <p><strong>正解:</strong> <ColorAnnotatedText text={currentReaction.observations} cues={colorCuesFor(currentReaction, 'observations', true)} /></p>
-              <InorganicExplanationPanel
-                reaction={currentReaction}
-                mode="c"
-                selectedAnswer={selectedAnswer === null ? undefined : choices.choices[selectedAnswer]}
-                correctAnswer={currentReaction.observations}
-              />
-              <AiTutorPanel question={{ id: currentReaction.id, mode: "inorganic-type-c", category, prompt: `${currentReaction.reactants} ${currentReaction.conditions} ${currentReaction.c_prompt || '観察される現象は？'}`, correct: currentReaction.observations, selected: selectedAnswer === null ? "" : choices.choices[selectedAnswer], explanation: currentReaction.learning_point || currentReaction.explanation }} />
-            </div>
-          </div>
+          <StudyResult correct={isCorrect} next={handleNext} inorganic>
+            <AiTutorPanel question={{ id: currentReaction.id, mode: "inorganic-type-c", category, prompt: `${currentReaction.reactants} ${currentReaction.conditions} ${currentReaction.c_prompt || '観察される現象は？'}`, correct: currentReaction.observations, selected: selectedAnswer === null ? "" : choices.choices[selectedAnswer], explanation: currentReaction.learning_point || currentReaction.explanation }} />
+            <InorganicExplanationPanel reaction={currentReaction} mode="c" selectedAnswer={selectedAnswer === null ? undefined : choices.choices[selectedAnswer]} correctAnswer={currentReaction.observations} />
+          </StudyResult>
         )}
       </div>
     </div>
   );
 };
-

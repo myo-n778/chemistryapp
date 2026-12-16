@@ -1,3 +1,5 @@
+import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
+import { FigureViewer } from '../FigureViewer';
 import { useAnswerFeedback } from '../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../utils/quizFeedback';
 import { AiTutorPanel } from '../ai/AiTutorPanel';
@@ -376,152 +378,63 @@ export const StructureToNameQuiz: React.FC<StructureToNameQuizProps> = ({ compou
     }
   }, [isFinished, totalAnswered, score, pointScore, category, quizSettings]);
 
-  // Enterキー、スペースキーで次に進む
-  useEffect(() => {
-    const handleKeyPress = (e: KeyboardEvent) => {
-      if ((e.key === 'Enter' || e.key === ' ') && showResult) {
-        e.preventDefault();
-        handleNext();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [showResult, currentIndex, compounds.length]);
-
-  // ダブルタップ検出用
-  const lastTapRef = useRef<number>(0);
-  const tapTimeoutRef = useRef<number | null>(null);
-
-  // 画面全体をクリック/タップで次に進む（PCはシングルクリック、スマホはダブルタップ）
-  const handleContentClick = (e: React.MouseEvent) => {
-    if (showResult && !isProcessingRef.current) {
-      const target = e.target as HTMLElement;
-      // ボタンやインタラクティブな要素以外をクリックした場合に進む
-      if (!target.closest('button') && !target.closest('a')) {
-        // PCの場合はシングルクリックで進む
-        handleNext();
-      }
-    }
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (showResult && !isProcessingRef.current) {
-      const target = e.target as HTMLElement;
-      if (!target.closest('button') && !target.closest('a')) {
-        e.preventDefault();
-        const now = Date.now();
-        const timeSinceLastTap = now - lastTapRef.current;
-        
-        // 300ms以内に2回タップされたらダブルタップとみなす
-        if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
-          if (tapTimeoutRef.current !== null) {
-            window.clearTimeout(tapTimeoutRef.current);
-            tapTimeoutRef.current = null;
-          }
-          lastTapRef.current = 0;
-          handleNext();
-        } else {
-          // シングルタップの可能性があるので、タイムアウトを設定
-          lastTapRef.current = now;
-          if (tapTimeoutRef.current) {
-            clearTimeout(tapTimeoutRef.current);
-          }
-          tapTimeoutRef.current = window.setTimeout(() => {
-            lastTapRef.current = 0;
-          }, 300) as unknown as number;
-        }
-      }
-    }
-  };
+  const displayRange = quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-10'
+    ? getRangeKey('batch-10', quizSettings.startIndex)
+    : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-20'
+    ? getRangeKey('batch-20', quizSettings.startIndex)
+    : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-40'
+    ? getRangeKey('batch-40', quizSettings.startIndex)
+    : getRangeKey(quizSettings?.questionCountMode || 'all', undefined, quizSettings?.allQuestionCount);
 
   return (
-    <div className="quiz-container">
-      <div className="quiz-header">
-        <h1>有機化学Drill</h1>
-        <div className="quiz-header-right">
-          <span className="score-text">{(() => {
-            const mode = `structure-to-name-${category}`;
-            const rangeKey = quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-10' 
-              ? getRangeKey('batch-10', quizSettings.startIndex)
-              : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-20'
-              ? getRangeKey('batch-20', quizSettings.startIndex)
-              : quizSettings?.questionCountMode && quizSettings.questionCountMode === 'batch-40'
-              ? getRangeKey('batch-40', quizSettings.startIndex)
-              : getRangeKey(quizSettings?.questionCountMode || 'all', undefined, quizSettings?.allQuestionCount);
-            return <ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore} showPoints={true} mode={mode} rangeKey={rangeKey} />;
-          })()}</span>
-          <div className="quiz-header-buttons">
-            <button className="back-button" onClick={onBack}>
-              return
-            </button>
-            <button className="reset-button" onClick={handleReset}>
-              reset
-            </button>
+    <div className="quiz-container study" data-quiz="structure-to-name">
+      <StudyHeader title="有機化学Drill" current={currentIndex + 1} total={compounds.length}
+        onBack={onBack} onReset={handleReset}
+        score={<ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore}
+          showPoints mode={`structure-to-name-${category}`} rangeKey={displayRange} />} />
+      <StudyBoard onAdvance={showResult && !isFinished ? handleNext : undefined}>
+        <div className="question-header">
+          <div className="reaction-question-line">
+            <span className="question-text-inline">この化合物の名前は？</span>
           </div>
-          <div className="reaction-progress-inline">
-            <div className="progress-text-wrapper">
-              <span className="progress-text">問題 {currentIndex + 1} / {compounds.length}</span>
-              {showResult && (
-                <button className="next-button-mobile" onClick={handleNext}>
-                  Next
-                </button>
-              )}
-            </div>
-            <div className="progress-bar-mini">
-              <div className="progress-fill-mini" style={{ width: `${((currentIndex + 1) / compounds.length) * 100}%` }}></div>
-            </div>
-          </div>
+          <FigureViewer key={currentIndex} figures={[{ label: '問題の構造式', diagram: <StructureViewer structure={currentCompound.structure} /> }]} />
         </div>
-      </div>
+        <StructureViewer structure={currentCompound.structure} compoundName={currentCompound.name} />
+        <div className="options-container">
+          {options.map((option) => {
+            const isSelected = selectedAnswer === option;
+            const isCorrect = option === currentCompound.name;
+            const showCorrect = showResult && isCorrect;
+            const showIncorrect = showResult && isSelected && !isCorrect;
 
-      <div className="quiz-content" onClick={handleContentClick} onTouchEnd={handleTouchEnd} style={{ cursor: showResult ? 'pointer' : 'default' }}>
-        <div className="structure-container">
-          <div className="question-header">
-            <div className="reaction-question-line">
-              <span className="question-text-inline">What is the name of this compound?</span>
-              {showResult && (
-                <div className="result-action-inline">
-                  <span className={selectedAnswer === currentCompound.name ? "result-correct" : "result-incorrect"}>
-                    {selectedAnswer === currentCompound.name ? "正解" : "✗ Wrong"}
-                  </span>
-                </div>
-              )}
-            </div>
-          </div>
-          <StructureViewer structure={currentCompound.structure} compoundName={currentCompound.name} />
-          {showResult && <LearningPoint point={currentCompound.learningPoint} />}
-          {showResult && <AiTutorPanel question={{ id: currentCompound.id, mode: 'structure-to-name', category, prompt: `構造式に対応する名称は？（${currentCompound.name}）`, correct: currentCompound.name, selected: selectedAnswer || '', explanation: currentCompound.learningPoint, structure: currentCompound.structure, }} />}
-            <div className="options-container">
-            {options.map((option) => {
-              const isSelected = selectedAnswer === option;
-              const isCorrect = option === currentCompound.name;
-              const showCorrect = showResult && isCorrect;
-              const showIncorrect = showResult && isSelected && !isCorrect;
-
-              return (
-                <button
-                  key={option}
-                  className={`option-button ${
-                    showCorrect ? 'correct' : ''
-                  } ${
-                    showIncorrect ? 'incorrect' : ''
-                  } ${isSelected ? 'selected' : ''}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleAnswer(option);
-                  }}
-                  disabled={showResult}
-                >
-                  {option}
-                  {showCorrect && <span className="result-icon">✓</span>}
-                  {showIncorrect && <span className="result-icon">✗</span>}
-                </button>
-              );
-            })}
-          </div>
+            return (
+              <button
+                key={option}
+                className={`option-button ${
+                  showCorrect ? 'correct' : ''
+                } ${
+                  showIncorrect ? 'incorrect' : ''
+                } ${isSelected ? 'selected' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleAnswer(option);
+                }}
+                disabled={showResult}
+              >
+                {option}
+                {showCorrect && <span className="result-icon">✓</span>}
+                {showIncorrect && <span className="result-icon">✗</span>}
+              </button>
+            );
+          })}
         </div>
-      </div>
+        {showResult && !isFinished && (
+          <StudyResult correct={selectedAnswer === currentCompound.name} next={handleNext}>
+            <AiTutorPanel question={{ id: currentCompound.id, mode: 'structure-to-name', category, prompt: `構造式に対応する名称は？（${currentCompound.name}）`, correct: currentCompound.name, selected: selectedAnswer || '', explanation: currentCompound.learningPoint, structure: currentCompound.structure, }} />
+            <LearningPoint point={currentCompound.learningPoint} />
+          </StudyResult>
+        )}
+      </StudyBoard>
 
       {isFinished && (() => {
         const mode = `structure-to-name-${category}`;
@@ -548,4 +461,3 @@ export const StructureToNameQuiz: React.FC<StructureToNameQuizProps> = ({ compou
     </div>
   );
 };
-

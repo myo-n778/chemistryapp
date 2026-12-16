@@ -1,3 +1,4 @@
+import { StudyHeader, StudyResult } from '../../StudyControls';
 import { useAnswerFeedback } from '../../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../../utils/quizFeedback';
 import { AiTutorPanel } from '../../ai/AiTutorPanel';
@@ -325,17 +326,6 @@ export const TypeAQuiz: React.FC<TypeAQuizProps> = ({
     }
   }, [isFinished, totalAnswered, score, pointScore, category, quizSettings]);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (showResult && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        handleNext();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showResult, handleNext]);
-
   const handleAnswer = (selectedOption: number) => {
     if (isProcessingRef.current) return;
     if (showResult) return;
@@ -456,61 +446,14 @@ export const TypeAQuiz: React.FC<TypeAQuizProps> = ({
   }
 
   const isCorrect = selectedAnswer !== null && selectedAnswer === choices.correctIndex;
-  const progress = ((currentIndex + 1) / maxQuestions) * 100;
 
   return (
-    <div className="quiz-container">
-      <div className="quiz-header">
-        <h1>Inorganic Chemistry Drill - Type A</h1>
-        <div className="quiz-header-right">
-          <span className="score-text">
-            <ScoreDisplay
-              score={score}
-              totalAnswered={totalAnswered}
-              pointScore={pointScore}
-              showPoints={true}
-              mode={`inorganic-type-a-${category}`}
-              rangeKey={inorganicRangeKey(quizSettings)}
-            />
-          </span>
-          <div className="quiz-header-buttons">
-            {showResult && (
-              <div className={`result-status ${isCorrect ? 'result-correct' : 'result-incorrect'}`}>
-                {isCorrect ? (
-                  <span className="correct-status">
-                    <span className="message-icon">✓</span>
-                    <span className="english-text">Correct!</span>
-                  </span>
-                ) : (
-                  <span className="incorrect-status">
-                    <span className="message-icon">✗</span>
-                    <span className="english-text">Wrong</span>
-                  </span>
-                )}
-              </div>
-            )}
-            <button className="back-button" onClick={onBack}>
-              return
-            </button>
-            {showResult && (
-              <button className="next-button-inline" onClick={handleNext}>
-                Next
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="quiz-progress">
-        <div className="progress-bar">
-          <div className="progress-fill" style={{ width: `${progress}%` }} />
-        </div>
-        <div className="progress-text">
-          問題 {currentIndex + 1} / {maxQuestions}
-        </div>
-      </div>
-
-      <div className="quiz-content">
+    <div className="quiz-container study" data-quiz="a">
+      <StudyHeader title="無機化学Drill A" current={currentIndex + 1} total={maxQuestions}
+        onBack={onBack}
+        score={<ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore}
+          showPoints mode={`inorganic-type-a-${category}`} rangeKey={inorganicRangeKey(quizSettings)} />} />
+      <div className="quiz-content study-board">
         <div className="question-area">
           <h2 className="question-title">この反応で生成される物質は？</h2>
           <div className="question-text">
@@ -522,7 +465,6 @@ export const TypeAQuiz: React.FC<TypeAQuizProps> = ({
             />
           </div>
         </div>
-
         <div className="options-container reaction-options-grid">
           {choices.choices.map((choice, index) => {
             const isSelected = selectedAnswer === index;
@@ -547,23 +489,13 @@ export const TypeAQuiz: React.FC<TypeAQuizProps> = ({
             );
           })}
         </div>
-
         {showResult && (
-          <div className="result-panel">
-            <div className="result-explanation">
-              <p><strong>正解:</strong> <ColorAnnotatedText text={currentReaction.products} cues={colorCuesFor(currentReaction, 'products', true)} /></p>
-              <InorganicExplanationPanel
-                reaction={currentReaction}
-                mode="a"
-                selectedAnswer={selectedAnswer === null ? undefined : choices.choices[selectedAnswer]}
-                correctAnswer={currentReaction.products}
-              />
-              <AiTutorPanel question={{ id: currentReaction.id, mode: "inorganic-type-a", category, prompt: `${currentReaction.a_context || ''} ${currentReaction.reactants}：生成物は？`, correct: currentReaction.products, selected: selectedAnswer === null ? "" : choices.choices[selectedAnswer], explanation: currentReaction.learning_point || currentReaction.explanation }} />
-            </div>
-          </div>
+          <StudyResult correct={isCorrect} next={handleNext} inorganic>
+            <AiTutorPanel question={{ id: currentReaction.id, mode: "inorganic-type-a", category, prompt: `${currentReaction.a_context || ''} ${currentReaction.reactants}：生成物は？`, correct: currentReaction.products, selected: selectedAnswer === null ? "" : choices.choices[selectedAnswer], explanation: currentReaction.learning_point || currentReaction.explanation }} />
+            <InorganicExplanationPanel reaction={currentReaction} mode="a" selectedAnswer={selectedAnswer === null ? undefined : choices.choices[selectedAnswer]} correctAnswer={currentReaction.products} />
+          </StudyResult>
         )}
       </div>
     </div>
   );
 };
-

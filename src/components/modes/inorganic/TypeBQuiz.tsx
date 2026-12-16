@@ -1,3 +1,4 @@
+import { StudyHeader, StudyResult } from '../../StudyControls';
 import { useAnswerFeedback } from '../../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../../utils/quizFeedback';
 import { AiTutorPanel } from '../../ai/AiTutorPanel';
@@ -24,6 +25,23 @@ import '../../Quiz.css';
  */
 const QuestionDisplay: React.FC<{ text: string; tex?: string; label?: string }> = ({ text, tex }) => {
   const [showTeX, setShowTeX] = useState(false);
+
+  // In the current dataset both representations are the same \ce{...}.
+  // Break only at *spaced* operators. A plus in an ionic charge stays attached.
+  const parts = tex && text === tex && tex.match(/^\\ce\{(.+?)\s+\\(rightarrow|rightleftharpoons)\s+(.+)\}$/);
+  if (parts) {
+    const [, left, arrow, right] = parts;
+    return <div className="inorganic-question-display reaction-terms">
+      {[left, right].map((side, i) => <div className="reaction-side" key={i}>
+        {side.split(/\s+\+\s+/).map((term, j) => (
+          <div className="reaction-term" key={j}>
+            {j > 0 ? <span>+</span> : i > 0 ? <span>{arrow === 'rightarrow' ? '→' : '⇌'}</span> : null}
+            <TeXRenderer equation={'\\ce{' + term + '}'} />
+          </div>
+        ))}
+      </div>)}
+    </div>;
+  }
 
   if (!tex) {
     return <div className="inorganic-question-display"><RenderMaybeTeX value={text} displayMode={true} /></div>;
@@ -259,17 +277,6 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
     }, 300);
   }, [totalAnswered, maxQuestions, currentIndex, filteredReactions.length, lastQuestionId, pointScore, score, quizSettings, category]);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (showResult && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        handleNext();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showResult, handleNext]);
-
   const handleAnswer = (selectedOption: number) => {
     if (isProcessingRef.current) return;
     if (showResult) return;
@@ -436,61 +443,14 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
   }
 
   const isCorrect = selectedAnswer !== null && selectedAnswer === choices.correctIndex;
-  const progress = ((currentIndex + 1) / maxQuestions) * 100;
 
   return (
-    <div className="quiz-container">
-      <div className="quiz-header">
-        <h1>Inorganic Chemistry Drill - Type B</h1>
-        <div className="quiz-header-right">
-          <span className="score-text">
-            <ScoreDisplay
-              score={score}
-              totalAnswered={totalAnswered}
-              pointScore={pointScore}
-              showPoints={true}
-              mode={`inorganic-type-b-${category}`}
-              rangeKey={inorganicRangeKey(quizSettings)}
-            />
-          </span>
-          <div className="quiz-header-buttons">
-            {showResult && (
-              <div className={`result-status ${isCorrect ? 'result-correct' : 'result-incorrect'}`}>
-                {isCorrect ? (
-                  <span className="correct-status">
-                    <span className="message-icon">✓</span>
-                    <span className="english-text">Correct!</span>
-                  </span>
-                ) : (
-                  <span className="incorrect-status">
-                    <span className="message-icon">✗</span>
-                    <span className="english-text">Wrong</span>
-                  </span>
-                )}
-              </div>
-            )}
-            <button className="back-button" onClick={onBack}>
-              return
-            </button>
-            {showResult && (
-              <button className="next-button-inline" onClick={handleNext}>
-                Next
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="quiz-progress">
-        <div className="progress-bar">
-          <div className="progress-fill" style={{ width: `${progress}%` }} />
-        </div>
-        <div className="progress-text">
-          問題 {currentIndex + 1} / {maxQuestions}
-        </div>
-      </div>
-
-      <div className="quiz-content">
+    <div className="quiz-container study" data-quiz="b">
+      <StudyHeader title="無機化学Drill B" current={currentIndex + 1} total={maxQuestions}
+        onBack={onBack}
+        score={<ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore}
+          showPoints mode={`inorganic-type-b-${category}`} rangeKey={inorganicRangeKey(quizSettings)} />} />
+      <div className="quiz-content study-board">
         <div className="question-area">
           <h2 className="question-title" style={{ fontSize: 'clamp(1.1rem, 2.2vw, 1.5rem)', lineHeight: 1.5 }}><ChemicalText text={currentReaction.b_prompt || 'この反応の条件は？'} /></h2>
           <div className="question-text">
@@ -501,7 +461,6 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
             />
           </div>
         </div>
-
         <div className="options-container reaction-options-grid">
           {choices.choices.map((choice, index) => {
             const isSelected = selectedAnswer === index;
@@ -526,23 +485,13 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
             );
           })}
         </div>
-
         {showResult && (
-          <div className="result-panel">
-            <div className="result-explanation">
-              <p><strong>正解:</strong> <ChoiceDisplay text={currentReaction.conditions} /></p>
-              <InorganicExplanationPanel
-                reaction={currentReaction}
-                mode="b"
-                selectedAnswer={selectedAnswer === null ? undefined : choices.choices[selectedAnswer]}
-                correctAnswer={currentReaction.conditions}
-              />
-              <AiTutorPanel question={{ id: currentReaction.id, mode: "inorganic-type-b", category, prompt: `${currentReaction.equation} ${currentReaction.b_prompt || '条件は？'}`, correct: currentReaction.conditions, selected: selectedAnswer === null ? "" : choices.choices[selectedAnswer], explanation: currentReaction.learning_point || currentReaction.explanation }} />
-            </div>
-          </div>
+          <StudyResult correct={isCorrect} next={handleNext} inorganic>
+            <AiTutorPanel question={{ id: currentReaction.id, mode: "inorganic-type-b", category, prompt: `${currentReaction.equation} ${currentReaction.b_prompt || '条件は？'}`, correct: currentReaction.conditions, selected: selectedAnswer === null ? "" : choices.choices[selectedAnswer], explanation: currentReaction.learning_point || currentReaction.explanation }} />
+            <InorganicExplanationPanel reaction={currentReaction} mode="b" selectedAnswer={selectedAnswer === null ? undefined : choices.choices[selectedAnswer]} correctAnswer={currentReaction.conditions} />
+          </StudyResult>
         )}
       </div>
     </div>
   );
 };
-

@@ -5,6 +5,7 @@ import { TextSizeControl } from './components/TextSizeControl'
 import './styles/themes.css'
 import './styles/theme-learning.css'
 import './styles/theme-quiz.css'
+import './styles/quiz-fit.css'
 
 // エラーハンドリングの改善
 const rootElement = document.getElementById('root');

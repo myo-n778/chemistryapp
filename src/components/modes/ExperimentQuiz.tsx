@@ -1,3 +1,4 @@
+import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
 import { useAnswerFeedback } from '../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../utils/quizFeedback';
 import { AiTutorPanel } from '../ai/AiTutorPanel';
@@ -397,65 +398,6 @@ export const ExperimentQuiz: React.FC<ExperimentQuizProps> = ({ experiments, cat
     }
   }, [quizSettings?.startIndex]);
 
-  // Enterキー、スペースキーで次に進む
-  useEffect(() => {
-    const handleKeyPress = (e: KeyboardEvent) => {
-      if ((e.key === 'Enter' || e.key === ' ') && showResult) {
-        e.preventDefault();
-        handleNext();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [showResult, currentIndex, filteredExperiments.length]);
-
-  // ダブルタップ検出用
-  const lastTapRef = useRef<number>(0);
-  const tapTimeoutRef = useRef<number | null>(null);
-
-  // 画面全体をクリック/タップで次に進む（PCはシングルクリック、スマホはダブルタップ）
-  const handleContentClick = (e: React.MouseEvent) => {
-    if (showResult && !isProcessingRef.current) {
-      const target = e.target as HTMLElement;
-      // ボタンやインタラクティブな要素以外をクリックした場合に進む
-      if (!target.closest('button') && !target.closest('a')) {
-        // PCの場合はシングルクリックで進む
-        handleNext();
-      }
-    }
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (showResult && !isProcessingRef.current) {
-      const target = e.target as HTMLElement;
-      if (!target.closest('button') && !target.closest('a')) {
-        e.preventDefault();
-        const now = Date.now();
-        const timeSinceLastTap = now - lastTapRef.current;
-        
-        // 300ms以内に2回タップされたらダブルタップとみなす
-        if (timeSinceLastTap < 300 && timeSinceLastTap > 0) {
-          if (tapTimeoutRef.current !== null) {
-            window.clearTimeout(tapTimeoutRef.current);
-            tapTimeoutRef.current = null;
-          }
-          lastTapRef.current = 0;
-          handleNext();
-        } else {
-          // シングルタップの可能性があるので、タイムアウトを設定
-          lastTapRef.current = now;
-          if (tapTimeoutRef.current) {
-            clearTimeout(tapTimeoutRef.current);
-          }
-          tapTimeoutRef.current = window.setTimeout(() => {
-            lastTapRef.current = 0;
-          }, 300) as unknown as number;
-        }
-      }
-    }
-  };
-
   // クイズ終了時の処理
   if (isFinished) {
     const mode = `experiment-${category}`;
@@ -493,7 +435,6 @@ export const ExperimentQuiz: React.FC<ExperimentQuizProps> = ({ experiments, cat
     );
   }
 
-
   const handleReset = () => {
     setCurrentIndex(0);
     setSelectedAnswer(null);
@@ -519,65 +460,16 @@ export const ExperimentQuiz: React.FC<ExperimentQuizProps> = ({ experiments, cat
     : getRangeKey(quizSettings?.questionCountMode || 'all', undefined, quizSettings?.allQuestionCount);
 
   return (
-    <div className="quiz-container">
-      <div className="quiz-header">
-        <h1>{category === 'inorganic' ? '無機化学' : '有機化学'}Drill</h1>
-        <div className="quiz-header-right">
-          <span className="score-text">
-            <ScoreDisplay 
-              score={score} 
-              totalAnswered={totalAnswered}
-              pointScore={pointScore} 
-              showPoints={true}
-              mode={mode} 
-              rangeKey={rangeKey} 
-            />
-          </span>
-          <div className="quiz-header-buttons">
-            <button className="back-button" onClick={onBack}>
-              return
-            </button>
-            <button className="reset-button" onClick={handleReset}>
-              reset
-            </button>
-          </div>
-          <div className="reaction-progress-inline">
-            <div className="progress-text-wrapper">
-              <span className="progress-text">問題 {currentIndex + 1} / {filteredExperiments.length}</span>
-              {showResult && (
-                <button className="next-button-mobile" onClick={handleNext}>
-                  Next
-                </button>
-              )}
-            </div>
-            <div className="progress-bar-mini">
-              <div className="progress-fill-mini" style={{ width: `${((currentIndex + 1) / filteredExperiments.length) * 100}%` }}></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="progress-bar">
-        <div
-          className="progress-fill"
-          style={{ width: `${(totalAnswered / maxQuestions) * 100}%` }}
-        />
-      </div>
-
-      <div className="quiz-content" onClick={handleContentClick} onTouchEnd={handleTouchEnd} style={{ cursor: showResult ? 'pointer' : 'default' }}>
+    <div className="quiz-container study" data-quiz="experiment">
+      <StudyHeader title={category === 'inorganic' ? '無機化学Drill' : '有機化学Drill'} current={currentIndex + 1} total={filteredExperiments.length}
+        onBack={onBack} onReset={handleReset}
+        score={<ScoreDisplay score={score} totalAnswered={totalAnswered} pointScore={pointScore}
+          showPoints mode={mode} rangeKey={rangeKey} />} />
+      <StudyBoard onAdvance={showResult && !isFinished ? handleNext : undefined}>
         <div className="question-section">
-          <div className="reaction-question-line">
-            <span className="question-text-inline"><ChemicalText text={currentExperiment.question} /></span>
-            {showResult && (
-              <div className="result-action-inline">
-                <span className={selectedAnswer === currentExperiment.correctAnswer ? "result-correct" : "result-incorrect"}>
-                  {selectedAnswer === currentExperiment.correctAnswer ? "正解" : "✗ Wrong"}
-                </span>
-              </div>
-            )}
-          </div>
+          <span className="question-text-inline"><ChemicalText text={currentExperiment.question} /></span>
         </div>
-
-        <div className="options-container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(8px, 1.5vw, 12px)' }}>
+        <div className="options-container">
           {options.map((option) => {
             const optionNumber = option.id;
             const isSelected = selectedAnswer === optionNumber;
@@ -606,11 +498,13 @@ export const ExperimentQuiz: React.FC<ExperimentQuizProps> = ({ experiments, cat
             );
           })}
         </div>
-
-        {showResult && <LearningPoint point={currentExperiment.explanation} />}
-          {showResult && <AiTutorPanel question={{ id: currentExperiment.questionId || currentExperiment.question, mode: 'experiment', category, prompt: currentExperiment.question, correct: options.find(o => o.id === currentExperiment.correctAnswer)?.text || '', selected: options.find(o => o.id === selectedAnswer)?.text || '', explanation: currentExperiment.explanation, correctId: String(currentExperiment.correctAnswer), selectedId: String(selectedAnswer), }} />}
-      </div>
+        {showResult && (
+          <StudyResult correct={selectedAnswer === currentExperiment.correctAnswer} next={handleNext}>
+            <AiTutorPanel question={{ id: currentExperiment.questionId || currentExperiment.question, mode: 'experiment', category, prompt: currentExperiment.question, correct: options.find(o => o.id === currentExperiment.correctAnswer)?.text || '', selected: options.find(o => o.id === selectedAnswer)?.text || '', explanation: currentExperiment.explanation, correctId: String(currentExperiment.correctAnswer), selectedId: String(selectedAnswer), }} />
+            <LearningPoint point={currentExperiment.explanation} />
+          </StudyResult>
+        )}
+      </StudyBoard>
     </div>
   );
 };
-

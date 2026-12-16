@@ -1,0 +1,1360 @@
+/* Only the active quiz uses this compact layout. Keep the browser's native
+   pinch, text zoom and scrolling as fallbacks for large type and short screens. */
+html:has(.study), body:has(.study) {
+  min-height: 0;
+  scroll-behavior: auto;
+  overflow-anchor: none;
+  -webkit-text-size-adjust: 100%;
+}
+#root:has(.study) {
+  --inset: max(10px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --tools: 54px;
+  --sfx: 78px;
+  --space: clamp(7px, 1.28svh, 14px);
+  --sheet: min(980px, 100% - 2 * var(--inset));
+  --study-font: var(--ui-font, system-ui, sans-serif);
+  --stroke: var(--edge, #ac8a69);
+  --thin: var(--line, #705846);
+  --main: var(--ink, #fff8ee);
+  --dim: var(--muted, #e4ccb2);
+  --focus: var(--accent, #ffbe69);
+  --fill: var(--panel, #352820);
+  --tint: var(--soft, #3b2d23);
+  --tap: clamp(14px, .76rem, 17px);
+  --read: clamp(16px, .92rem, 22px);
+  --prompt: clamp(18px, 1rem, 24px);
+  --note: clamp(15px, .8rem, 20px);
+  --rad: 12px;
+  min-height: 0;
+  touch-action: manipulation;
+}
+#root:has(.study) + .preview-note { display: none; }
+#root:has(.study) > .App {
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  align-items: center;
+}
+#root:has(.study) .text-size-bar {
+  position: sticky;
+  top: 0;
+  height: var(--tools);
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 calc(var(--sfx) + max(var(--inset), (100% - 980px) / 2) + 10px) 0 max(var(--inset), (100% - 980px) / 2);
+}
+#root:has(.study) .theme-control {
+  margin: 0 auto 0 0;
+  position: relative;
+  inset: auto;
+  width: auto;
+  min-width: 0;
+  height: 44px;
+  transform: none;
+}
+#root:has(.study) .theme-control select {
+  font-size: 16px;
+  width: 156px;
+  padding: 0 26px 0 36px;
+  max-width: 100%;
+}
+#root:has(.study) .text-size-options { flex-wrap: nowrap; gap: 0; }
+#root:has(.study) .text-size-options button {
+  font: 600 16px/1.2 var(--study-font);
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+}
+#root:has(.study) .sound-selector-global {
+  position: fixed;
+  z-index: 10002;
+  inset: 5px max(var(--inset), (100% - 980px) / 2) auto auto;
+  height: 44px;
+  width: var(--sfx);
+  margin: 0;
+  transform: none;
+}
+#root:has(.study) .sound-selector-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  height: 44px;
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  font: 650 14px/1.2 var(--study-font);
+  color: var(--main);
+  white-space: nowrap;
+  transform: none;
+}
+#root:has(.study) .sound-selector-toggle svg { display: none; }
+#root:has(.study) .sound-selector-expanded {
+  position: absolute;
+  top: 47px;
+  right: 0;
+  max-width: calc(100vw - 2 * var(--inset));
+  width: max-content;
+  padding: 6px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--fill);
+}
+#root:has(.study) .learning-session-label {
+  display: block;
+  width: var(--sheet);
+  margin: 5px auto 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: var(--dim);
+  font: 600 clamp(13px, .68rem, 16px)/1.45 var(--study-font);
+}
+#root .study {
+  width: var(--sheet);
+  min-width: 0;
+  max-width: none;
+  margin: 0 auto;
+  padding: 6px 0 max(8px, env(safe-area-inset-bottom));
+  display: block;
+  background: transparent;
+  border: 0;
+  color: var(--main);
+  font: 400 var(--read)/1.45 var(--study-font);
+}
+#root .study .quiz-header {
+  position: static;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 4px 12px;
+  justify-items: start;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+}
+#root .study .quiz-header h1 {
+  grid-area: 1/1;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  font: 750 clamp(18px, 1.06rem, 25px)/1.2 var(--study-font);
+  color: var(--main);
+  letter-spacing: -.025em;
+}
+#root .study .progress-text {
+  grid-area: 1/2;
+  justify-self: start;
+  padding: 0;
+  margin: 0;
+  color: var(--focus);
+  white-space: nowrap;
+  font: 700 var(--tap)/1.2 var(--study-font);
+}
+#root .study .quiz-header-buttons {
+  grid-area: 1/3;
+  display: flex; flex-flow: row nowrap;
+  width: auto;
+  gap: 6px; margin: 0;
+}
+#root .study .quiz-header-buttons button,
+#root .study :is(.figure-open, .figure-dialog button, .ai-tutor-toggle, .show-names-button, .next-button-mobile, .next-button-inline) {
+  position: static;
+  margin: 0;
+  padding: 0 12px !important;
+  min-width: 44px;
+  width: auto;
+  min-height: 44px;
+  height: auto;
+  background: var(--fill);
+  color: var(--main);
+  border: 1px solid var(--stroke);
+  border-radius: 9px;
+  cursor: pointer;
+  font: 600 var(--tap)/1.25 var(--study-font);
+  white-space: nowrap;
+  letter-spacing: normal;
+  box-shadow: none;
+  text-shadow: none;
+}
+#root .study .score-display {
+  grid-area: 2/1/auto/-1;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  flex-flow: row wrap;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  text-shadow: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+#root .study .score-display > span {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font: 550 clamp(13px, .7rem, 17px)/1.35 var(--study-font);
+  color: var(--dim);
+  letter-spacing: normal;
+  text-shadow: none;
+  white-space: nowrap;
+}
+#root .study .score-display .score-text { color: var(--main); font-weight: 750; }
+#root .study .progress-bar-mini {
+  grid-area: 3/1/auto/-1;
+  width: 100%;
+  height: 4px;
+  margin: 2px 0 0;
+  background: var(--thin);
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#root .study .progress-fill-mini {
+  background: var(--focus); height: 100%; transition: none;
+}
+@media (min-width: 780px) {
+  #root .study .quiz-header { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 7px 18px; }
+  #root .study .quiz-header-buttons { grid-area: 1/4; }
+  #root .study .score-display { grid-area: 1/3; justify-content: end; }
+  #root .study .progress-bar-mini { grid-row: 2; }
+}
+@media (max-width: 595px) {
+  #root:has(.study) .theme-control select { width: 121px; padding: 0 19px 0 7px; }
+  #root:has(.study) :is(.theme-sample, .text-size-label) { display: none; }
+  #root:has(.study) .theme-control .theme-icon { right: 4px; width: 15px; }
+  #root .study .quiz-header { column-gap: 8px; }
+  #root .study .quiz-header-buttons button { padding: 0 9px !important; }
+  #root .study .score-display { gap: 2px 10px; }
+  #root .study .quiz-header h1 { font-size: 18px; }
+  #root .study .progress-text { font-size: 14px; }
+}
+@media (max-width: 377px) {
+  #root:has(.study) { --inset: 6px; --sfx: 66px; }
+  #root:has(.study) .text-size-bar { padding-right: calc(var(--inset) + var(--sfx) + 4px); gap: 4px; }
+  #root:has(.study) .theme-control select { width: 107px; padding: 0 4px; }
+  #root:has(.study) .theme-control .theme-icon { display: none; }
+  #root:has(.study) .sound-selector-toggle { font-size: 12px; }
+  #root .study .quiz-header { column-gap: 5px; }
+  #root .study .quiz-header h1 { font-size: 16px; }
+  #root .study .quiz-header-buttons { gap: 4px; }
+  #root .study .quiz-header-buttons button { padding: 0 6px !important; font-size: 14px; }
+  #root .study .score-display > span { font-size: 12px; }
+}
+
+
+/* The tracks above the answer row depend on the viewport and the prompt,
+   never on the result or the height of the explanation. */
+#root .study .study-board {
+  box-shadow: none;
+  --figure: clamp(114px, 100svh - 590px, 310px);
+  --card: clamp(95px, (100svh - 452px) / 2, 227px);
+  --equation: clamp(175px, 100svh - 548px, 280px);
+  --choice: clamp(48px, 7.4svh, 68px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  gap: var(--space);
+  align-items: start;
+  align-content: start;
+  justify-items: stretch;
+  height: auto;
+  max-height: none;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  border: 0;
+  margin: var(--space) 0 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--main);
+}
+#root .study :is(.question-header, .question-area, .question-section, .reaction-question-line, .question-name-area) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  text-align: left;
+}
+#root .study .question-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#root .study :is(.question-title, .question-text-inline, .question-name-area h2) {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  display: block;
+  text-shadow: none;
+  font: 700 var(--prompt)/1.45 var(--study-font) !important;
+  letter-spacing: normal;
+  color: var(--main);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#root .study .reaction-question-line:has(.question-name-area) .question-text-inline {
+  font: 550 var(--tap)/1.4 var(--study-font) !important;
+  color: var(--dim);
+}
+#root .study .question-name-area h2 { color: var(--focus); }
+#root .study .figure-open {
+  display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+  font-weight: 600;
+  color: var(--focus);
+}
+#root .study .figure-open svg { flex: none; }
+#root .study .structure-viewer,
+#root .study .structure-viewer svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 0;
+  min-width: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+#root .study .study-board > .structure-viewer {
+  height: var(--figure) !important;
+  padding: 4px;
+}
+#root .study .study-board :is(.options-container, .options-grid-compact, .options-container-structure) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto;
+  grid-template-rows: none;
+  grid-auto-flow: row;
+  gap: min(12px, var(--space)) !important;
+  align-items: stretch;
+  justify-items: stretch;
+  min-width: 0;
+  max-width: none;
+  width: 100% !important;
+  min-height: 0;
+  height: auto;
+  margin: 0 !important;
+  padding: 0;
+  overflow: visible;
+}
+#root .study .study-board :is(.option-button, .option-button-compact, .option-button-structure) {
+  position: relative;
+  display: block !important;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  min-height: var(--choice);
+  text-align: left;
+  vertical-align: middle;
+  font: 600 var(--read)/1.37 var(--study-font);
+  padding: 9px 24px 9px 14px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--rad);
+  background: var(--fill);
+  color: var(--main);
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow: visible;
+  text-shadow: none;
+  box-shadow: none;
+  margin: 0;
+  opacity: 1;
+}
+#root .study .option-text-small {
+  display: inline; margin: 0; padding: 0;
+  font: inherit;
+  text-align: inherit;
+  color: inherit;
+}
+#root .study .study-board .option-button-structure {
+  display: flex !important;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 7px 5px;
+  height: var(--card);
+  text-align: center;
+  gap: 3px;
+}
+#root .study .option-button-structure .structure-viewer { flex: 1; min-height: 0; }
+#root .study .option-button-structure::before {
+  content: attr(data-option);
+  position: absolute;
+  top: 4px;
+  left: 9px;
+  font: 700 13px/1 var(--study-font);
+  color: var(--dim);
+}
+#root .study .study-board .option-compound-name-hint {
+  position: static;
+  margin: 0;
+  min-height: 0;
+  max-width: 100%;
+  white-space: normal;
+  font: 600 clamp(13px, .7rem, 17px)/1.25 var(--study-font);
+  overflow-wrap: anywhere;
+  color: inherit;
+  flex: none;
+}
+#root .study :is(.quiz-header, .study-board) :is(button, .score-display, .score-text, .result-icon, .result-icon-small, .result-action-inline, .result-action-inline span) {
+  transform: none;
+  animation: none;
+  transition: none;
+}
+body:has(.study) .quiz-correct-circle {
+  animation: none;
+}
+#root .study .study-board button.correct {
+  color: var(--positive, #9af5b5);
+  background: var(--positive-bg, #203c2b);
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#root .study .study-board button.incorrect {
+  color: var(--negative, #ffb1a4);
+  background: var(--negative-bg, #4e2727);
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#root .study .study-board :is(.result-icon, .result-icon-small) {
+  display: block; position: absolute;
+  inset: 6px 6px auto auto;
+  color: inherit;
+  font: 800 17px/1 var(--study-font);
+  margin: 0 !important;
+  padding: 0;
+  background: none;
+  text-shadow: none;
+}
+#root .study .study-board button:disabled { cursor: default; }
+#root .study :is(button, summary, .figure-window):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  #root .study .study-board :is(.option-button, .option-button-compact, .option-button-structure):hover:enabled {
+    border-color: var(--focus);
+    background: var(--tint);
+  }
+}
+@media (min-width: 780px) {
+  #root .study .study-board {
+    --figure: clamp(185px, 100svh - 408px, 400px);
+    --card: clamp(128px, (100svh - 407px) / 2, 252px);
+    --equation: clamp(163px, 100svh - 508px, 268px);
+  }
+  #root .study:is([data-quiz="structure-to-name"], [data-quiz="compound-type"]) .study-board {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 28px;
+  }
+  #root .study:is([data-quiz="structure-to-name"], [data-quiz="compound-type"]) :is(.options-container,.options-grid-compact) {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  #root .study :is(.question-header, .study-result) { grid-column: 1/-1; }
+}
+@media (max-width: 540px) {
+  #root .study .study-board { --choice: clamp(44px, 6.6svh, 62px); }
+  #root .study .study-board :is(.option-button, .option-button-compact) { padding: 7px 19px 7px 10px; }
+  #root .study .study-board :is(.result-icon, .result-icon-small) { font-size: 15px; top: 5px; right: 4px; }
+  #root .study .figure-open { padding: 0 8px !important; font-size: 14px; }
+}
+
+
+/* A concealed product has the same footprint as a revealed product. */
+#root .study .reaction-equation-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(126px, .85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+}
+#root .study .reaction-equation-area :is(.reactant-block, .product-block) {
+  display: grid;
+  height: var(--equation);
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+}
+#root .study .reaction-equation-area .label {
+  font: 600 13px/1.3 var(--study-font);
+  color: var(--dim);
+  padding: 0;
+  margin: 0;
+  text-transform: none;
+}
+#root .study .reaction-equation-area :is(.name-box, .reagent-box) {
+  display: block;
+  width: 100%;
+  white-space: normal;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  font: 650 var(--note)/1.35 var(--study-font);
+  text-align: center;
+  color: var(--main);
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+#root .study .reaction-equation-area .placeholder {
+  color: var(--focus);
+  font: 800 1.1em/1 var(--study-font);
+}
+#root .study .reaction-equation-area .structure-placeholder {
+  font-size: 0;
+  color: transparent;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 1px dashed var(--stroke);
+  border-radius: 10px;
+  background: var(--tint);
+  margin: 0;
+}
+#root .study .arrow-block {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  flex-flow: column;
+  gap: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  border-radius: 8px;
+  color: var(--focus);
+}
+#root .study .reaction-equation-area .reagent-box { color: var(--focus); }
+#root .study .reaction-arrow {
+  font: 700 26px/1 var(--study-font);
+  color: var(--focus);
+  width: auto;
+  padding: 0;
+  margin: 0;
+}
+@media (max-width: 540px) {
+  #root .study .study-board { --equation: clamp(60px, (100svh - 666px) / 2, 125px); }
+  #root .study .reaction-equation-area { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #root .study .reaction-equation-area :is(.reactant-block, .product-block) {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 8px;
+    justify-items: center;
+  }
+  #root .study .reaction-equation-area .arrow-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36px;
+    align-items: center;
+    height: clamp(44px, 2.5rem, 60px);
+    padding: 0 6px;
+    background: var(--tint);
+  }
+  #root .study .reaction-equation-area .reaction-arrow { width: 32px; text-align: center; }
+  #root .study .reaction-equation-area .structure-placeholder { display: block; }
+}
+#root .study .study-result {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  text-align: left;
+}
+#root .study .result-action-inline {
+  grid-area: 1/1;
+  padding: 0;
+  margin: 0;
+  display: block;
+  min-width: 0;
+}
+#root .study .result-action-inline span {
+  text-shadow: none;
+  font: 750 var(--read)/1.4 var(--study-font);
+  white-space: nowrap;
+}
+#root .study .result-action-inline .result-correct { color: var(--positive, #97ebb1); }
+#root .study .result-action-inline .result-incorrect { color: var(--negative, #ffb5a7); }
+#root .study .show-names-button { grid-area: 1/2; }
+#root .study .show-names-button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--focus); }
+#root .study .study-result :is(.next-button-mobile, .next-button-inline) {
+  grid-area: 1/4;
+  display: block;
+  min-width: 85px;
+  font-weight: 750;
+  font-size: 17px;
+  border: 0;
+  background: var(--focus);
+  color: var(--paper, #281c13);
+}
+#root .study .ai-tutor, #root .study .inorganic-explanation-panel {
+  display: contents;
+  color: inherit;
+}
+#root .study .ai-tutor .ai-tutor-toggle {
+  grid-area: 1/3;
+  justify-self: end;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  color: var(--focus);
+}
+#root .study .ai-tutor-body {
+  grid-column: 1/-1;
+  padding: 12px;
+  background: var(--tint);
+  border: 1px solid var(--stroke);
+  border-radius: var(--rad);
+  min-width: 0;
+}
+#root .study .ai-tutor textarea { font-size: max(16px, var(--note)); }
+#root .study .learning-point {
+  grid-column: 1/-1;
+  padding: 12px 16px !important;
+  margin: 0 !important;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  background: var(--tint) !important;
+  border: 1px solid var(--thin) !important;
+  border-radius: var(--rad) !important;
+  color: var(--main);
+  font-size: var(--note);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+#root .study .learning-point strong {
+  display: inline;
+  color: var(--focus);
+  font: 700 var(--tap)/1.4 var(--study-font);
+}
+#root .study .learning-point p {
+  margin: 3px 0 0 !important;
+  color: inherit;
+  font: 500 var(--note)/1.48 var(--study-font) !important;
+}
+#root .study :is(.inorganic-detail, .study-review) {
+  min-width: 0;
+  grid-column: 1/-1;
+  color: var(--main);
+  font-size: var(--note);
+}
+#root .study :is(.inorganic-detail, .study-review) > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--focus);
+  font: 600 var(--note)/1.4 var(--study-font);
+}
+#root .study .question-area .question-text {
+  max-width: 100%;
+  margin: 4px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font: 500 var(--read)/1.4 var(--study-font);
+  color: var(--main);
+  min-height: 0;
+}
+#root .study .question-context {
+  margin: 0;
+  text-align: left;
+  color: var(--dim);
+  font: 500 var(--note)/1.4 var(--study-font);
+}
+#root .study .question-text > div:has(.inorganic-question-display) {
+  display: flex; flex-flow: row-reverse; align-items: center; justify-content: space-between;
+  gap: 5px; margin-top: 6px;
+}
+#root .study .question-text > div > div:has(> button) { margin: 0 !important; }
+#root .study .question-text button {
+  flex: none;
+  padding: 0 6px !important;
+  white-space: nowrap;
+  min-height: 44px;
+  font: 550 14px/1.3 var(--study-font) !important;
+}
+#root .study .inorganic-question-display {
+  margin: 0;
+  min-height: 44px;
+  padding: 2px 0;
+  color: var(--main);
+  text-align: left;
+  min-width: 0;
+  overflow-x: auto;
+  font: 600 var(--read)/1.4 var(--study-font);
+}
+#root .study .inorganic-question-display .katex-display { margin: 0; }
+@media (max-width: 540px) {
+  #root .study .study-result { gap: 6px; }
+  #root .study .study-result :is(.show-names-button, .ai-tutor .ai-tutor-toggle) { font-size: 14px; padding: 0 8px !important; }
+  #root .study .study-result :is(.next-button-mobile, .next-button-inline) { min-width: 74px; }
+  #root .study .learning-point { padding: 8px 11px !important; }
+}
+@media (max-width: 385px) {
+  #root .study .study-result { gap: 5px; }
+  #root .study .result-action-inline span { font-size: 16px; }
+  #root .study .study-result :is(.show-names-button, .ai-tutor .ai-tutor-toggle) { padding: 0 5px !important; font-size: 13px; }
+  #root .study .study-result .ai-tutor .ai-tutor-toggle span[aria-hidden] { display: none; }
+}
+
+#root .study .reaction-terms,
+#root .study .reaction-side,
+#root .study .reaction-term {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25em .4em;
+  min-width: 0;
+  color: var(--main);
+  font-weight: 500;
+  line-height: 1.55;
+}
+#root .study .reaction-terms { justify-content: center; padding: 7px 0 0; }
+#root .study .reaction-side { max-width: 100%; justify-content: center; }
+#root .study .reaction-term { flex-wrap: nowrap; }
+#root .study .reaction-term .katex { font-size: 1.08em; }
+#root .study .reaction-term .tex-renderer { padding-block: 2px; }
+#root .study .reaction-term > span { font-size: 1.15em; }
+#root .study .study-review {
+  grid-area: 2/1/auto/-1;
+  justify-self: end;
+  z-index: 1;
+}
+#root .study .study-result:has(.study-review) .learning-point { grid-row: 2; }
+#root .study .study-review > summary {
+  font-size: var(--tap);
+  padding: 9px 12px 5px;
+  min-height: 44px;
+  text-align: right;
+}
+#root .study .study-review[open] { width: 100%; grid-row: auto; }
+#root .study .study-review p { margin: 0; }
+#root .study .study-result:has(.ai-tutor-body) .study-review { grid-row: auto; }
+
+
+/* Zoom is local to the optional diagram dialog. Native scrolling provides
+   bounded touch pan. Controls stay outside its scrollable region. */
+html:has(.figure-dialog[open]) { overflow: hidden; }
+#root .study .figure-dialog[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(920px, 96vw);
+  max-width: none;
+  height: min(880px, 94dvh);
+  max-height: none;
+  padding: 12px;
+  gap: 8px;
+  margin: auto;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  color: var(--main);
+  background: var(--paper, #2a1f1a);
+  font-size: var(--read);
+  overscroll-behavior: contain;
+}
+#root .study .figure-dialog::backdrop { background: #081727a3; }
+#root .study .figure-dialog :is(header,.figure-tabs,.figure-zoom) {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#root .study .figure-dialog header { justify-content: space-between; }
+#root .study .figure-tabs button[aria-pressed="true"] { background: var(--focus); color: var(--paper, #281c13); }
+#root .study .figure-zoom button:disabled { opacity: .55; }
+#root .study .figure-zoom output { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
+#root .study .figure-window {
+  display: block;
+  flex: 1;
+  background: var(--tint);
+  border-radius: 10px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+  min-height: 96px;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+#root .study .figure-window:active { cursor: grabbing; }
+#root .study .figure-scale { padding: 8px; }
+@media (max-height: 440px) and (min-width: 520px) {
+  #root .study .figure-dialog[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  #root .study .figure-window { grid-area: 1/1/-1/2; }
+  #root .study .figure-dialog header { align-self: start; }
+}
+
+#root .study .reaction-equation-area {
+  position: relative;
+  grid-template-areas: "before middle after";
+}
+#root .study .reaction-equation-area .reactant-block { grid-area: before; }
+#root .study .reaction-equation-area .product-block { grid-area: after; }
+#root .study .reaction-equation-area :is(.arrow-block,.figure-open) { grid-area: middle; }
+#root .study .reaction-equation-area .figure-open { align-self: end; justify-self: center; z-index: 1; }
+#root .study .reaction-equation-area .arrow-block { padding-bottom: 34px; }
+#root .study :is(.quiz-header, .study-board) button { touch-action: manipulation; }
+#root .study .study-board .question-name-area h2 { line-height: 1.34 !important; }
+#root .study .study-board :is(.option-button-structure, .option-button, .option-button-compact) { font-variant-numeric: tabular-nums; }
+#root .study .reaction-equation-area .name-box { overflow-wrap: anywhere; }
+#root .study .reaction-equation-area .product-block:has(.structure-placeholder) .name-box .placeholder { font-size: 1em; }
+#root .study .reaction-equation-area .label { font-size: 13px; }
+#root .study .inorganic-question-display { min-height: 0; }
+#root .study .study-result .ai-tutor-body { grid-row: 3; }
+#root .study .study-result:has(.ai-tutor-body) .learning-point { grid-row: 2; }
+#root .study .inorganic-detail summary {
+  margin-top: -3px;
+  padding: 10px 0;
+}
+#root .study .study-result .study-review[open] { grid-row: 4; }
+#root .study .study-result:has(.ai-tutor-body) .study-review:not([open]) { grid-row: 2; }
+#root .study .study-result .study-review:not([open]) { align-self: start; }
+/* Keep the correct-answer marker beside the verdict, away from the diagram.
+   The existing live region and audio keep their original timing. */
+body:has(.study) .quiz-correct-circle { display: none; }
+#root .study .result-correct::before {
+  content: "";
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  margin-right: .18em;
+  vertical-align: -.03em;
+  border: .15em solid #e34c41;
+  border-radius: 50%;
+}
+@media (max-width: 540px) {
+  #root .study .study-board { --equation: clamp(63px, (100svh - 651px) / 2, 127px); }
+  #root .study .reaction-equation-area { grid-template-areas: "before" "middle" "after"; }
+  #root .study .reaction-equation-area .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  #root .study .reaction-equation-area .product-block:has(.label):not(:has(.structure-placeholder,.structure-viewer)) {
+    grid-template-columns: 1fr 1fr;
+  }
+  #root .study .reaction-equation-area .product-block:not(:has(.structure-placeholder, .structure-viewer)) .label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: var(--note);
+  }
+  #root .study .reaction-equation-area .arrow-block {
+    padding: 0 55px 0 0;
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: 100%;
+    justify-content: start;
+  }
+  #root .study .reaction-equation-area .reaction-arrow { grid-area: 1/1; }
+  #root .study .reaction-equation-area .figure-open {
+    justify-self: end;
+    align-self: center;
+    margin-right: 3px;
+    width: 46px;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    font-size: 0;
+    gap: 0;
+  }
+  #root .study .reaction-equation-area .figure-open svg { width: 22px; height: 22px; }
+  #root .study .reaction-equation-area .name-box { font-size: clamp(14px, .77rem, 18px); line-height: 1.25; }
+  #root .study .reaction-equation-area .reagent-box { padding-block: 3px; font-size: clamp(14px, .78rem, 18px); line-height: 1.3; }
+}
+@media (max-height: 768px) and (max-width: 779px), (max-width: 359px) {
+  #root:has(.study) {
+    --space: 6px;
+    --note: clamp(14px, .76rem, 19px);
+    --prompt: clamp(16px, .9rem, 22px);
+    --read: clamp(15px, .82rem, 20px);
+  }
+  #root .study { padding-top: 3px; padding-bottom: 4px; }
+  #root .study .quiz-header { row-gap: 1px; }
+  #root .study .study-board :is(.question-text-inline,.question-title) { line-height: 1.34 !important; }
+  #root .study .study-board { --choice: 44px; }
+  #root .study .study-board :is(.option-button, .option-button-compact) {
+    padding: 5px 18px 5px 8px;
+    line-height: 1.33;
+  }
+  #root .study .learning-point { padding: 6px 10px !important; }
+  #root .study .learning-point p { line-height: 1.42 !important; }
+  #root .study .question-text > div:has(.inorganic-question-display) { margin-top: 2px; }
+  #root .study .question-text .question-context { line-height: 1.35; }
+}
+@media (max-width: 345px) {
+  #root .study .question-header .figure-open {
+    justify-content: center;
+    width: 44px;
+    font-size: 0;
+    gap: 0;
+  }
+  #root .study .question-header .figure-open svg { width: 22px; height: 22px; }
+}
+
+
+/* In a low, wide viewport the answer, feedback and actions share a row.
+   Lists and the expanded explanation can still grow naturally when needed. */
+@media (orientation: landscape) and (min-width: 550px) and (max-height: 580px) {
+  #root:has(.study) {
+    --space: 6px;
+    --prompt: clamp(16px, .84rem, 20px);
+    --read: clamp(15px, .8rem, 20px);
+    --note: clamp(14px, .75rem, 18px);
+  }
+  #root .study { padding: 2px 0 4px; }
+  #root .study .quiz-header {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    gap: 0 10px;
+  }
+  #root .study .quiz-header h1 { font-size: 17px; }
+  #root .study .quiz-header-buttons { grid-area: 1/4; }
+  #root .study .quiz-header-buttons button { min-width: 52px; font-size: 14px; padding: 0 6px !important; }
+  #root .study .progress-text { font-size: 14px; }
+  #root .study .progress-bar-mini { grid-row: 2; height: 3px; }
+  #root .study .score-display { grid-area: 1/3; justify-content: end; gap: 0 7px; }
+  #root .study .score-display > span { font-size: 12px; }
+  #root .study .study-board {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    align-items: center;
+    column-gap: 12px;
+    --card: clamp(85px, 100svh - 280px, 188px);
+    --choice: 44px;
+    --figure: clamp(82px, 100svh - 270px, 210px);
+    --equation: clamp(100px, 100svh - 282px, 180px);
+  }
+  #root .study .study-board .question-header { grid-column: 1; }
+  #root .study .study-board .question-text-inline { line-height: 1.3 !important; }
+  #root .study .study-board .question-name-area h2 { font-size: var(--prompt) !important; }
+  #root .study .study-board :is(.options-container,.options-grid-compact) {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  #root .study .study-board > :is(.structure-viewer, .reaction-equation-area) { grid-area: 2/1; }
+  #root .study .study-board :is(.option-button,.option-button-compact) {
+    padding: 4px 19px 4px 9px;
+    line-height: 1.32;
+  }
+  #root .study .study-board :is(.result-icon,.result-icon-small) { right: 4px; top: 4px; font-size: 14px; }
+  #root .study[data-quiz="name-to-structure"] .question-header { grid-column: 1/-1; }
+  #root .study[data-quiz="name-to-structure"] .reaction-question-line {
+    display: flex; align-items: center; justify-content: start; gap: 14px; flex-flow: row nowrap;
+  }
+  #root .study[data-quiz="name-to-structure"] .question-text-inline { white-space: nowrap; }
+  #root .study .study-board .options-container-structure {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  #root .study .study-board .options-container-structure:has(> .option-button-structure:last-child:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  #root .study .study-board .option-button-structure {
+    padding: 14px 4px 3px;
+    min-height: 95px;
+  }
+  #root .study .study-board .option-compound-name-hint { font-size: 13px; line-height: 1.2; }
+  #root .study .study-board .reaction-equation-area { grid-template-columns: 1fr .88fr 1fr; gap: 4px; }
+  #root .study .study-board .reaction-equation-area .label { display: none; }
+  #root .study .study-board .reaction-equation-area :is(.reactant-block,.product-block) {
+    grid-template-rows: auto minmax(0,1fr);
+    gap: 1px;
+  }
+  #root .study .study-board .reaction-equation-area .arrow-block { padding-bottom: 44px; }
+  #root .study .study-board .reaction-equation-area .figure-open { font-size: 0; padding: 0 !important; gap: 0; justify-content: center; }
+  #root .study .study-board .reaction-equation-area :is(.name-box,.reagent-box) { font-size: 14px; line-height: 1.15; }
+  #root .study .study-board .reaction-arrow { font-size: 20px; }
+  #root .study .study-board .reaction-equation-area .reagent-box { line-height: 1.32; }
+  #root .study .study-board .reaction-equation-area .name-box { line-height: 1.25; }
+  #root .study :is(.study-result, .question-section, .question-area) { align-self: center; }
+  #root .study .study-result { grid-column: 1/-1; column-gap: 6px; }
+  #root .study .study-result :is(.show-names-button, .ai-tutor-toggle, .next-button-mobile,.next-button-inline) {
+    font-size: 14px;
+    padding: 0 7px !important;
+  }
+  #root .study .study-result :is(.next-button-mobile,.next-button-inline) { min-width: 70px; }
+  #root .study .learning-point { padding: 5px 9px !important; }
+  #root .study .learning-point p { line-height: 1.35 !important; }
+}
+@media (orientation: landscape) and (min-width: 550px) and (max-height: 580px) {
+  #root .study .study-result { grid-template-columns: minmax(0,1fr) auto auto auto auto; }
+  #root .study .study-result .learning-point { grid-area: 1/1; }
+  #root .study .study-result .result-action-inline { grid-area: 1/2; }
+  #root .study .study-result .show-names-button { grid-area: 1/3; }
+  #root .study .study-result .ai-tutor-toggle { grid-area: 1/4; }
+  #root .study .study-result :is(.next-button-mobile,.next-button-inline) { grid-area: 1/5; }
+  #root .study .study-result:has(.ai-tutor-body) .learning-point { grid-row: 1; }
+  #root .study .study-result .study-review:not([open]),
+  #root .study .study-result:has(.ai-tutor-body) .study-review:not([open]) { grid-area: 1/1; }
+}
+@media (max-width: 540px) and (max-height: 950px), (orientation: landscape) and (min-width: 550px) and (max-height: 580px) {
+  #root .study .study-result .inorganic-detail:not([open]) {
+    position: relative;
+    grid-area: 2/1/auto/-1;
+    justify-self: end;
+    align-self: start;
+  }
+  #root .study .inorganic-explanation-panel .learning-point { grid-row: 2; }
+  #root .study .study-result .inorganic-detail:not([open]) summary {
+    margin: 0;
+    padding: 5px 10px 4px 0;
+    color: var(--focus);
+    font: 600 14px/1.45 var(--study-font);
+  }
+  #root .study .study-result .inorganic-detail[open] { grid-row: 4; }
+}
+
+@media (max-width: 377px) {
+  #root .study .result-action-inline span { font-size: 15px; }
+  #root .study .study-result .ai-tutor .ai-tutor-toggle { font-size: 13px; }
+  #root .study .study-result .show-names-button { font-size: 13px; }
+}
+@media (max-width: 359px) {
+  #root .study[data-quiz="reaction"] .study-board,
+  #root .study[data-quiz="substitution"] .study-board { --note: clamp(14px, .70rem, 17px); --prompt: clamp(16px, .8rem, 20px); }
+  #root .study .reaction-equation-area .reagent-box { font-size: clamp(14px, .7rem, 17px); }
+  #root .study .reaction-equation-area .arrow-block { height: 49px; }
+  #root .study .reaction-equation-area .name-box { font-size: clamp(14px, .7rem, 17px); }
+}
+
+@media (orientation: landscape) and (min-width: 550px) and (max-height: 580px) {
+  #root .study .study-result .inorganic-detail:not([open]) { grid-area: 1/1; }
+  #root .study .study-result .inorganic-explanation-panel .learning-point { grid-area: 1/1; }
+}
+@media (max-width: 359px) {
+  #root .study:is([data-quiz="a"],[data-quiz="b"],[data-quiz="c"]) .study-board {
+    --note: clamp(14px, .7rem, 17px);
+    --prompt: clamp(16px, .8rem, 20px);
+    --read: clamp(15px, .76rem, 19px);
+  }
+}
+
+
+/* Leave room for the digits added by scoring, including after a previous run.
+   This prevents a 4- or 5-digit result from wrapping the header as it arrives. */
+/* A previous perfect score adds a 2-digit count. Keep it on the same
+   line as the current score, without shortening labels on the result page. */
+.score-display .score-short { display: none; }
+#root .study .score-display .score-text { min-width: 7.8em; }
+#root .study .score-display .percentage { min-width: 6.2em; }
+@media (max-width: 480px) {
+  #root .study .score-display { column-gap: 7px; }
+  #root .study .score-display .score-label { display: none; }
+  #root .study .score-display .score-short { display: inline; }
+  #root .study .score-display .score-text { min-width: 6.4em; }
+}
+#root .study .score-display > span { font-size: clamp(12px, .67rem, 15px); }
+@media (max-width: 380px), (orientation: landscape) and (max-height: 580px) {
+  #root .study .score-display > span { font-size: 12px; }
+  #root .study .score-display { column-gap: 7px; }
+}
+#root .study .figure-scale > .product-block { display: contents; }
+#root .study .figure-scale .product-block > :is(.label,.name-box) { display: none; }
+/* The disclosure fits beside the heading. Its hit area ends before the body copy. */
+#root .study .study-result .study-review:not([open]) > summary {
+  min-height: 0;
+  padding: 7px 10px 3px;
+  font: 600 14px/1.4 var(--study-font);
+}
+@media (max-width: 540px) and (max-height: 950px), (orientation: landscape) and (min-width: 550px) and (max-height: 580px) {
+  #root .study .study-result :is(.study-review,.inorganic-detail):not([open]) > summary {
+    padding: 5px 9px 3px;
+    min-height: 0;
+    font: 600 14px/1.4 var(--study-font);
+  }
+}
+@media (max-width: 540px) and (min-height: 769px) {
+  html[data-text-size="lg"] #root:has(.study) { --space: 7px; }
+  html[data-text-size="lg"] #root .study .quiz-header { row-gap: 2px; }
+  html[data-text-size="lg"] #root .study .study-board {
+    --figure: clamp(140px, 100svh - 650px, 310px);
+    --equation: clamp(64px, (100svh - 720px) / 2, 127px);
+    --card: clamp(130px, (100svh - 480px) / 2, 227px);
+  }
+  html[data-text-size="lg"] #root .study .study-board :is(.option-button,.option-button-compact) {
+    padding: 6px 18px 6px 8px;
+    line-height: 1.32;
+  }
+  html[data-text-size="lg"] #root .study .learning-point { padding: 6px 10px !important; }
+  html[data-text-size="lg"] #root .study .learning-point p { line-height: 1.36 !important; }
+}
+
+@media (max-width: 540px) and (min-height: 651px) {
+ html[data-text-size="lg"] #root .study[data-quiz="c"] .study-board {
+   --read: 19px;
+   --prompt: 20px;
+   --note: 18px;
+ }
+ html[data-text-size="lg"] #root .study[data-quiz="c"] .study-board .question-context {
+   font-size: var(--note);
+   line-height: 1.35;
+ }
+ html[data-text-size="lg"] #root .study[data-quiz="c"] .study-board .question-title {
+   line-height: 1.32 !important;
+ }
+ html[data-text-size="lg"] #root .study[data-quiz="c"] .study-board .option-button {
+   line-height: 1.3;
+   padding: 5px 17px 5px 7px;
+ }
+}
+
+@media (min-width: 1024px) and (min-height: 720px) {
+  #root .study .study-result :is(.next-button-mobile,.next-button-inline) {
+    min-height: 56px;
+    min-width: 96px;
+  }
+}
+/* Keep the explanation heading and the disclosure side by side at narrow widths. */
+@media (max-width: 370px) {
+  #root .study .study-result :is(.study-review,.inorganic-detail):not([open]) summary {
+    padding: 6px 7px 3px 2px;
+    font-size: 13px;
+  }
+}
+
+
+/* Phones with the browser bars visible still need four usable options.
+   Prefer tighter gaps to smaller text. Keep vertical overflow available. */
+@media (max-width: 540px) and (max-height: 659px) {
+  #root:has(.study) { --space: 5px; }
+  #root .study .study-board { --equation: 58px; }
+  #root .study .reaction-equation-area { row-gap: 2px; }
+  #root .study .reaction-equation-area .arrow-block { height: 46px; }
+  #root .study .study-result .learning-point { padding: 5px 8px !important; }
+  #root .study .study-result .learning-point p { line-height: 1.32 !important; }
+  #root .study .study-board .option-button { padding: 5px 17px 5px 7px; line-height: 1.3; }
+  #root .study[data-quiz="c"] .study-board .option-button { padding-left: 6px; line-height: 1.27; }
+  #root .study[data-quiz="c"] .study-board .question-context { line-height: 1.32; }
+  #root .study[data-quiz="c"] .study-board .question-title { line-height: 1.3 !important; }
+  #root .study[data-quiz="c"] .study-board .inorganic-question-display { line-height: 1.25; }
+  #root .study[data-quiz="c"] .study-board .learning-point p { margin-top: 1px !important; }
+}
+
+
+/* Small displays with very little height: put the cue in the text flow
+   and keep the molecular comparison and action buttons in view. */
+@media (max-width: 540px) and (max-height: 620px) {
+  #root:has(.study) { --tools: 48px; --space: 4px; }
+  #root:has(.study) .sound-selector-global { top: 2px; }
+  #root:has(.study) .learning-session-label { margin-top: 0; font-size: 13px; line-height: 1.25; }
+  #root .study { padding-top: 1px; }
+  #root .study .study-board {
+    --figure: clamp(90px, 100svh - 480px, 114px);
+    --equation: clamp(47px, (100svh - 470px) / 2, 58px);
+  }
+  #root .study .reaction-equation-area .arrow-block { height: 44px; }
+  #root .study .study-board :is(.option-button,.option-button-compact) { padding: 4px 16px 4px 6px; }
+  #root .study .study-result { row-gap: 4px; }
+  #root .study .study-result .learning-point { padding: 4px 8px !important; }
+  #root .study .study-result:not(:has(details.inorganic-detail, details.study-review)) .learning-point > strong { margin-right: .65em; }
+  #root .study .study-result:not(:has(details.inorganic-detail, details.study-review)) .learning-point > p:first-of-type { display: inline; }
+  #root .study .study-result .learning-point p { margin-top: 0 !important; }
+  #root .study .study-result :is(.study-review,.inorganic-detail):not([open]) summary { padding-block: 4px 2px; }
+  html:not([data-text-size="lg"]) #root .study .study-board {
+    --read: 15px;
+    --note: 14px;
+    --prompt: 16px;
+  }
+  #root .study .study-board :is(.question-title,.question-text-inline) { line-height: 1.3 !important; }
+  #root .study .question-area .question-text { margin-top: 2px; }
+}
+
+@media (max-width: 540px) and (max-height: 620px) {
+  #root .study[data-quiz="c"] .question-area .question-text { margin-top: 0; }
+  #root .study[data-quiz="c"] .question-text > div:has(.inorganic-question-display) { margin-top: 0; }
+  #root .study[data-quiz="c"] .study-board .learning-point { padding-block: 3px !important; }
+  #root .study[data-quiz="c"] .study-board .learning-point p { line-height: 1.29 !important; }
+}
+
+
+/* Keep the hidden condition and the revealed equation the same height.
+   In landscape, the magnifier belongs next to the arrow below the reagent. */
+@media (orientation: landscape) and (min-width: 550px) and (max-height: 580px) {
+  #root:has(.study) { --tools: 48px; --space: 5px; }
+  #root:has(.study) .sound-selector-global { top: 2px; }
+  #root:has(.study) .learning-session-label { margin: 1px auto 0; font: 600 13px/1.28 var(--study-font); }
+  #root .study .study-board .reaction-equation-area {
+    grid-template-columns: 1fr 1.12fr 1fr;
+    grid-template-rows: var(--equation);
+  }
+  #root .study .study-board .reaction-equation-area .arrow-block {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) 44px;
+    padding-bottom: 0;
+    width: 100%;
+  }
+  #root .study .study-board .reaction-arrow { align-self: center; justify-self: start; margin-left: 4px; }
+  #root .study .study-board .reaction-equation-area .figure-open { justify-self: end; }
+  #root .study .study-board .reaction-equation-area .reagent-box { line-height: 1.26; padding-bottom: 3px; }
+  #root .study .study-result .learning-point { padding: 4px 8px !important; }
+  #root .study .study-result .learning-point p { margin-top: 1px !important; line-height: 1.32 !important; }
+}
+@media (orientation: landscape) and (min-width: 550px) and (max-width: 779px) and (max-height: 580px) {
+  #root:has(.study) { --inset: max(6px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  #root .study .study-board {
+    --prompt: clamp(16px, .8rem, 20px);
+    --read: clamp(15px, .75rem, 19px);
+    --note: clamp(14px, .7rem, 17px);
+    --figure: clamp(79px, 100svh - 287px, 200px);
+    --equation: clamp(100px, 100svh - 291px, 180px);
+    column-gap: 8px;
+  }
+  #root .study .quiz-header { column-gap: 6px; }
+  #root .study .study-board :is(.option-button,.option-button-compact) {
+    padding: 4px 16px 4px 6px;
+    line-height: 1.27;
+  }
+  #root .study .study-board .question-header .figure-open {
+    width: 44px; justify-content: center; gap: 0; padding: 0 !important; font-size: 0;
+  }
+  #root .study .study-board .question-header .figure-open svg { width: 21px; height: 21px; }
+  #root .study .study-board .reaction-equation-area { grid-template-columns: 1fr 1.16fr 1fr; }
+  #root .study .study-result { column-gap: 5px; }
+  #root .study .study-result :is(.ai-tutor .ai-tutor-toggle,.show-names-button) { font-size: 13px; padding: 0 6px !important; }
+  #root .study .study-result .result-action-inline span { font-size: 15px; }
+  #root .study .study-result .learning-point strong { font-size: 14px; }
+}
+
+@media (orientation: landscape) and (min-width: 550px) and (max-height: 580px) {
+  #root .study .study-result:has(.study-review) .learning-point { grid-area: 1/1; }
+  #root .study .study-board .reaction-equation-area .reagent-box sub { vertical-align: -.17em; }
+}
+
+
+/* In a very short landscape viewport the adjustable tools and progress
+   sit in one band. Do not overlay the body when a long question scrolls. */
+@media (orientation: landscape) and (min-width: 550px) and (max-height: 362px) {
+  #root:has(.study) {
+    --short-tools: 300px;
+    --space: 4px;
+    --inset: max(5px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --sfx: 62px;
+  }
+  #root:has(.study) .text-size-bar {
+    width: var(--short-tools);
+    margin: 0 auto 0 0;
+    position: relative;
+    z-index: 2;
+    padding: 0 calc(var(--sfx) + 4px) 0 var(--inset);
+    gap: 3px;
+    border-bottom: none;
+  }
+  #root:has(.study) .theme-control select {
+    padding: 0 3px;
+    width: 96px;
+    font-size: 16px;
+  }
+  #root:has(.study) :is(.theme-sample,.theme-icon,.text-size-label) { display: none; }
+  #root:has(.study) .sound-selector-global {
+    position: absolute;
+    top: 2px;
+    left: calc(var(--short-tools) - var(--sfx));
+    right: auto;
+  }
+  #root:has(.study) .sound-selector-toggle { font-size: 12px; }
+  #root:has(.study) .sound-selector-expanded { max-width: calc(var(--short-tools) - 8px); }
+  #root:has(.study) > .App { margin-top: calc(-1 * var(--tools)); }
+  #root .study { padding: 2px 0 3px; }
+  #root .study .quiz-header {
+    min-height: 48px;
+    padding-left: var(--short-tools);
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 22px auto;
+    row-gap: 1px;
+    align-items: center;
+  }
+  #root .study .quiz-header h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #root .study .quiz-header .progress-text { grid-area: 1/1; }
+  #root .study .quiz-header-buttons { grid-area: 1/2/3/3; gap: 4px; }
+  #root .study .quiz-header-buttons button { min-width: 44px; padding: 0 4px !important; font-size: 13px; }
+  #root .study .quiz-header .score-display {
+    grid-area: 2/1; justify-content: start; flex-wrap: nowrap; gap: 0; position: relative;
+  }
+  #root .study .score-display :is(.score-text, .percentage) { min-width: 0; font-size: 12px; }
+  #root .study .score-display .top-score-text { display: none; }
+  #root .study .score-display .percentage { position: absolute; right: 0; bottom: calc(100% + 3px); font-size: 12px; }
+  #root .study .quiz-header .progress-text { font-size: 12px; }
+  #root .study .quiz-header .quiz-header-buttons { gap: 3px; }
+  #root .study .quiz-header .quiz-header-buttons button { padding: 0 3px !important; font-size: 12px; }
+  #root .study[data-quiz="c"] .study-board:not(:has(.question-context)) {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+  #root .study .progress-bar-mini { grid-area: 3/1/auto/-1; margin: 0 0 0 calc(-1 * var(--short-tools)); width: calc(100% + var(--short-tools)); }
+  #root:has(.study) .learning-session-label { order: 2; margin: 0 auto; font-size: 12px; }
+  #root .study .study-board {
+    --card: 90px; --figure: 82px; --equation: 100px;
+    gap: 4px 7px;
+  }
+  #root .study .study-board .option-button-structure { min-height: 90px; }
+  #root .study .study-board :is(.option-button,.option-button-compact) {
+    padding: 3px 15px 3px 6px; line-height: 1.25;
+  }
+  #root .study .study-result { align-items: start; }
+  #root .study .study-result .learning-point { padding: 3px 6px !important; }
+  #root .study .study-result .learning-point p { line-height: 1.26 !important; margin-top: 0 !important; }
+  #root .study .study-result:not(:has(details.inorganic-detail,details.study-review)) .learning-point > strong { margin-right: .55em; }
+  #root .study .study-result:not(:has(details.inorganic-detail,details.study-review)) .learning-point > p:first-of-type { display: inline; }
+  #root .study .study-result .result-action-inline { padding-top: 10px; }
+}

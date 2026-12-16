@@ -43,7 +43,7 @@ function App() {
   // A long menu or a scrolled range must not obscure the next screen's header.
   // Changing the palette or text size in place should keep the current position.
   useLayoutEffect(() => {
-    if (quizSettings?.learningMode || document.documentElement.dataset.theme) window.scrollTo(0, 0);
+    if (quizSettings || document.documentElement.dataset.theme) window.scrollTo(0, 0);
   }, [activeUser, selectedCategory, selectedMode, quizSettings]);
   const [compounds, setCompounds] = useState<Compound[]>([]);
   const [reactions, setReactions] = useState<number>(0); // モード④⑤用のreactions数
