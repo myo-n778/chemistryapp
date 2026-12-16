@@ -65,7 +65,7 @@ const fixtures = Object.fromEntries(['inorganic','compounds','reactions','experi
         return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixtures[key]||[])});
       });
       await p.goto(base);await p.getByRole('group',{name:'文字の大きさ'}).getByRole('button',{name:'大',exact:true}).click();
-      await p.getByRole('button',{name:/02 \/ INORGANIC/}).click();await p.getByRole('button',{name:new RegExp('^タイプ'+type)}).click();
+      await p.getByRole('button',{name:/^無機化学/}).click();await p.getByRole('button',{name:new RegExp('^タイプ'+type)}).click();
       assert.equal(await p.locator('.learning-mode-list [aria-pressed=true] strong').innerText(),'単元順');
       for(const mode of ['単元順','単元内ランダム','完全ランダム']) {
         await p.getByRole('button',{name:new RegExp('^'+mode)}).click();

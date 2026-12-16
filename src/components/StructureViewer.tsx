@@ -10,166 +10,47 @@ interface StructureViewerProps {
   compoundName?: string;
 }
 
+const colors: Record<string, string> = {
+  C: '#ffa500', O: '#ffffff', H: '#87CEEB', N: '#1947d7', Cl: '#00ff00',
+  Br: '#8b4513', F: '#90ee90', I: '#9400d3', Na: '#c0c0c0',
+};
+const radii: Record<string, number> = { C: 22, O: 20, N: 20, Cl: 24, Br: 26, I: 28, Na: 24, 'N⁺': 24, 'O⁻': 24, 'Na⁺': 29, '*': 0 };
+const offsets = { single: [0], double: [-5, 5], triple: [-7, 0, 7] };
+
 export const StructureViewer: React.FC<StructureViewerProps> = ({
-  structure,
-  width,
-  height,
-  size,
-  compoundName,
+  structure, width, height, size,
 }) => {
-  // ベンゼン環かどうかを判定（ベンゼン、トルエン、クロロベンゼンなど）
-  const isBenzeneRing = compoundName && (
-    compoundName === 'ベンゼン' ||
-    compoundName.includes('ベンゼン') ||
-    compoundName.includes('トルエン') ||
-    compoundName.includes('クロロベンゼン') ||
-    compoundName.includes('ブロモベンゼン') ||
-    compoundName.includes('フェノール') ||
-    compoundName.includes('ベンズアルデヒド') ||
-    compoundName.includes('安息香酸') ||
-    compoundName.includes('アニリン')
-  );
-  // 原子の半径を取得する関数
-  const getAtomRadius = (element: string) => {
-    if (element === 'C') return isBenzeneRing ? 18 : 22;
-    if (element === 'O') return 20;
-    if (element === 'N') return 20;
-    if (element === 'Cl') return 24;
-    if (element === 'Br') return 26;
-    if (element === 'F') return 18;
-    if (element === 'I') return 28;
-    if (element === 'Na') return 24;
-    return 18; // H
-  };
-
-  // 原子が存在しない場合はエラーメッセージを表示
-  if (!structure.atoms || structure.atoms.length === 0) {
-    return (
-      <div className="structure-viewer" style={{ padding: '20px', textAlign: 'center', color: '#888' }}>
-        <p>構造式データがありません</p>
-      </div>
-    );
+  // 「*」は隣の繰り返し単位との接続位置。原子の丸や元素記号は描かない。
+  const atoms = structure.atoms?.filter(a => a.element !== '*');
+  if (!atoms?.length) return <div className="structure-viewer">構造式データがありません</div>;
+  const endpoints = structure.atoms.filter(a => a.element === '*').sort((a, b) => a.x - b.x);
+  const repeat = endpoints.length === 2;
+  const byId = new Map(structure.atoms.map(a => [a.id, a]));
+  const valence = new Map<string, number>();
+  for (const bond of structure.bonds) {
+    for (const id of [bond.from, bond.to]) {
+      valence.set(id, (valence.get(id) || 0) + (offsets[bond.type]?.length || 0));
+    }
   }
-
-  // 分子の座標範囲（原子の半径を含む）を計算して見切れを防止
-  const minX = Math.min(...structure.atoms.map(a => a.x - getAtomRadius(a.element)));
-  const maxX = Math.max(...structure.atoms.map(a => a.x + getAtomRadius(a.element)));
-  const minY = Math.min(...structure.atoms.map(a => a.y - getAtomRadius(a.element)));
-  const maxY = Math.max(...structure.atoms.map(a => a.y + getAtomRadius(a.element)));
-
-  // 有効な数値かチェック（InfinityやNaNを防ぐ）
-  if (!isFinite(minX) || !isFinite(maxX) || !isFinite(minY) || !isFinite(maxY)) {
-    return (
-      <div className="structure-viewer" style={{ padding: '20px', textAlign: 'center', color: '#888' }}>
-        <p>構造式データが無効です</p>
-      </div>
-    );
+  // 芳香環で省略されている水素は CH として読めるようにする。
+  const label = (a: StructureData['atoms'][number]) =>
+    a.element === 'C' && valence.get(a.id) === 3 ? 'CH' : a.element;
+  const radius = (el: string) => radii[el] ?? 18;
+  const left = Math.min(...structure.atoms.map(a => a.x - radius(a.element)));
+  const right = Math.max(...structure.atoms.map(a => a.x + radius(a.element)));
+  const top = Math.min(...atoms.map(a => a.y - radius(a.element))) - (repeat ? 16 : 0);
+  const bottom = Math.max(...atoms.map(a => a.y + radius(a.element))) + (repeat ? 16 : 0);
+  if (![left, right, top, bottom].every(Number.isFinite)) {
+    return <div className="structure-viewer">構造式データが無効です</div>;
   }
-
-  // 図を最大化するためマージンを極限（2）に設定
-  const padding = 2;
-  const viewBoxX = minX - padding;
-  const viewBoxY = minY - padding;
-  const viewBoxWidth = (maxX - minX) + padding * 2;
-  const viewBoxHeight = (maxY - minY) + padding * 2;
-  const getBondStrokeWidth = (type: 'single' | 'double' | 'triple') => {
-    switch (type) {
-      case 'single':
-        return 4;
-      case 'double':
-        return 4;
-      case 'triple':
-        return 4;
-      default:
-        return 4;
-    }
-  };
-
-  const getBondOffset = (type: 'single' | 'double' | 'triple', index: number) => {
-    if (type === 'double') {
-      return index === 0 ? -5 : 5;
-    }
-    if (type === 'triple') {
-      if (index === 0) return -6;
-      if (index === 1) return 0;
-      return 6;
-    }
-    return 0;
-  };
-
-  const renderBond = (bond: typeof structure.bonds[0], index: number) => {
-    const fromAtom = structure.atoms.find(a => a.id === bond.from);
-    const toAtom = structure.atoms.find(a => a.id === bond.to);
-
-    if (!fromAtom || !toAtom) return null;
-
-    const offset = getBondOffset(bond.type, index);
-    const strokeWidth = getBondStrokeWidth(bond.type);
-
-    const dx = toAtom.x - fromAtom.x;
-    const dy = toAtom.y - fromAtom.y;
-    const length = Math.sqrt(dx * dx + dy * dy);
-    const perpX = -dy / length;
-    const perpY = dx / length;
-
-    // 原子の半径を考慮して結合線の開始点と終了点を調整
-    const getAtomRadius = (element: string) => {
-      if (element === 'C') {
-        // ベンゼン環の炭素は水素と同じサイズ
-        return isBenzeneRing ? 18 : 22;
-      }
-      if (element === 'O') return 20;
-      if (element === 'N') return 20;
-      if (element === 'Cl') return 24;
-      if (element === 'Br') return 26;
-      if (element === 'F') return 18;
-      if (element === 'I') return 28;
-      if (element === 'Na') return 24;
-      return 18; // H
-    };
-    const fromRadius = getAtomRadius(fromAtom.element);
-    const toRadius = getAtomRadius(toAtom.element);
-
-    // 原子の中心から端までのベクトル
-    const fromOffsetX = (dx / length) * fromRadius;
-    const fromOffsetY = (dy / length) * fromRadius;
-    const toOffsetX = (-dx / length) * toRadius;
-    const toOffsetY = (-dy / length) * toRadius;
-
-    const x1 = fromAtom.x + fromOffsetX + perpX * offset;
-    const y1 = fromAtom.y + fromOffsetY + perpY * offset;
-    const x2 = toAtom.x + toOffsetX + perpX * offset;
-    const y2 = toAtom.y + toOffsetY + perpY * offset;
-
-    return (
-      <line
-        key={`${bond.from}-${bond.to}-${index}`}
-        x1={x1}
-        y1={y1}
-        x2={x2}
-        y2={y2}
-        stroke="#ffffff"
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeOpacity={1}
-      />
-    );
-  };
-
-  const bondsToRender = structure.bonds.flatMap((bond) => {
-    if (bond.type === 'single') {
-      return [renderBond(bond, 0)];
-    } else if (bond.type === 'double') {
-      return [renderBond(bond, 0), renderBond(bond, 1)];
-    } else if (bond.type === 'triple') {
-      return [renderBond(bond, 0), renderBond(bond, 1), renderBond(bond, 2)];
-    }
-    return [];
-  });
+  const padding = 8;
+  const viewBoxWidth = right - left + 2 * padding;
+  const viewBoxHeight = bottom - top + 2 * padding + (repeat ? 32 : 0);
+  const dense = viewBoxWidth > 405 || viewBoxHeight > 420 || atoms.length > 18;
 
   return (
     <div
-      className="structure-viewer"
+      className={`structure-viewer${dense ? ' structure-dense' : ''}`}
       style={{
         width: width || size || undefined,
         height: height || size || undefined,
@@ -177,114 +58,53 @@ export const StructureViewer: React.FC<StructureViewerProps> = ({
       }}
     >
       <svg
-        viewBox={`${viewBoxX} ${viewBoxY} ${viewBoxWidth} ${viewBoxHeight}`}
+        viewBox={`${left - padding} ${top - padding} ${viewBoxWidth} ${viewBoxHeight}`}
         preserveAspectRatio="xMidYMid meet"
-        style={{
-          maxHeight: height || size ? 'none' : undefined
-        }}
       >
-        {structure.atoms
-          .filter(() => {
-            // 水素原子の表示ルール:
-            // 1. スプレッドシートのデータにある場合は表示する
-            // (以前のベンゼン環で一律非表示にするロジックを削除)
-            return true;
-          })
-          .map(atom => (
+        {structure.bonds.map(({ from, to, type }) => {
+          const p = byId.get(from);
+          const q = byId.get(to);
+          if (!p || !q) return null;
+          const dx = q.x - p.x;
+          const dy = q.y - p.y;
+          const length = Math.hypot(dx, dy);
+          if (!length) return null;
+          // 線の端は原子の下へ入れる。二重・三重結合も円周で自然に切れる。
+          return offsets[type]?.map(offset => {
+            const x = -dy * offset / length;
+            const y = dx * offset / length;
+            return <line key={`${from}-${to}-${offset}`} x1={p.x + x} y1={p.y + y}
+              x2={q.x + x} y2={q.y + y} stroke="#fff" strokeWidth={4} strokeLinecap="round" />;
+          });
+        })}
+        {repeat && (
+          <g>
+            {endpoints.map(({ id, x }, i) => {
+              const edge = x + (i ? -38 : 38);
+              const tip = edge + (i ? -15 : 15);
+              return <path key={id} d={`M ${tip} ${top} H ${edge} V ${bottom} H ${tip}`}
+                fill="none" stroke="#fff" strokeWidth={4} />;
+            })}
+            <text x={right - 30} y={bottom + 24} fill="#fff" fontSize={34} fontStyle="italic">n</text>
+          </g>
+        )}
+        {atoms.map(atom => {
+          const base = atom.element.replace(/[⁺⁻]/g, '');
+          const color = colors[base] ?? colors.H;
+          return (
             <g key={atom.id}>
-              <circle
-                cx={atom.x}
-                cy={atom.y}
-                r={
-                  atom.element === 'C' ? (isBenzeneRing ? 18 : 22) :
-                    atom.element === 'O' ? 20 :
-                      atom.element === 'N' ? 20 :
-                        atom.element === 'Cl' ? 24 :
-                          atom.element === 'Br' ? 26 :
-                            atom.element === 'F' ? 18 :
-                              atom.element === 'I' ? 28 :
-                                atom.element === 'Na' ? 24 :
-                                  18 // H
-                }
-                fill={
-                  atom.element === 'C' ? '#ffa500' :
-                    atom.element === 'O' ? '#ffffff' :
-                      atom.element === 'H' ? '#87CEEB' :
-                        atom.element === 'N' ? '#0000ff' :
-                          atom.element === 'Cl' ? '#00ff00' :
-                            atom.element === 'Br' ? '#8b4513' :
-                              atom.element === 'F' ? '#90ee90' :
-                                atom.element === 'I' ? '#9400d3' :
-                                  atom.element === 'Na' ? '#c0c0c0' :
-                                    '#87CEEB' // デフォルトは水色
-                }
-                stroke={
-                  atom.element === 'C' ? '#ffa500' :
-                    atom.element === 'O' ? '#ffffff' :
-                      atom.element === 'H' ? '#87CEEB' :
-                        atom.element === 'N' ? '#0000ff' :
-                          atom.element === 'Cl' ? '#00ff00' :
-                            atom.element === 'Br' ? '#8b4513' :
-                              atom.element === 'F' ? '#90ee90' :
-                                atom.element === 'I' ? '#9400d3' :
-                                  atom.element === 'Na' ? '#c0c0c0' :
-                                    '#87CEEB' // デフォルトは水色
-                }
-                strokeWidth={2}
-                filter={
-                  atom.element === 'C' ? "drop-shadow(0 0 6px rgba(255, 165, 0, 0.9)) drop-shadow(0 0 12px rgba(255, 165, 0, 0.6))" :
-                    atom.element === 'O' ? "drop-shadow(0 0 4px rgba(255, 255, 255, 0.5))" :
-                      atom.element === 'H' ? "drop-shadow(0 0 4px rgba(135, 206, 235, 0.6))" :
-                        atom.element === 'N' ? "drop-shadow(0 0 4px rgba(0, 0, 255, 0.6))" :
-                          atom.element === 'Cl' ? "drop-shadow(0 0 4px rgba(0, 255, 0, 0.6))" :
-                            atom.element === 'Br' ? "drop-shadow(0 0 4px rgba(139, 69, 19, 0.6))" :
-                              atom.element === 'F' ? "drop-shadow(0 0 4px rgba(144, 238, 144, 0.6))" :
-                                atom.element === 'I' ? "drop-shadow(0 0 4px rgba(148, 0, 211, 0.6))" :
-                                  atom.element === 'Na' ? "drop-shadow(0 0 4px rgba(192, 192, 192, 0.6))" :
-                                    "drop-shadow(0 0 4px rgba(135, 206, 235, 0.6))" // デフォルト
-                }
-              />
-              {/* 常に文字を表示するように変更（以前の非表示ロジックを削除） */}
-              {true && (
-                <text
-                  x={atom.x}
-                  y={atom.y}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize={
-                    atom.element === 'C' ? 24 :
-                      atom.element === 'O' ? 22 :
-                        atom.element === 'N' ? 22 :
-                          atom.element === 'Cl' ? 20 :
-                            atom.element === 'Br' ? 20 :
-                              atom.element === 'F' ? 20 :
-                                atom.element === 'I' ? 20 :
-                                  atom.element === 'Na' ? 20 :
-                                    20 // H
-                  }
-                  fill={
-                    atom.element === 'C' ? '#2a1f1a' :
-                      atom.element === 'O' ? '#2a1f1a' :
-                        atom.element === 'H' ? '#2a1f1a' :
-                          atom.element === 'N' ? '#ffffff' :
-                            atom.element === 'Cl' ? '#2a1f1a' :
-                              atom.element === 'Br' ? '#ffffff' :
-                                atom.element === 'F' ? '#2a1f1a' :
-                                  atom.element === 'I' ? '#ffffff' :
-                                    atom.element === 'Na' ? '#2a1f1a' :
-                                      '#2a1f1a' // デフォルトは黒
-                  }
-                  fontWeight="bold"
-                  fontFamily="'Noto Serif', serif"
-                >
-                  {atom.element}
-                </text>
-              )}
+              <circle cx={atom.x} cy={atom.y} r={radius(atom.element)}
+                fill={color} stroke={color} strokeWidth={2} />
+              <text x={atom.x} y={atom.y} textAnchor="middle" dominantBaseline="central"
+                fontSize={label(atom).length > 1 ? 20 : 24}
+                fill={['N', 'Br', 'I'].includes(base) ? '#fff' : '#2a1f1a'}
+                fontWeight="bold" fontFamily="Arial, sans-serif">
+                {label(atom)}
+              </text>
             </g>
-          ))}
-        {bondsToRender}
+          );
+        })}
       </svg>
     </div>
   );
 };
-

@@ -7,15 +7,136 @@
   margin: 0 auto;
   width: 100%;
   max-width: 100%;
-  min-height: 150px;
+  min-height: 0;
   height: auto;
 }
 
 .structure-viewer svg {
   width: 100%;
   height: auto;
-  min-height: 150px;
+  min-height: 0;
   max-height: 350px;
   background: transparent;
   border-radius: 6px;
+}
+
+/* 図の寸法を親の枠に揃え、名称や解説との重なりを防ぐ。 */
+html[data-text-size] .structure-viewer {
+  min-width: 0;
+}
+html[data-text-size] .structure-viewer svg {
+  display: block;
+}
+html[data-text-size] .option-button-structure {
+  min-width: 0;
+}
+html[data-text-size] .option-button-structure:hover:not(:disabled) {
+  background: #463427;
+  border-color: #ffd38a;
+}
+html[data-text-size] .reaction-equation-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 0.9fr) minmax(0, 1fr);
+  align-items: start;
+  justify-items: center;
+}
+html[data-text-size] .reaction-equation-area :is(.reactant-block, .product-block, .arrow-block) {
+  width: 100%;
+  min-width: 0;
+}
+html[data-text-size] .reaction-equation-area .arrow-block {
+  align-self: center;
+}
+html[data-text-size] .reaction-equation-area :is(.name-box, .reagent-box, .structure-placeholder) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+html[data-text-size] .reaction-equation-area .structure-viewer {
+  width: 100% !important;
+  max-width: 210px !important;
+  max-height: none;
+  height: auto !important;
+}
+html[data-text-size] .reaction-equation-area .structure-viewer svg {
+  width: 100% !important;
+  max-height: 200px;
+}
+@media (max-width: 767px) {
+  html[data-text-size] .structure-container > .structure-viewer,
+  html[data-text-size] .structure-container > .structure-viewer svg,
+  html[data-text-size] .compound-type-mobile-layout .structure-viewer-wrapper .structure-viewer,
+  html[data-text-size] .compound-type-mobile-layout .structure-viewer-wrapper .structure-viewer svg {
+    max-height: 240px;
+  }
+
+  html[data-text-size] .options-container-structure {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  html[data-text-size] .options-container-structure:has(.structure-dense) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html[data-text-size] .structure-container .option-button-structure .structure-viewer,
+  html[data-text-size] .structure-container .option-button-structure .structure-viewer svg {
+    max-height: 140px;
+  }
+
+  html[data-text-size] .structure-container .option-button-structure .structure-dense,
+  html[data-text-size] .structure-container .option-button-structure .structure-dense svg,
+  html[data-text-size] .structure-container > .structure-dense,
+  html[data-text-size] .structure-container > .structure-dense svg,
+  html[data-text-size] .compound-type-mobile-layout .structure-viewer-wrapper .structure-dense,
+  html[data-text-size] .compound-type-mobile-layout .structure-viewer-wrapper .structure-dense svg {
+    max-height: 300px;
+  }
+
+  html[data-text-size] .reaction-equation-area {
+    gap: 8px;
+  }
+  html[data-text-size] .reaction-equation-area .structure-viewer svg {
+    max-height: 150px;
+  }
+  html[data-text-size] .reaction-equation-area :is(.name-box, .reagent-box) {
+    font-size: max(14px, 0.72rem);
+  }
+}
+@media (max-width: 767px) and (orientation: landscape) {
+  html[data-text-size] .compound-type-mobile-layout:has(.learning-point) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html[data-text-size] .compound-type-mobile-layout:has(.learning-point) .structure-viewer-wrapper {
+    align-self: center;
+  }
+}
+/* 狭い画面では反応物、試薬、生成物を上から順に読む。 */
+@media (max-width: 540px) {
+  html[data-text-size] .reaction-equation-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-text-size] .reaction-equation-area .arrow-block {
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+  }
+  html[data-text-size] .reaction-equation-area .reaction-arrow {
+    flex: 0 0 32px;
+    line-height: 32px;
+    text-align: center;
+    transform: rotate(90deg);
+  }
+  html[data-text-size] .reaction-equation-area .structure-placeholder {
+    display: none;
+  }
+  html[data-text-size] .reaction-equation-area .structure-viewer {
+    max-width: 220px !important;
+    margin-top: 3px;
+  }
+  html[data-text-size] .reaction-equation-area .structure-viewer svg {
+    max-height: 155px;
+  }
 }

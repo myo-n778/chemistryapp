@@ -12,7 +12,7 @@ for(const width of [320,844,1280]){
 const p=await b.newPage({viewport:{width,height:900}});p.setDefaultTimeout(10000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
 await p.addInitScript(()=>{localStorage.setItem('chem.users',JSON.stringify([{userKey:'qa-local',displayName:'確認',isPublic:false,createdAt:1}]));localStorage.setItem('chem.activeUser','qa-local')});
 await p.route('https://script.google.com/**',r=>{if(r.request().method()!=='GET')return r.fulfill({status:200,body:'{}'});let type=new URL(r.request().url()).searchParams.get('type');type=type==='experiment'?'experiments':type==='inorganic-new'?'inorganic':type;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixtures[type]||[])});});
-await p.goto(base);await p.getByRole('group',{name:'文字の大きさ'}).getByRole('button',{name:'大',exact:true}).click();await p.getByRole('button',{name:/01 \/ ORGANIC/}).click();
+await p.goto(base);await p.getByRole('group',{name:'文字の大きさ'}).getByRole('button',{name:'大',exact:true}).click();await p.getByRole('button',{name:/^有機化学/}).click();
 for(const title of modes){
  await p.getByRole('button',{name:new RegExp('^'+title[0])}).click();await p.getByRole('button',{name:'1-10',exact:true}).waitFor();const label=p.getByLabel('選択中の出題タイプ',{exact:true});await label.waitFor();assert.equal(await label.innerText(),'有機化学 · '+title);assert.equal(await label.count(),1);
  for(const name of ['20ずつ','All Questions','10ずつ']){await p.getByRole('button',{name,exact:true}).click();assert.equal(await label.innerText(),'有機化学 · '+title);assert.equal(await label.count(),1);}

@@ -11,7 +11,7 @@ for(const width of [320,844,1280])for(const cat of ['organic','inorganic']){
  const p=await browser.newPage({viewport:{width,height:1000}});p.setDefaultTimeout(12000);const errors=[],requests=[];p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(()=>{localStorage.setItem('chem.users',JSON.stringify([{userKey:'qa-expansion',displayName:'検証',isPublic:false,createdAt:1}]));localStorage.setItem('chem.activeUser','qa-expansion')});
  await p.route('https://script.google.com/**',r=>{if(r.request().method()!=='GET')return r.fulfill({status:200,body:'{}'});const u=new URL(r.request().url()),type=u.searchParams.get('type');if(type)requests.push(type);return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixtures[type==='inorganic-new'?'inorganic':type]||[])});});
- await p.goto(base);await p.getByRole('group',{name:'文字の大きさ'}).getByRole('button',{name:'大',exact:true}).click();await p.getByRole('button',{name:cat==='organic'?/01 \/ ORGANIC/:/02 \/ INORGANIC/}).click();
+ await p.goto(base);await p.getByRole('group',{name:'文字の大きさ'}).getByRole('button',{name:'大',exact:true}).click();await p.getByRole('button',{name:cat==='organic'?/^有機化学/:/^無機化学/}).click();
  await p.getByRole('button',{name:cat==='organic'?/^⑥/:/タイプD/}).click();await p.getByRole('button',{name:'1-10',exact:true}).waitFor();
  const expected=bank.filter(r=>r.category===cat);assert.equal(expected.length,cat==='organic'?78:60);assert(requests.includes('experiment'));assert(!requests.includes('inorganic-new'),'D loaded ABC');
  const label=await p.getByLabel('選択中の出題タイプ',{exact:true}).innerText();assert(label.startsWith(cat==='organic'?'有機化学':'無機化学'));

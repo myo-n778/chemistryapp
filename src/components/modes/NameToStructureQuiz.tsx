@@ -156,15 +156,8 @@ export const NameToStructureQuiz: React.FC<NameToStructureQuizProps> = ({ compou
       return { mode, rangeKey };
     };
 
-    // 範囲内の問題数に合わせて終了判定（範囲内の問題数が指定出題数より少ない場合はその問題数で終了）
-    let expectedQuestions = 10;
-    if (quizSettings?.questionCountMode === 'batch-20') {
-      expectedQuestions = 20;
-    } else if (quizSettings?.questionCountMode === 'batch-40') {
-      expectedQuestions = 40;
-    }
-    const maxQuestions = Math.min(expectedQuestions, compounds.length);
-    if (totalAnswered >= maxQuestions) {
+    // 出題範囲と指定件数を適用済みの配列を、進捗表示と終了判定の両方で使う。
+    if (totalAnswered >= compounds.length) {
       // 最高記録を保存（モード×範囲ごとに分離）
       const { mode, rangeKey } = getModeAndRangeKey();
       saveHighScore(pointScore, score, totalAnswered, mode, rangeKey);

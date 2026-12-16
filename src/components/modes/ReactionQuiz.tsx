@@ -1,3 +1,4 @@
+import { ReactionProduct } from '../ReactionProduct';
 import { useAnswerFeedback } from '../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../utils/quizFeedback';
 import { AiTutorPanel } from '../ai/AiTutorPanel';
@@ -122,24 +123,6 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
   const fromCompound = compounds.find(c => c?.name && cleanString(c.name) === cleanString(currentReaction?.from));
   const toCompound = compounds.find(c => c?.name && cleanString(c.name) === cleanString(currentReaction?.to));
 
-  // デバッグ: なぜtoCompoundが見つからないのか調査
-  if (currentReaction && !toCompound) {
-    console.log('=== DEBUG: toCompound NOT FOUND ===');
-    console.log('Looking for (raw):', currentReaction.to);
-    console.log('Looking for (cleaned):', cleanString(currentReaction.to));
-
-    // 文字コードを比較
-    const targetChars = [...cleanString(currentReaction.to)].map(c => c.charCodeAt(0));
-    console.log('Target char codes:', targetChars);
-
-    // 同じ名前っぽいものを探す（「クロロメタン」を含むもの）
-    const similarCompounds = compounds.filter(c => c.name.includes('クロロ') || c.name.includes('メタン'));
-    console.log('Similar compounds:', similarCompounds.map(c => ({
-      name: c.name,
-      cleaned: cleanString(c.name),
-      charCodes: [...cleanString(c.name)].map(ch => ch.charCodeAt(0))
-    })));
-  }
   const correctValue = currentReaction?.to;
 
   const handleAnswer = (answer: string) => {
@@ -227,15 +210,8 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
       return { mode, rangeKey };
     };
 
-    // 範囲内の問題数に合わせて終了判定（範囲内の問題数が指定出題数より少ない場合はその問題数で終了）
-    let expectedQuestions = 10;
-    if (quizSettings?.questionCountMode === 'batch-20') {
-      expectedQuestions = 20;
-    } else if (quizSettings?.questionCountMode === 'batch-40') {
-      expectedQuestions = 40;
-    }
-    const maxQuestions = Math.min(expectedQuestions, reactions.length);
-    if (totalAnswered >= maxQuestions) {
+    // 出題範囲と指定件数を適用済みの配列を、進捗表示と終了判定の両方で使う。
+    if (totalAnswered >= reactions.length) {
       // 最高記録を保存（モード×範囲ごとに分離）
       const { mode, rangeKey } = getModeAndRangeKey();
       saveHighScore(pointScore, score, totalAnswered, mode, rangeKey);
@@ -548,7 +524,7 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
           {/* 質問文エリア - 余白を最小に */}
           <div className="reaction-question-line">
             <span className="question-text-inline">
-              この反応で、何ができるか？
+              {currentReaction.to.endsWith('色になる') ? 'この反応でどんな変化が見られるか？' : 'この反応で、何ができるか？'}
             </span>
             {showResult && (
               <div className="result-action-inline">
@@ -577,32 +553,12 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
 
             <div className="arrow-block">
               <div className="reagent-box">
-                {currentReaction.reagent}
+                <ChemicalText text={currentReaction.reagent} />
               </div>
               <div className="reaction-arrow">→</div>
             </div>
 
-            <div className="product-block">
-              <span className="label">Product</span>
-              <div className="name-box">
-                {!showResult ? <span className="placeholder">?</span> : currentReaction.to}
-              </div>
-              {/* 正解後に構造式を表示 */}
-              {!showResult ? (
-                <div className="structure-placeholder">?</div>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                  {toCompound ? (
-                    <StructureViewer structure={toCompound.structure} compoundName={toCompound.name} size={200} />
-                  ) : (
-                    <div style={{ color: '#888', fontSize: '0.8rem', marginTop: '10px' }}>
-                      {/* 図が見つからない場合のフォールバック */}
-                      (NO IMAGE: {currentReaction.to})
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
+            <ReactionProduct value={currentReaction.to} compound={toCompound} revealed={showResult} />
           </div>
 
           {showResult && <LearningPoint point={currentReaction.learningPoint} />}

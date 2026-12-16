@@ -12,7 +12,7 @@ const p=await b.newPage({viewport:{width,height:900}});p.setDefaultTimeout(10000
 await p.addInitScript(()=>{localStorage.setItem('chem.users',JSON.stringify([{userKey:'qa-local',displayName:'確認',isPublic:false,createdAt:1}]));localStorage.setItem('chem.activeUser','qa-local')});
 await p.route('https://script.google.com/**',r=>{if(r.request().method()!=='GET')return r.fulfill({status:200,body:'{}'});let type=new URL(r.request().url()).searchParams.get('type');type=type==='experiment'?'experiments':type==='inorganic-new'?'inorganic':type;return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixtures[type]||[])});});
 await p.goto(base);if(zoom!==1)await p.evaluate(z=>document.documentElement.style.zoom=String(z),zoom);
-await p.getByRole('group',{name:'文字の大きさ'}).getByRole('button',{name:'大',exact:true}).click();await p.getByRole('button',{name:/02 \/ INORGANIC/}).click();
+await p.getByRole('group',{name:'文字の大きさ'}).getByRole('button',{name:'大',exact:true}).click();await p.getByRole('button',{name:/^無機化学/}).click();
 for(const type of ['A','B','C']){
 await p.getByRole('button',{name:new RegExp('^タイプ'+type)}).click();await p.locator('.learning-unit-list button').first().waitFor();
 const rects=await p.locator('.learning-mode-list button').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {top:r.top,height:r.height,right:r.right,left:r.left}}));assert(Math.max(...rects.map(r=>r.top))-Math.min(...rects.map(r=>r.top))<2);assert(rects.every(r=>r.height<=60 && r.left>=0 && r.right<=width+1));
