@@ -1,3 +1,4 @@
+import { reactionCondition } from '../../utils/studyQuestions';
 import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
 import { FigureViewer } from '../FigureViewer';
 import { ReactionProduct } from '../ReactionProduct';
@@ -461,7 +462,7 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
 
           <div className="arrow-block">
             <div className="reagent-box">
-              <ChemicalText text={currentReaction.reagent} />
+              <ChemicalText text={reactionCondition(currentReaction.reagent)} />
             </div>
             <div className="reaction-arrow">→</div>
           </div>
@@ -492,7 +493,7 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
         {showResult && (
           <StudyResult correct={selectedAnswer === correctValue} next={handleNext}>
             <AiTutorPanel question={{ id: currentReaction.questionId || `${currentReaction.from}-${currentReaction.to}-${currentReaction.reagent}`, mode: 'reaction', category, prompt: `${currentReaction.from}に${currentReaction.reagent}：何ができる？`, correct: currentReaction.to, selected: selectedAnswer || '', explanation: currentReaction.learningPoint,  }} />
-            <LearningPoint point={currentReaction.learningPoint} />
+            <LearningPoint point={currentReaction.learningPoint} reason={currentReaction.productDistractors?.find(d => d.text === selectedAnswer)?.reason} />
           </StudyResult>
         )}
       </StudyBoard>

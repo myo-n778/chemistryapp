@@ -1,3 +1,4 @@
+import { structureReason } from '../../utils/compoundHints';
 import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
 import { FigureViewer } from '../FigureViewer';
 import { useAnswerFeedback } from '../../utils/useAnswerFeedback';
@@ -434,7 +435,7 @@ export const NameToStructureQuiz: React.FC<NameToStructureQuizProps> = ({ compou
               extra={<button className="show-names-button" type="button" aria-pressed={showAllNames}
                 onClick={() => setShowAllNames(value => !value)}>Show Names</button>}>
               <AiTutorPanel question={{ id: currentCompound.id, mode: 'name-to-structure', category, prompt: `${currentCompound.name}の構造式は？`, correct: currentCompound.name, selected: options.find(c => c.id === selectedAnswer)?.name || '', explanation: currentCompound.learningPoint, correctId: currentCompound.id, selectedId: selectedAnswer || '', structure: currentCompound.structure, }} />
-              <LearningPoint point={currentCompound.learningPoint} />
+              <LearningPoint point={currentCompound.learningPoint} reason={structureReason(currentCompound, options.find(c => c.id === selectedAnswer))} />
             </StudyResult>
           )}
         </StudyBoard>

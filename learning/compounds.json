@@ -91,13 +91,13 @@
   },
   {
     "id": "10",
-    "name": "キシレン",
+    "name": "o-キシレン",
     "type": "芳香族炭化水素",
     "formula": "C6H4(CH3)2",
     "atoms": "[{\"id\":\"atom19\",\"element\":\"C\",\"x\":315,\"y\":346},{\"id\":\"atom20\",\"element\":\"C\",\"x\":418.92304845413264,\"y\":406},{\"id\":\"atom21\",\"element\":\"C\",\"x\":418.92304845413264,\"y\":526},{\"id\":\"atom22\",\"element\":\"C\",\"x\":315,\"y\":586},{\"id\":\"atom23\",\"element\":\"C\",\"x\":211.07695154586736,\"y\":526},{\"id\":\"atom24\",\"element\":\"C\",\"x\":211.0769515458673,\"y\":406.00000000000006},{\"id\":\"atom26\",\"element\":\"C\",\"x\":318,\"y\":260},{\"id\":\"atom27\",\"element\":\"H\",\"x\":318.0,\"y\":198.0},{\"id\":\"atom28\",\"element\":\"H\",\"x\":380.0,\"y\":260.0},{\"id\":\"atom29\",\"element\":\"H\",\"x\":256.0,\"y\":260.0},{\"id\":\"atom30\",\"element\":\"C\",\"x\":500,\"y\":340},{\"id\":\"atom31\",\"element\":\"H\",\"x\":545.76,\"y\":298.16},{\"id\":\"atom32\",\"element\":\"H\",\"x\":543.18,\"y\":384.49},{\"id\":\"atom33\",\"element\":\"H\",\"x\":463.22,\"y\":290.09}]",
     "bonds": "[{\"from\":\"atom19\",\"to\":\"atom20\",\"type\":\"double\"},{\"from\":\"atom20\",\"to\":\"atom21\",\"type\":\"single\"},{\"from\":\"atom21\",\"to\":\"atom22\",\"type\":\"double\"},{\"from\":\"atom22\",\"to\":\"atom23\",\"type\":\"single\"},{\"from\":\"atom23\",\"to\":\"atom24\",\"type\":\"double\"},{\"from\":\"atom24\",\"to\":\"atom19\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom27\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom28\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom29\",\"type\":\"single\"},{\"from\":\"atom19\",\"to\":\"atom26\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom31\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom32\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom33\",\"type\":\"single\"},{\"from\":\"atom20\",\"to\":\"atom30\",\"type\":\"single\"}]",
-    "choice_ids_json": "[\"8\",\"9\",\"11\"]",
-    "learning_point": "キシレンはベンゼン環にメチル基が2個。位置によって異性体がある。"
+    "choice_ids_json": "[\"75\",\"76\",\"9\"]",
+    "learning_point": "ベンゼン環のメチル基が隣り合う1,2位ならo-キシレン。1,3位がm-体、1,4位がp-体。"
   },
   {
     "id": "11",
@@ -527,7 +527,7 @@
     "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":0,\"y\":0},{\"id\":\"C1h1\",\"element\":\"H\",\"x\":-65,\"y\":0},{\"id\":\"C1h2\",\"element\":\"H\",\"x\":65,\"y\":0},{\"id\":\"C1O\",\"element\":\"O\",\"x\":0,\"y\":-65},{\"id\":\"C1OH\",\"element\":\"H\",\"x\":60,\"y\":-65},{\"id\":\"C2\",\"element\":\"C\",\"x\":0,\"y\":84},{\"id\":\"C2O\",\"element\":\"O\",\"x\":75,\"y\":84},{\"id\":\"C3\",\"element\":\"C\",\"x\":0,\"y\":168},{\"id\":\"C3h1\",\"element\":\"H\",\"x\":65,\"y\":168},{\"id\":\"C3O\",\"element\":\"O\",\"x\":-65,\"y\":168},{\"id\":\"C3OH\",\"element\":\"H\",\"x\":-125,\"y\":168},{\"id\":\"C4\",\"element\":\"C\",\"x\":0,\"y\":252},{\"id\":\"C4h1\",\"element\":\"H\",\"x\":-65,\"y\":252},{\"id\":\"C4O\",\"element\":\"O\",\"x\":65,\"y\":252},{\"id\":\"C4OH\",\"element\":\"H\",\"x\":125,\"y\":252},{\"id\":\"C5\",\"element\":\"C\",\"x\":0,\"y\":336},{\"id\":\"C5h1\",\"element\":\"H\",\"x\":-65,\"y\":336},{\"id\":\"C5O\",\"element\":\"O\",\"x\":65,\"y\":336},{\"id\":\"C5OH\",\"element\":\"H\",\"x\":125,\"y\":336},{\"id\":\"C6\",\"element\":\"C\",\"x\":0,\"y\":420},{\"id\":\"C6h1\",\"element\":\"H\",\"x\":-65,\"y\":420},{\"id\":\"C6h2\",\"element\":\"H\",\"x\":65,\"y\":420},{\"id\":\"C6O\",\"element\":\"O\",\"x\":0,\"y\":485},{\"id\":\"C6OH\",\"element\":\"H\",\"x\":60,\"y\":485}]",
     "bonds": "[{\"from\":\"C1\",\"to\":\"C1h1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"C1h2\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"C1O\",\"type\":\"single\"},{\"from\":\"C1O\",\"to\":\"C1OH\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C2O\",\"type\":\"double\"},{\"from\":\"C2\",\"to\":\"C3\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"C3h1\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"C3O\",\"type\":\"single\"},{\"from\":\"C3O\",\"to\":\"C3OH\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"C4\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"C4h1\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"C4O\",\"type\":\"single\"},{\"from\":\"C4O\",\"to\":\"C4OH\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"C5\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"C5h1\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"C5O\",\"type\":\"single\"},{\"from\":\"C5O\",\"to\":\"C5OH\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"C6\",\"type\":\"single\"},{\"from\":\"C6\",\"to\":\"C6h1\",\"type\":\"single\"},{\"from\":\"C6\",\"to\":\"C6h2\",\"type\":\"single\"},{\"from\":\"C6\",\"to\":\"C6O\",\"type\":\"single\"},{\"from\":\"C6O\",\"to\":\"C6OH\",\"type\":\"single\"}]",
     "choice_ids_json": "[\"49\",\"50\",\"54\"]",
-    "learning_point": "フルクトースの開鎖形では、上から2番目の炭素がケトンのカルボニル炭素。アルカリ性ではアルドースにも変化し、フェーリング反応が陽性になる。"
+    "learning_point": "開鎖形のフルクトースは2位がC=O。アルカリ性でアルドースにも変わり、フェーリング反応は陽性。"
   },
   {
     "id": "54",
@@ -556,7 +556,7 @@
     "formula": "BrCH2CH2Br",
     "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":155,\"y\":200},{\"id\":\"C2\",\"element\":\"C\",\"x\":240,\"y\":200},{\"id\":\"C3\",\"element\":\"H\",\"x\":300,\"y\":200},{\"id\":\"H2\",\"element\":\"H\",\"x\":95,\"y\":200},{\"id\":\"H3\",\"element\":\"Br\",\"x\":155,\"y\":140},{\"id\":\"H4\",\"element\":\"H\",\"x\":155,\"y\":260},{\"id\":\"H5\",\"element\":\"Br\",\"x\":240,\"y\":140},{\"id\":\"H6\",\"element\":\"H\",\"x\":240,\"y\":260}]",
     "bonds": "[{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H4\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H5\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H6\",\"type\":\"single\"}]",
-    "choice_ids_json": "[\"14\",\"15\",\"13\"]",
+    "choice_ids_json": "[\"77\",\"78\",\"14\"]",
     "learning_point": "1,2-ジブロモエタンは隣り合う炭素にBrが1個ずつ。エチレンへのBr2付加でできる。"
   },
   {
@@ -592,7 +592,7 @@
   {
     "id": "60",
     "name": "ポリエチレン",
-    "type": "合成高分子",
+    "type": "高分子・主鎖の各炭素にHが2個",
     "formula": "(-CH2-CH2-)n",
     "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":140,\"y\":200},{\"id\":\"C2\",\"element\":\"C\",\"x\":271,\"y\":200},{\"id\":\"H1\",\"element\":\"H\",\"x\":140,\"y\":120},{\"id\":\"H2\",\"element\":\"H\",\"x\":140,\"y\":280},{\"id\":\"H3\",\"element\":\"H\",\"x\":271,\"y\":120},{\"id\":\"H4\",\"element\":\"H\",\"x\":271,\"y\":280},{\"id\":\"atom9\",\"element\":\"*\",\"x\":364,\"y\":200},{\"id\":\"atom12\",\"element\":\"*\",\"x\":47,\"y\":200}]",
     "bonds": "[{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H4\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom12\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"atom9\",\"type\":\"single\"}]",
@@ -602,7 +602,7 @@
   {
     "id": "61",
     "name": "ポリプロピレン",
-    "type": "合成高分子",
+    "type": "高分子・主鎖にメチル基が結合",
     "formula": "(-CH2-CH(CH3)-)n",
     "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":130,\"y\":200},{\"id\":\"C2\",\"element\":\"C\",\"x\":260,\"y\":200},{\"id\":\"C3\",\"element\":\"C\",\"x\":260,\"y\":120},{\"id\":\"H1\",\"element\":\"H\",\"x\":130,\"y\":110},{\"id\":\"H2\",\"element\":\"H\",\"x\":130,\"y\":290},{\"id\":\"H3\",\"element\":\"H\",\"x\":280,\"y\":300},{\"id\":\"H4\",\"element\":\"H\",\"x\":198.0,\"y\":120.0},{\"id\":\"H5\",\"element\":\"H\",\"x\":322.0,\"y\":120.0},{\"id\":\"H6\",\"element\":\"H\",\"x\":260.0,\"y\":58.0},{\"id\":\"atom7\",\"element\":\"*\",\"x\":415.0,\"y\":200},{\"id\":\"atom8\",\"element\":\"*\",\"x\":37,\"y\":200}]",
     "bonds": "[{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"H4\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"H5\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"H6\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"atom7\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom8\",\"type\":\"single\"}]",
@@ -612,7 +612,7 @@
   {
     "id": "62",
     "name": "ポリ塩化ビニル（PVC）",
-    "type": "合成高分子",
+    "type": "高分子・主鎖にClが結合",
     "formula": "(-CH2-CHCl-)n",
     "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":130,\"y\":200},{\"id\":\"C2\",\"element\":\"C\",\"x\":270,\"y\":200},{\"id\":\"Cl1\",\"element\":\"Cl\",\"x\":270,\"y\":110},{\"id\":\"H1\",\"element\":\"H\",\"x\":130,\"y\":110},{\"id\":\"H2\",\"element\":\"H\",\"x\":130,\"y\":290},{\"id\":\"H3\",\"element\":\"H\",\"x\":270,\"y\":290},{\"id\":\"atom4\",\"element\":\"*\",\"x\":37,\"y\":200},{\"id\":\"atom5\",\"element\":\"*\",\"x\":363,\"y\":200}]",
     "bonds": "[{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"Cl1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom4\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"atom5\",\"type\":\"single\"}]",
@@ -622,17 +622,17 @@
   {
     "id": "63",
     "name": "ポリ酢酸ビニル",
-    "type": "合成高分子",
+    "type": "高分子・側鎖にエステル結合",
     "formula": "(-CH2-CH(OCOCH3)-)n",
     "atoms": "[{\"id\":\"atom6\",\"element\":\"C\",\"x\":265,\"y\":162},{\"id\":\"atom7\",\"element\":\"C\",\"x\":350,\"y\":162},{\"id\":\"atom8\",\"element\":\"O\",\"x\":350,\"y\":246},{\"id\":\"atom9\",\"element\":\"C\",\"x\":350,\"y\":324},{\"id\":\"atom10\",\"element\":\"O\",\"x\":268,\"y\":324},{\"id\":\"atom11\",\"element\":\"H\",\"x\":265,\"y\":94},{\"id\":\"atom12\",\"element\":\"H\",\"x\":265,\"y\":230},{\"id\":\"atom13\",\"element\":\"H\",\"x\":350,\"y\":94},{\"id\":\"atom14\",\"element\":\"C\",\"x\":440,\"y\":324},{\"id\":\"atom15\",\"element\":\"H\",\"x\":440,\"y\":258},{\"id\":\"atom16\",\"element\":\"H\",\"x\":506,\"y\":324},{\"id\":\"atom17\",\"element\":\"H\",\"x\":440,\"y\":390},{\"id\":\"atom18\",\"element\":\"*\",\"x\":599,\"y\":162},{\"id\":\"atom19\",\"element\":\"*\",\"x\":172,\"y\":162}]",
     "bonds": "[{\"from\":\"atom7\",\"to\":\"atom8\",\"type\":\"single\"},{\"from\":\"atom8\",\"to\":\"atom9\",\"type\":\"single\"},{\"from\":\"atom6\",\"to\":\"atom11\",\"type\":\"single\"},{\"from\":\"atom6\",\"to\":\"atom12\",\"type\":\"single\"},{\"from\":\"atom7\",\"to\":\"atom13\",\"type\":\"single\"},{\"from\":\"atom14\",\"to\":\"atom15\",\"type\":\"single\"},{\"from\":\"atom14\",\"to\":\"atom16\",\"type\":\"single\"},{\"from\":\"atom14\",\"to\":\"atom17\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom14\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom10\",\"type\":\"double\"},{\"from\":\"atom6\",\"to\":\"atom7\",\"type\":\"single\"},{\"from\":\"atom6\",\"to\":\"atom19\",\"type\":\"single\"},{\"from\":\"atom7\",\"to\":\"atom18\",\"type\":\"single\"}]",
     "choice_ids_json": "[\"62\",\"64\",\"65\"]",
-    "learning_point": "ポリ酢酸ビニルは側鎖が-OCOCH3。けん化するとポリビニルアルコールへ。"
+    "learning_point": "ポリ酢酸ビニルの –O–CO–CH₃ は主鎖から枝分かれしている。エステル結合が側鎖にある点でPETと区別できる。"
   },
   {
     "id": "64",
     "name": "ポリビニルアルコール",
-    "type": "合成高分子",
+    "type": "高分子・主鎖にヒドロキシ基が結合",
     "formula": "(-CH2-CH(OH)-)n",
     "atoms": "[{\"id\":\"atom16\",\"element\":\"C\",\"x\":307.14285714285717,\"y\":251.14285714285717},{\"id\":\"atom17\",\"element\":\"C\",\"x\":387.14285714285717,\"y\":251.14285714285717},{\"id\":\"atom18\",\"element\":\"O\",\"x\":388.14285714285717,\"y\":316.14285714285717},{\"id\":\"atom19\",\"element\":\"H\",\"x\":450.14,\"y\":316.14},{\"id\":\"atom20\",\"element\":\"H\",\"x\":308,\"y\":194},{\"id\":\"atom21\",\"element\":\"H\",\"x\":307,\"y\":314},{\"id\":\"atom22\",\"element\":\"H\",\"x\":387,\"y\":195},{\"id\":\"atom23\",\"element\":\"*\",\"x\":214,\"y\":251.14285714285717},{\"id\":\"atom26\",\"element\":\"*\",\"x\":543.14,\"y\":251.14285714285717}]",
     "bonds": "[{\"from\":\"atom17\",\"to\":\"atom18\",\"type\":\"single\"},{\"from\":\"atom18\",\"to\":\"atom19\",\"type\":\"single\"},{\"from\":\"atom16\",\"to\":\"atom20\",\"type\":\"single\"},{\"from\":\"atom16\",\"to\":\"atom21\",\"type\":\"single\"},{\"from\":\"atom17\",\"to\":\"atom22\",\"type\":\"single\"},{\"from\":\"atom16\",\"to\":\"atom17\",\"type\":\"single\"},{\"from\":\"atom16\",\"to\":\"atom23\",\"type\":\"single\"},{\"from\":\"atom17\",\"to\":\"atom26\",\"type\":\"single\"}]",
@@ -642,7 +642,7 @@
   {
     "id": "65",
     "name": "ポリスチレン",
-    "type": "合成高分子",
+    "type": "高分子・主鎖にフェニル基が結合",
     "formula": "(-CH2-CH(C6H5)-)n",
     "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":130,\"y\":200},{\"id\":\"C2\",\"element\":\"C\",\"x\":270,\"y\":200},{\"id\":\"C4\",\"element\":\"C\",\"x\":270,\"y\":106},{\"id\":\"C5\",\"element\":\"C\",\"x\":330,\"y\":76},{\"id\":\"C6\",\"element\":\"C\",\"x\":330,\"y\":16},{\"id\":\"C7\",\"element\":\"C\",\"x\":270,\"y\":-14},{\"id\":\"C8\",\"element\":\"C\",\"x\":210,\"y\":16},{\"id\":\"C9\",\"element\":\"C\",\"x\":210,\"y\":76},{\"id\":\"H1\",\"element\":\"H\",\"x\":130,\"y\":110},{\"id\":\"H2\",\"element\":\"H\",\"x\":130,\"y\":290},{\"id\":\"H3\",\"element\":\"H\",\"x\":270,\"y\":290},{\"id\":\"atom10\",\"element\":\"*\",\"x\":423,\"y\":200},{\"id\":\"atom11\",\"element\":\"*\",\"x\":37,\"y\":200}]",
     "bonds": "[{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"C5\",\"type\":\"double\"},{\"from\":\"C5\",\"to\":\"C6\",\"type\":\"single\"},{\"from\":\"C6\",\"to\":\"C7\",\"type\":\"double\"},{\"from\":\"C7\",\"to\":\"C8\",\"type\":\"single\"},{\"from\":\"C8\",\"to\":\"C9\",\"type\":\"double\"},{\"from\":\"C9\",\"to\":\"C4\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom11\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"atom10\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C4\",\"type\":\"single\"}]",
@@ -652,7 +652,7 @@
   {
     "id": "66",
     "name": "PTFE（ポリテトラフルオロエチレン）",
-    "type": "合成高分子",
+    "type": "高分子・主鎖の各炭素にFが2個",
     "formula": "(-CF2-CF2-)n",
     "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":130,\"y\":200},{\"id\":\"C2\",\"element\":\"C\",\"x\":252,\"y\":200},{\"id\":\"H1\",\"element\":\"F\",\"x\":130,\"y\":120},{\"id\":\"H2\",\"element\":\"F\",\"x\":129,\"y\":286},{\"id\":\"H3\",\"element\":\"F\",\"x\":251,\"y\":122},{\"id\":\"H4\",\"element\":\"F\",\"x\":253,\"y\":290},{\"id\":\"atom5\",\"element\":\"*\",\"x\":346,\"y\":200},{\"id\":\"atom6\",\"element\":\"*\",\"x\":36,\"y\":200}]",
     "bonds": "[{\"from\":\"C1\",\"to\":\"H1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H4\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom6\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"atom5\",\"type\":\"single\"}]",
@@ -662,7 +662,7 @@
   {
     "id": "67",
     "name": "PET",
-    "type": "合成高分子",
+    "type": "高分子・主鎖にエステル結合",
     "formula": "(-O-CH2-CH2-O-CO-C6H4-CO-)n",
     "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":-13,\"y\":258},{\"id\":\"C2\",\"element\":\"C\",\"x\":380,\"y\":260},{\"id\":\"O2\",\"element\":\"O\",\"x\":380,\"y\":340},{\"id\":\"O3\",\"element\":\"O\",\"x\":460,\"y\":260},{\"id\":\"C9\",\"element\":\"C\",\"x\":540,\"y\":260},{\"id\":\"C10\",\"element\":\"C\",\"x\":620,\"y\":260},{\"id\":\"O4\",\"element\":\"O\",\"x\":700,\"y\":260},{\"id\":\"atom11\",\"element\":\"O\",\"x\":-14,\"y\":340},{\"id\":\"atom30\",\"element\":\"C\",\"x\":119.99999999999999,\"y\":156.07695154586736},{\"id\":\"atom31\",\"element\":\"C\",\"x\":236.60254037844385,\"y\":158.03847577293368},{\"id\":\"atom32\",\"element\":\"C\",\"x\":300,\"y\":260},{\"id\":\"atom33\",\"element\":\"C\",\"x\":240,\"y\":363.92304845413264},{\"id\":\"atom34\",\"element\":\"C\",\"x\":123.39745962155617,\"y\":361.9615242270663},{\"id\":\"atom35\",\"element\":\"C\",\"x\":63.397459621556095,\"y\":258.03847577293374},{\"id\":\"atom36\",\"element\":\"*\",\"x\":793,\"y\":260},{\"id\":\"atom37\",\"element\":\"H\",\"x\":540,\"y\":320},{\"id\":\"atom38\",\"element\":\"H\",\"x\":540,\"y\":200},{\"id\":\"atom39\",\"element\":\"H\",\"x\":620,\"y\":320},{\"id\":\"atom40\",\"element\":\"H\",\"x\":620,\"y\":200},{\"id\":\"atom41\",\"element\":\"*\",\"x\":-107,\"y\":258}]",
     "bonds": "[{\"from\":\"O3\",\"to\":\"C9\",\"type\":\"single\"},{\"from\":\"C9\",\"to\":\"C10\",\"type\":\"single\"},{\"from\":\"C10\",\"to\":\"O4\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom11\",\"type\":\"double\"},{\"from\":\"C2\",\"to\":\"O3\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom31\",\"type\":\"double\"},{\"from\":\"atom31\",\"to\":\"atom32\",\"type\":\"single\"},{\"from\":\"atom32\",\"to\":\"atom33\",\"type\":\"double\"},{\"from\":\"atom33\",\"to\":\"atom34\",\"type\":\"single\"},{\"from\":\"atom34\",\"to\":\"atom35\",\"type\":\"double\"},{\"from\":\"atom35\",\"to\":\"atom30\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom35\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"atom32\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"O2\",\"type\":\"double\"},{\"from\":\"O4\",\"to\":\"atom36\",\"type\":\"single\"},{\"from\":\"C9\",\"to\":\"atom38\",\"type\":\"single\"},{\"from\":\"C9\",\"to\":\"atom37\",\"type\":\"single\"},{\"from\":\"C10\",\"to\":\"atom39\",\"type\":\"single\"},{\"from\":\"C10\",\"to\":\"atom40\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom41\",\"type\":\"single\"}]",
@@ -672,31 +672,31 @@
   {
     "id": "68",
     "name": "ナイロン66",
-    "type": "合成高分子",
+    "type": "高分子・ポリアミド（ジアミンとジカルボン酸から）",
     "formula": "(-NH-(CH2)6-NH-CO-(CH2)4-CO-)n",
     "atoms": "[{\"id\":\"N1\",\"element\":\"N\",\"x\":400,\"y\":500},{\"id\":\"C1\",\"element\":\"C\",\"x\":480,\"y\":500},{\"id\":\"N2\",\"element\":\"N\",\"x\":930,\"y\":500},{\"id\":\"H2\",\"element\":\"H\",\"x\":399,\"y\":440},{\"id\":\"H3\",\"element\":\"H\",\"x\":930,\"y\":440},{\"id\":\"atom7\",\"element\":\"H\",\"x\":479,\"y\":440},{\"id\":\"atom8\",\"element\":\"H\",\"x\":479,\"y\":560},{\"id\":\"atom9\",\"element\":\"C\",\"x\":550,\"y\":500},{\"id\":\"atom10\",\"element\":\"H\",\"x\":552,\"y\":440},{\"id\":\"atom11\",\"element\":\"H\",\"x\":552,\"y\":560},{\"id\":\"atom12\",\"element\":\"C\",\"x\":624,\"y\":500},{\"id\":\"atom13\",\"element\":\"H\",\"x\":624,\"y\":440},{\"id\":\"atom14\",\"element\":\"H\",\"x\":624,\"y\":560},{\"id\":\"atom15\",\"element\":\"C\",\"x\":699,\"y\":500},{\"id\":\"atom16\",\"element\":\"H\",\"x\":699,\"y\":440},{\"id\":\"atom17\",\"element\":\"H\",\"x\":699,\"y\":560},{\"id\":\"atom18\",\"element\":\"C\",\"x\":772,\"y\":500},{\"id\":\"atom19\",\"element\":\"H\",\"x\":772,\"y\":440},{\"id\":\"atom20\",\"element\":\"H\",\"x\":772,\"y\":560},{\"id\":\"atom24\",\"element\":\"C\",\"x\":851,\"y\":500},{\"id\":\"atom25\",\"element\":\"H\",\"x\":851,\"y\":440},{\"id\":\"atom26\",\"element\":\"H\",\"x\":851,\"y\":560},{\"id\":\"atom29\",\"element\":\"C\",\"x\":1003,\"y\":500},{\"id\":\"atom30\",\"element\":\"O\",\"x\":1003,\"y\":440},{\"id\":\"atom32\",\"element\":\"C\",\"x\":1074,\"y\":500},{\"id\":\"atom33\",\"element\":\"H\",\"x\":1074,\"y\":440},{\"id\":\"atom34\",\"element\":\"H\",\"x\":1074,\"y\":560},{\"id\":\"atom35\",\"element\":\"C\",\"x\":1360,\"y\":500},{\"id\":\"atom36\",\"element\":\"O\",\"x\":1360,\"y\":440},{\"id\":\"atom37\",\"element\":\"C\",\"x\":1139,\"y\":500},{\"id\":\"atom38\",\"element\":\"H\",\"x\":1139,\"y\":440},{\"id\":\"atom39\",\"element\":\"H\",\"x\":1139,\"y\":560},{\"id\":\"atom40\",\"element\":\"C\",\"x\":1213,\"y\":500},{\"id\":\"atom41\",\"element\":\"H\",\"x\":1213,\"y\":440},{\"id\":\"atom42\",\"element\":\"H\",\"x\":1213,\"y\":560},{\"id\":\"atom43\",\"element\":\"C\",\"x\":1287,\"y\":500},{\"id\":\"atom44\",\"element\":\"H\",\"x\":1287,\"y\":440},{\"id\":\"atom45\",\"element\":\"H\",\"x\":1287,\"y\":560},{\"id\":\"atom46\",\"element\":\"*\",\"x\":306,\"y\":500},{\"id\":\"atom47\",\"element\":\"*\",\"x\":1453,\"y\":500}]",
     "bonds": "[{\"from\":\"N1\",\"to\":\"C1\",\"type\":\"single\"},{\"from\":\"N1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"N2\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom7\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom8\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom10\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom11\",\"type\":\"single\"},{\"from\":\"atom12\",\"to\":\"atom13\",\"type\":\"single\"},{\"from\":\"atom12\",\"to\":\"atom14\",\"type\":\"single\"},{\"from\":\"atom15\",\"to\":\"atom16\",\"type\":\"single\"},{\"from\":\"atom15\",\"to\":\"atom17\",\"type\":\"single\"},{\"from\":\"atom18\",\"to\":\"atom19\",\"type\":\"single\"},{\"from\":\"atom18\",\"to\":\"atom20\",\"type\":\"single\"},{\"from\":\"atom24\",\"to\":\"atom25\",\"type\":\"single\"},{\"from\":\"atom24\",\"to\":\"atom26\",\"type\":\"single\"},{\"from\":\"atom29\",\"to\":\"atom30\",\"type\":\"double\"},{\"from\":\"atom32\",\"to\":\"atom33\",\"type\":\"single\"},{\"from\":\"atom32\",\"to\":\"atom34\",\"type\":\"single\"},{\"from\":\"atom35\",\"to\":\"atom36\",\"type\":\"double\"},{\"from\":\"atom37\",\"to\":\"atom38\",\"type\":\"single\"},{\"from\":\"atom37\",\"to\":\"atom39\",\"type\":\"single\"},{\"from\":\"atom40\",\"to\":\"atom41\",\"type\":\"single\"},{\"from\":\"atom40\",\"to\":\"atom42\",\"type\":\"single\"},{\"from\":\"atom43\",\"to\":\"atom44\",\"type\":\"single\"},{\"from\":\"atom43\",\"to\":\"atom45\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"atom9\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom12\",\"type\":\"single\"},{\"from\":\"atom12\",\"to\":\"atom15\",\"type\":\"single\"},{\"from\":\"atom15\",\"to\":\"atom18\",\"type\":\"single\"},{\"from\":\"atom18\",\"to\":\"atom24\",\"type\":\"single\"},{\"from\":\"N2\",\"to\":\"atom24\",\"type\":\"single\"},{\"from\":\"N2\",\"to\":\"atom29\",\"type\":\"single\"},{\"from\":\"atom29\",\"to\":\"atom32\",\"type\":\"single\"},{\"from\":\"atom32\",\"to\":\"atom37\",\"type\":\"single\"},{\"from\":\"atom37\",\"to\":\"atom40\",\"type\":\"single\"},{\"from\":\"N1\",\"to\":\"atom46\",\"type\":\"single\"},{\"from\":\"atom35\",\"to\":\"atom43\",\"type\":\"single\"},{\"from\":\"atom40\",\"to\":\"atom43\",\"type\":\"single\"},{\"from\":\"atom35\",\"to\":\"atom47\",\"type\":\"single\"}]",
     "choice_ids_json": "[\"67\",\"69\"]",
-    "learning_point": "ナイロン66はジカルボン酸とジアミンから作るポリアミド。"
+    "learning_point": "ナイロン66の主鎖は –NH–(CH₂)₆–NH– と –CO–(CH₂)₄–CO– の繰り返し。ジアミンとジカルボン酸が結合してできる。"
   },
   {
     "id": "69",
     "name": "ナイロン6",
-    "type": "合成高分子",
+    "type": "高分子・ポリアミド（ラクタムの開環から）",
     "formula": "(–NH–(CH2)5–CO–)n",
     "atoms": "[{\"id\":\"left\",\"element\":\"*\",\"x\":-93,\"y\":0},{\"id\":\"N\",\"element\":\"N\",\"x\":0,\"y\":0},{\"id\":\"Nh1\",\"element\":\"H\",\"x\":0,\"y\":-66},{\"id\":\"C1\",\"element\":\"C\",\"x\":78,\"y\":0},{\"id\":\"C1h1\",\"element\":\"H\",\"x\":78,\"y\":-66},{\"id\":\"C1h2\",\"element\":\"H\",\"x\":78,\"y\":66},{\"id\":\"C2\",\"element\":\"C\",\"x\":156,\"y\":0},{\"id\":\"C2h1\",\"element\":\"H\",\"x\":156,\"y\":-66},{\"id\":\"C2h2\",\"element\":\"H\",\"x\":156,\"y\":66},{\"id\":\"C3\",\"element\":\"C\",\"x\":234,\"y\":0},{\"id\":\"C3h1\",\"element\":\"H\",\"x\":234,\"y\":-66},{\"id\":\"C3h2\",\"element\":\"H\",\"x\":234,\"y\":66},{\"id\":\"C4\",\"element\":\"C\",\"x\":312,\"y\":0},{\"id\":\"C4h1\",\"element\":\"H\",\"x\":312,\"y\":-66},{\"id\":\"C4h2\",\"element\":\"H\",\"x\":312,\"y\":66},{\"id\":\"C5\",\"element\":\"C\",\"x\":390,\"y\":0},{\"id\":\"C5h1\",\"element\":\"H\",\"x\":390,\"y\":-66},{\"id\":\"C5h2\",\"element\":\"H\",\"x\":390,\"y\":66},{\"id\":\"C6\",\"element\":\"C\",\"x\":468,\"y\":0},{\"id\":\"C6O\",\"element\":\"O\",\"x\":468,\"y\":-74},{\"id\":\"right\",\"element\":\"*\",\"x\":561,\"y\":0}]",
     "bonds": "[{\"from\":\"left\",\"to\":\"N\",\"type\":\"single\"},{\"from\":\"N\",\"to\":\"Nh1\",\"type\":\"single\"},{\"from\":\"N\",\"to\":\"C1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"C1h1\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"C1h2\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C2h1\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C2h2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C3\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"C3h1\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"C3h2\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"C4\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"C4h1\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"C4h2\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"C5\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"C5h1\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"C5h2\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"C6\",\"type\":\"single\"},{\"from\":\"C6\",\"to\":\"C6O\",\"type\":\"double\"},{\"from\":\"C6\",\"to\":\"right\",\"type\":\"single\"}]",
     "choice_ids_json": "[\"68\",\"67\"]",
-    "learning_point": "ナイロン6の繰り返し単位は –NH–(CH₂)₅–CO–。隣の単位とつながる部分がアミド結合 –CO–NH– になる。"
+    "learning_point": "ナイロン6は、カプロラクタムの環が開いてできる。繰り返し単位 –NH–(CH₂)₅–CO– の両端がアミド結合でつながる。"
   },
   {
     "id": "70",
-    "name": "天然ゴム（ポリイソプレン）",
-    "type": "天然高分子",
+    "name": "シス-1,4-ポリイソプレン（天然ゴム）",
+    "type": "高分子・シス形（同じ側）",
     "formula": "(–C5H8–)n",
     "atoms": "[{\"id\":\"atom5\",\"element\":\"C\",\"x\":140,\"y\":200},{\"id\":\"atom6\",\"element\":\"C\",\"x\":280,\"y\":200},{\"id\":\"atom7\",\"element\":\"C\",\"x\":100,\"y\":120},{\"id\":\"atom8\",\"element\":\"C\",\"x\":100,\"y\":280},{\"id\":\"atom9\",\"element\":\"C\",\"x\":320,\"y\":120},{\"id\":\"atom10\",\"element\":\"H\",\"x\":320,\"y\":280},{\"id\":\"atom11\",\"element\":\"H\",\"x\":258.0,\"y\":120.0},{\"id\":\"atom12\",\"element\":\"H\",\"x\":320.0,\"y\":58.0},{\"id\":\"atom13\",\"element\":\"*\",\"x\":413,\"y\":120},{\"id\":\"atom14\",\"element\":\"H\",\"x\":100.0,\"y\":58.0},{\"id\":\"atom15\",\"element\":\"H\",\"x\":151,\"y\":120},{\"id\":\"atom21\",\"element\":\"H\",\"x\":161.88,\"y\":276.21},{\"id\":\"atom22\",\"element\":\"H\",\"x\":100,\"y\":332},{\"id\":\"atom23\",\"element\":\"H\",\"x\":49,\"y\":280},{\"id\":\"atom24\",\"element\":\"*\",\"x\":-44,\"y\":120}]",
     "bonds": "[{\"from\":\"atom5\",\"to\":\"atom6\",\"type\":\"double\"},{\"from\":\"atom5\",\"to\":\"atom7\",\"type\":\"single\"},{\"from\":\"atom5\",\"to\":\"atom8\",\"type\":\"single\"},{\"from\":\"atom6\",\"to\":\"atom9\",\"type\":\"single\"},{\"from\":\"atom6\",\"to\":\"atom10\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom11\",\"type\":\"single\"},{\"from\":\"atom8\",\"to\":\"atom23\",\"type\":\"single\"},{\"from\":\"atom8\",\"to\":\"atom22\",\"type\":\"single\"},{\"from\":\"atom8\",\"to\":\"atom21\",\"type\":\"single\"},{\"from\":\"atom7\",\"to\":\"atom14\",\"type\":\"single\"},{\"from\":\"atom7\",\"to\":\"atom15\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom12\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom13\",\"type\":\"single\"},{\"from\":\"atom7\",\"to\":\"atom24\",\"type\":\"single\"}]",
-    "choice_ids_json": "[\"60\",\"61\",\"65\"]",
+    "choice_ids_json": "[\"79\",\"61\",\"65\"]",
     "learning_point": "天然ゴムはシス-1,4-ポリイソプレン。二重結合の両側にある主鎖の –CH₂– が同じ側に並ぶ。"
   },
   {
@@ -738,5 +738,55 @@
     "bonds": "[{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C3\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"C4\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"C5\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"C6\",\"type\":\"single\"},{\"from\":\"C6\",\"to\":\"C7\",\"type\":\"single\"},{\"from\":\"C7\",\"to\":\"C8\",\"type\":\"single\"},{\"from\":\"C8\",\"to\":\"C9\",\"type\":\"single\"},{\"from\":\"C9\",\"to\":\"C10\",\"type\":\"single\"},{\"from\":\"C10\",\"to\":\"C11\",\"type\":\"single\"},{\"from\":\"C11\",\"to\":\"C12\",\"type\":\"single\"},{\"from\":\"C12\",\"to\":\"C13\",\"type\":\"single\"},{\"from\":\"C13\",\"to\":\"C14\",\"type\":\"single\"},{\"from\":\"C14\",\"to\":\"C15\",\"type\":\"single\"},{\"from\":\"C15\",\"to\":\"C16\",\"type\":\"single\"},{\"from\":\"C16\",\"to\":\"C17\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H4\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H5\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H6\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"H7\",\"type\":\"single\"},{\"from\":\"C3\",\"to\":\"H8\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"H9\",\"type\":\"single\"},{\"from\":\"C4\",\"to\":\"H10\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"H11\",\"type\":\"single\"},{\"from\":\"C5\",\"to\":\"H12\",\"type\":\"single\"},{\"from\":\"C6\",\"to\":\"H13\",\"type\":\"single\"},{\"from\":\"C6\",\"to\":\"H14\",\"type\":\"single\"},{\"from\":\"C7\",\"to\":\"H15\",\"type\":\"single\"},{\"from\":\"C7\",\"to\":\"H16\",\"type\":\"single\"},{\"from\":\"C8\",\"to\":\"H17\",\"type\":\"single\"},{\"from\":\"C8\",\"to\":\"H18\",\"type\":\"single\"},{\"from\":\"C9\",\"to\":\"H19\",\"type\":\"single\"},{\"from\":\"C9\",\"to\":\"H20\",\"type\":\"single\"},{\"from\":\"C10\",\"to\":\"H21\",\"type\":\"single\"},{\"from\":\"C10\",\"to\":\"H22\",\"type\":\"single\"},{\"from\":\"C11\",\"to\":\"H23\",\"type\":\"single\"},{\"from\":\"C11\",\"to\":\"H24\",\"type\":\"single\"},{\"from\":\"C12\",\"to\":\"H25\",\"type\":\"single\"},{\"from\":\"C12\",\"to\":\"H26\",\"type\":\"single\"},{\"from\":\"C13\",\"to\":\"H27\",\"type\":\"single\"},{\"from\":\"C13\",\"to\":\"H28\",\"type\":\"single\"},{\"from\":\"C14\",\"to\":\"H29\",\"type\":\"single\"},{\"from\":\"C14\",\"to\":\"H30\",\"type\":\"single\"},{\"from\":\"C15\",\"to\":\"H31\",\"type\":\"single\"},{\"from\":\"C15\",\"to\":\"H32\",\"type\":\"single\"},{\"from\":\"C16\",\"to\":\"H33\",\"type\":\"single\"},{\"from\":\"C16\",\"to\":\"H34\",\"type\":\"single\"},{\"from\":\"C17\",\"to\":\"H35\",\"type\":\"single\"},{\"from\":\"C17\",\"to\":\"H36\",\"type\":\"single\"},{\"from\":\"O2\",\"to\":\"atom37\",\"type\":\"double\"},{\"from\":\"C17\",\"to\":\"atom37\",\"type\":\"single\"},{\"from\":\"atom37\",\"to\":\"atom43\",\"type\":\"single\"},{\"from\":\"atom43\",\"to\":\"atom41\",\"type\":\"single\"}]",
     "choice_ids_json": "[\"32\",\"39\",\"33\"]",
     "learning_point": "ステアリン酸は炭素18個の飽和脂肪酸。長い炭素鎖の末端に –COOH がある。"
+  },
+  {
+    "id": "75",
+    "name": "m-キシレン",
+    "type": "芳香族炭化水素",
+    "formula": "C6H4(CH3)2",
+    "atoms": "[{\"id\":\"atom19\",\"element\":\"C\",\"x\":315,\"y\":346},{\"id\":\"atom20\",\"element\":\"C\",\"x\":418.92304845413264,\"y\":406},{\"id\":\"atom21\",\"element\":\"C\",\"x\":418.92304845413264,\"y\":526},{\"id\":\"atom22\",\"element\":\"C\",\"x\":315,\"y\":586},{\"id\":\"atom23\",\"element\":\"C\",\"x\":211.07695154586736,\"y\":526},{\"id\":\"atom24\",\"element\":\"C\",\"x\":211.0769515458673,\"y\":406.00000000000006},{\"id\":\"atom26\",\"element\":\"C\",\"x\":318,\"y\":260},{\"id\":\"atom27\",\"element\":\"H\",\"x\":318.0,\"y\":198.0},{\"id\":\"atom28\",\"element\":\"H\",\"x\":380.0,\"y\":260.0},{\"id\":\"atom29\",\"element\":\"H\",\"x\":256.0,\"y\":260.0},{\"id\":\"atom30\",\"element\":\"C\",\"x\":501.195,\"y\":573.5},{\"id\":\"atom31\",\"element\":\"H\",\"x\":554.889,\"y\":604.5},{\"id\":\"atom32\",\"element\":\"H\",\"x\":470.195,\"y\":627.194},{\"id\":\"atom33\",\"element\":\"H\",\"x\":532.195,\"y\":519.806}]",
+    "bonds": "[{\"from\":\"atom19\",\"to\":\"atom20\",\"type\":\"double\"},{\"from\":\"atom20\",\"to\":\"atom21\",\"type\":\"single\"},{\"from\":\"atom21\",\"to\":\"atom22\",\"type\":\"double\"},{\"from\":\"atom22\",\"to\":\"atom23\",\"type\":\"single\"},{\"from\":\"atom23\",\"to\":\"atom24\",\"type\":\"double\"},{\"from\":\"atom24\",\"to\":\"atom19\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom27\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom28\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom29\",\"type\":\"single\"},{\"from\":\"atom19\",\"to\":\"atom26\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom31\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom32\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom33\",\"type\":\"single\"},{\"from\":\"atom21\",\"to\":\"atom30\",\"type\":\"single\"}]",
+    "choice_ids_json": "[\"10\",\"76\",\"9\"]",
+    "learning_point": "メチル基の間に環の炭素が一つある1,3位がm-キシレン。"
+  },
+  {
+    "id": "76",
+    "name": "p-キシレン",
+    "type": "芳香族炭化水素",
+    "formula": "C6H4(CH3)2",
+    "atoms": "[{\"id\":\"atom19\",\"element\":\"C\",\"x\":315,\"y\":346},{\"id\":\"atom20\",\"element\":\"C\",\"x\":418.92304845413264,\"y\":406},{\"id\":\"atom21\",\"element\":\"C\",\"x\":418.92304845413264,\"y\":526},{\"id\":\"atom22\",\"element\":\"C\",\"x\":315,\"y\":586},{\"id\":\"atom23\",\"element\":\"C\",\"x\":211.07695154586736,\"y\":526},{\"id\":\"atom24\",\"element\":\"C\",\"x\":211.0769515458673,\"y\":406.00000000000006},{\"id\":\"atom26\",\"element\":\"C\",\"x\":318,\"y\":260},{\"id\":\"atom27\",\"element\":\"H\",\"x\":318.0,\"y\":198.0},{\"id\":\"atom28\",\"element\":\"H\",\"x\":380.0,\"y\":260.0},{\"id\":\"atom29\",\"element\":\"H\",\"x\":256.0,\"y\":260.0},{\"id\":\"atom30\",\"element\":\"C\",\"x\":315.0,\"y\":681.0},{\"id\":\"atom31\",\"element\":\"H\",\"x\":315.0,\"y\":743.0},{\"id\":\"atom32\",\"element\":\"H\",\"x\":253.0,\"y\":681.0},{\"id\":\"atom33\",\"element\":\"H\",\"x\":377.0,\"y\":681.0}]",
+    "bonds": "[{\"from\":\"atom19\",\"to\":\"atom20\",\"type\":\"double\"},{\"from\":\"atom20\",\"to\":\"atom21\",\"type\":\"single\"},{\"from\":\"atom21\",\"to\":\"atom22\",\"type\":\"double\"},{\"from\":\"atom22\",\"to\":\"atom23\",\"type\":\"single\"},{\"from\":\"atom23\",\"to\":\"atom24\",\"type\":\"double\"},{\"from\":\"atom24\",\"to\":\"atom19\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom27\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom28\",\"type\":\"single\"},{\"from\":\"atom26\",\"to\":\"atom29\",\"type\":\"single\"},{\"from\":\"atom19\",\"to\":\"atom26\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom31\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom32\",\"type\":\"single\"},{\"from\":\"atom30\",\"to\":\"atom33\",\"type\":\"single\"},{\"from\":\"atom22\",\"to\":\"atom30\",\"type\":\"single\"}]",
+    "choice_ids_json": "[\"10\",\"75\",\"9\"]",
+    "learning_point": "メチル基が環の中心を挟んで向かい合う1,4位がp-キシレン。"
+  },
+  {
+    "id": "77",
+    "name": "ブロモエタン",
+    "type": "ハロゲン化アルカン",
+    "formula": "CH3CH2Br",
+    "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":155,\"y\":200},{\"id\":\"C2\",\"element\":\"C\",\"x\":240,\"y\":200},{\"id\":\"C3\",\"element\":\"H\",\"x\":300,\"y\":200},{\"id\":\"H2\",\"element\":\"H\",\"x\":95,\"y\":200},{\"id\":\"H3\",\"element\":\"Br\",\"x\":155,\"y\":140},{\"id\":\"H4\",\"element\":\"H\",\"x\":155,\"y\":260},{\"id\":\"H5\",\"element\":\"H\",\"x\":240,\"y\":140},{\"id\":\"H6\",\"element\":\"H\",\"x\":240,\"y\":260}]",
+    "bonds": "[{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H4\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H5\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H6\",\"type\":\"single\"}]",
+    "choice_ids_json": "[\"56\",\"78\",\"14\"]",
+    "learning_point": "炭素が2個、Brは1個。エタンの水素1個をBrに置き換えた構造。"
+  },
+  {
+    "id": "78",
+    "name": "1,1-ジブロモエタン",
+    "type": "ハロゲン化アルカン",
+    "formula": "CH3CHBr2",
+    "atoms": "[{\"id\":\"C1\",\"element\":\"C\",\"x\":155,\"y\":200},{\"id\":\"C2\",\"element\":\"C\",\"x\":240,\"y\":200},{\"id\":\"C3\",\"element\":\"H\",\"x\":300,\"y\":200},{\"id\":\"H2\",\"element\":\"H\",\"x\":95,\"y\":200},{\"id\":\"H3\",\"element\":\"Br\",\"x\":155,\"y\":140},{\"id\":\"H4\",\"element\":\"Br\",\"x\":155,\"y\":260},{\"id\":\"H5\",\"element\":\"H\",\"x\":240,\"y\":140},{\"id\":\"H6\",\"element\":\"H\",\"x\":240,\"y\":260}]",
+    "bonds": "[{\"from\":\"C1\",\"to\":\"C2\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"C3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H2\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H3\",\"type\":\"single\"},{\"from\":\"C1\",\"to\":\"H4\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H5\",\"type\":\"single\"},{\"from\":\"C2\",\"to\":\"H6\",\"type\":\"single\"}]",
+    "choice_ids_json": "[\"56\",\"77\",\"14\"]",
+    "learning_point": "Brが2個とも同じ炭素に結合すると1,1-体。別々の炭素に1個ずつ結合すると1,2-体。"
+  },
+  {
+    "id": "79",
+    "name": "トランス-1,4-ポリイソプレン",
+    "type": "高分子・トランス形（反対側）",
+    "formula": "(–C5H8–)n",
+    "atoms": "[{\"id\":\"atom5\",\"element\":\"C\",\"x\":140,\"y\":200},{\"id\":\"atom6\",\"element\":\"C\",\"x\":280,\"y\":200},{\"id\":\"atom7\",\"element\":\"C\",\"x\":100,\"y\":120},{\"id\":\"atom8\",\"element\":\"C\",\"x\":100,\"y\":280},{\"id\":\"atom9\",\"element\":\"C\",\"x\":320,\"y\":280},{\"id\":\"atom10\",\"element\":\"H\",\"x\":320,\"y\":120},{\"id\":\"atom11\",\"element\":\"H\",\"x\":258.0,\"y\":280.0},{\"id\":\"atom12\",\"element\":\"H\",\"x\":320.0,\"y\":342.0},{\"id\":\"atom13\",\"element\":\"*\",\"x\":413,\"y\":280},{\"id\":\"atom14\",\"element\":\"H\",\"x\":100.0,\"y\":58.0},{\"id\":\"atom15\",\"element\":\"H\",\"x\":151,\"y\":120},{\"id\":\"atom21\",\"element\":\"H\",\"x\":161.88,\"y\":276.21},{\"id\":\"atom22\",\"element\":\"H\",\"x\":100,\"y\":332},{\"id\":\"atom23\",\"element\":\"H\",\"x\":49,\"y\":280},{\"id\":\"atom24\",\"element\":\"*\",\"x\":-44,\"y\":120}]",
+    "bonds": "[{\"from\":\"atom5\",\"to\":\"atom6\",\"type\":\"double\"},{\"from\":\"atom5\",\"to\":\"atom7\",\"type\":\"single\"},{\"from\":\"atom5\",\"to\":\"atom8\",\"type\":\"single\"},{\"from\":\"atom6\",\"to\":\"atom9\",\"type\":\"single\"},{\"from\":\"atom6\",\"to\":\"atom10\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom11\",\"type\":\"single\"},{\"from\":\"atom8\",\"to\":\"atom23\",\"type\":\"single\"},{\"from\":\"atom8\",\"to\":\"atom22\",\"type\":\"single\"},{\"from\":\"atom8\",\"to\":\"atom21\",\"type\":\"single\"},{\"from\":\"atom7\",\"to\":\"atom14\",\"type\":\"single\"},{\"from\":\"atom7\",\"to\":\"atom15\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom12\",\"type\":\"single\"},{\"from\":\"atom9\",\"to\":\"atom13\",\"type\":\"single\"},{\"from\":\"atom7\",\"to\":\"atom24\",\"type\":\"single\"}]",
+    "choice_ids_json": "[\"70\",\"61\",\"65\"]",
+    "learning_point": "二重結合の両側で、主鎖の –CH₂– が互いに反対側にあるのがトランス形。同じ側ならシス形。"
   }
 ]

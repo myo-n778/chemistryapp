@@ -23,7 +23,7 @@ import '../../Quiz.css';
 /**
  * 問題文表示コンポーネント（化学式表示切り替え機能付き）
  */
-const QuestionDisplay: React.FC<{ text: string; tex?: string; label?: string }> = ({ text, tex }) => {
+const QuestionDisplay: React.FC<{ text: string; tex?: string; label?: string; coefficient?: string; reveal?: boolean }> = ({ text, tex, coefficient, reveal }) => {
   const [showTeX, setShowTeX] = useState(false);
 
   // In the current dataset both representations are the same \ce{...}.
@@ -36,7 +36,11 @@ const QuestionDisplay: React.FC<{ text: string; tex?: string; label?: string }> 
         {side.split(/\s+\+\s+/).map((term, j) => (
           <div className="reaction-term" key={j}>
             {j > 0 ? <span>+</span> : i > 0 ? <span>{arrow === 'rightarrow' ? '→' : '⇌'}</span> : null}
-            <TeXRenderer equation={'\\ce{' + term + '}'} />
+            {i === 0 && coefficient && term === coefficient + 'H^+' ?
+              <span className="missing-coefficient">
+                <b aria-label={reveal ? undefined : '係数の空欄'}>{reveal ? coefficient : '?'}</b>
+                <TeXRenderer equation={'\\ce{H^+}'} />
+              </span> : <TeXRenderer equation={'\\ce{' + term + '}'} />}
           </div>
         ))}
       </div>)}
@@ -458,6 +462,9 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
               text={currentReaction.equation}
               tex={currentReaction.equation_tex}
               label="反応式"
+              coefficient={currentReaction.b_prompt?.includes('H⁺の係数') && /^\d+$/.test(currentReaction.conditions)
+                ? currentReaction.conditions : undefined}
+              reveal={showResult}
             />
           </div>
         </div>

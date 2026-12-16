@@ -81,7 +81,7 @@ function choices(row, key, answer, column) {
   count[key]++;
 }
 
-assert.equal(names.size, 74);
+assert.equal(names.size, 79);
 unique([...experiments, ...reactions, ...inorganic].map(q => q.question_id), 'question IDs');
 assert.deepEqual(reactions.filter(q => !active(q)).map(q => q.question_id), ['org-r-001', 'org-r-002']);
 assert.deepEqual(inorganic.filter(q => !active(q)).map(q => q.question_id), ['inorg-082', 'inorg-087']);
@@ -108,11 +108,19 @@ for (const r of reactions.filter(active)) {
   choices(r, 'reagents', r.reagent, 'reagent');
 }
 
-assert.equal(inorganic.length, 90);
+assert.equal(inorganic.length, 96);
 for (const q of inorganic) {
-  const sides = chemical(q.equation_tex).split(/\s+(?:->|\\rightarrow|\\rightleftharpoons)\s+/);
-  assert.deepEqual(sides, [chemical(q.reactants_tex), chemical(q.products_tex)], q.question_id);
-  assert.deepEqual(totals(sides[0]), totals(sides[1]), q.question_id);
+  if (q.reaction_after_ja === '反応しない') {
+    assert.match(q.question_id, /^inorg-09[1-6]$/);
+    assert.equal(q.products_tex, '反応しない');
+    assert.equal(q.equation_tex, q.reactants_tex + '\\;\\nrightarrow');
+    totals(chemical(q.reactants_tex));
+    katex.renderToString(q.equation_tex, {throwOnError:true});
+  } else {
+    const sides = chemical(q.equation_tex).split(/\s+(?:->|\\rightarrow|\\rightleftharpoons)\s+/);
+    assert.deepEqual(sides, [chemical(q.reactants_tex), chemical(q.products_tex)], q.question_id);
+    assert.deepEqual(totals(sides[0]), totals(sides[1]), q.question_id);
+  }
   if (!active(q)) continue;
   assert(q.reaction_before_ja && q.reaction_after_ja && q.learning_point, q.question_id);
   assert.equal(Boolean(q.b_prompt), Boolean(q.b_answer), q.question_id);
@@ -125,7 +133,7 @@ const used = inorganic.filter(active);
 unique(used.map(q => [q.reactants_tex, q.a_context].join('|')), 'A');
 unique(used.filter(q => q.b_answer).map(q => [q.equation_tex, q.b_prompt].join('|')), 'B');
 unique(used.filter(q => q.observations).map(q => [q.reactants_tex, q.a_context, q.c_prompt].join('|')), 'C');
-assert.deepEqual(count, { organic: 78, inorganic: 60, products: 32, reagents: 32, A: 88, B: 40, C: 66 });
+assert.deepEqual(count, { organic: 78, inorganic: 60, products: 32, reagents: 32, A: 94, B: 40, C: 66 });
 const total = compounds.length * 3 + Object.values(count).reduce((a, b) => a + b, 0);
-assert.equal(total, 618);
-console.log('PASS', { balanced: inorganic.length, rendered: inorganic.length * 3, count, total });
+assert.equal(total, 639);
+console.log('PASS', { balanced: inorganic.length - 6, noDisplacement: 6, rendered: inorganic.length * 3 - 6, count, total });

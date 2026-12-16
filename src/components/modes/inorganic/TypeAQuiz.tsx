@@ -455,7 +455,7 @@ export const TypeAQuiz: React.FC<TypeAQuizProps> = ({
           showPoints mode={`inorganic-type-a-${category}`} rangeKey={inorganicRangeKey(quizSettings)} />} />
       <div className="quiz-content study-board">
         <div className="question-area">
-          <h2 className="question-title">この反応で生成される物質は？</h2>
+          <h2 className="question-title">この条件での反応結果は？</h2>
           <div className="question-text">
             {currentReaction.a_context && <p className="question-context"><ChemicalText text={currentReaction.a_context} /></p>}
             <QuestionDisplay

@@ -1,6 +1,6 @@
 import { ChoiceDisplay } from './ChoiceDisplay';
 import { LearningPoint } from './LearningPoint';
-import React from 'react';
+import React, { useId } from 'react';
 import { InorganicReactionNew } from '../types/inorganic';
 import { TeXRenderer } from './TeXRenderer';
 import { InorganicObservationDisplay } from './InorganicObservationDisplay';
@@ -30,12 +30,20 @@ export const InorganicExplanationPanel: React.FC<InorganicExplanationPanelProps>
   className = '', selectedAnswer, mode = 'a',
 }) => {
   const [showEquationTeX, setShowEquationTeX] = React.useState(false);
+  const [expanded, setExpanded] = React.useState(false);
+  const detailId = useId();
 
   return (
     <div className={`inorganic-explanation-panel ${className}`}>
-      <LearningPoint point={reaction.learning_point} reason={reaction[`${mode}_distractors`]?.find(choice => choice.text === selectedAnswer)?.reason} />
-      <details className="inorganic-detail">
-        <summary>反応式・解説</summary>
+      <LearningPoint
+        point={reaction.learning_point}
+        reason={reaction[`${mode}_distractors`]?.find(choice => choice.text === selectedAnswer)?.reason}
+        extra={<button type="button" className="equation-toggle" aria-expanded={expanded}
+          aria-controls={detailId} aria-label="反応式・解説" onClick={() => setExpanded(value => !value)}>
+          反応式<span aria-hidden="true">{expanded ? ' −' : ' ＋'}</span>
+        </button>}
+      />
+      <section id={detailId} className="inorganic-detail" hidden={!expanded} aria-label="反応式・解説">
         {correctAnswer && <p><strong>正解　</strong>{mode === 'b'
           ? <ChoiceDisplay text={correctAnswer} />
           : <ColorAnnotatedText text={correctAnswer} cues={colorCuesFor(reaction, mode === 'a' ? 'products' : 'observations', true)} />}
@@ -116,7 +124,7 @@ export const InorganicExplanationPanel: React.FC<InorganicExplanationPanelProps>
             </div>
           </div>
         )}
-      </details>
+      </section>
     </div>
   );
 };

@@ -21,7 +21,7 @@ for(const width of [320,844,1280]){
  await p.getByRole('button',{name:'10ずつ',exact:true}).click();await p.waitForTimeout(400);await p.screenshot({path:`/private/tmp/chemistry-range-${width}.png`,fullPage:true});
  const overflow=await p.locator('.start-index-button,.mode-button').evaluateAll(es=>es.filter(e=>e.getBoundingClientRect().right>innerWidth+2||e.getBoundingClientRect().left<0).map(e=>e.textContent));assert.deepEqual(overflow,[]);
  await p.getByRole('button',{name:'All Questions',exact:true}).click();await p.getByRole('button',{name:'10',exact:true}).click();await p.locator('.progress-text').waitFor();assert((await p.locator('.progress-text').innerText()).includes('/ 10'));
- await p.getByRole('button',{name:'return',exact:true}).click();await p.getByRole('button',{name:'All Questions',exact:true}).click();await p.getByRole('button',{name:'ALL',exact:true}).click();await p.locator('.progress-text').waitFor();assert((await p.locator('.progress-text').innerText()).includes('/ 74'));
- console.log('RANGE_SELECTION_PASS',width,'initial, repeat, 10/20/40/all, order, count10, all74');await p.close();
+ await p.getByRole('button',{name:'return',exact:true}).click();await p.getByRole('button',{name:'All Questions',exact:true}).click();await p.getByRole('button',{name:'ALL',exact:true}).click();await p.locator('.progress-text').waitFor();assert((await p.locator('.progress-text').innerText()).includes('/ 79'));
+ console.log('RANGE_SELECTION_PASS',width,'initial, repeat, 10/20/40/all, order, count10, all79');await p.close();
 }
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

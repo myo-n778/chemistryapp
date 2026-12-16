@@ -137,9 +137,12 @@ async function verify(browser, width, height, mode, theme, size, wrong = false) 
     assert.equal(await p.locator('.progress-text').innerText(), number);
     assert.deepEqual(await geometry(p, true), before);
     if (mode >= 7 && mode <= 9) {
-      await p.locator('.inorganic-detail summary').click();
-      await p.locator('.inorganic-detail[open] .katex').first().waitFor();
-      await p.locator('.inorganic-detail summary').click();
+      const detailToggle = p.getByRole('button', { name: '反応式・解説', exact: true });
+      await detailToggle.click();
+      await p.locator('.inorganic-detail:not([hidden]) .katex').first().waitFor();
+      await detailToggle.click();
+      assert.equal(await p.locator('.inorganic-detail').isVisible(), false);
+      assert.deepEqual(await geometry(p,true), before);
     }
     if (mode === 1 && wrong) {
       await p.locator('.ai-tutor-toggle').click();

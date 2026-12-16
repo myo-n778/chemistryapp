@@ -55,6 +55,6 @@ if (process.env.FIXTURE_PATH) fs.writeFileSync(process.env.FIXTURE_PATH,JSON.str
   check(!u.learningChoiceVisuals('赤褐色','解説のみ',false),'before-answer color');
   return {counts,positions:[...ep].sort(),ids:inorganic.map(r=>r.id)};
  },fixtures);
- assert.equal(result.counts.A,88);assert.equal(result.counts.reactions,32);assert.equal(result.counts.experiments,138);
+ assert.equal(result.counts.A,94);assert.equal(result.counts.reactions,32);assert.equal(result.counts.experiments,138);
  console.log(JSON.stringify(result,null,2));console.log('LEARNING_DATA_AND_SHUFFLE_PASS');
 }finally{await b.close()}})().catch(error=>{console.error(error);process.exit(1)});

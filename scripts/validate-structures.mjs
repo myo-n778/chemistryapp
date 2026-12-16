@@ -6,7 +6,7 @@ const rows = JSON.parse(readFileSync(process.argv[2] || 'learning/compounds.json
 const weights = {single:1, double:2, triple:3};
 const valences = {C:4,H:1,O:2,N:3,'N⁺':4,'O⁻':1,'Na⁺':0,Br:1,Cl:1,F:1,I:1,'*':1};
 const radii = {C:22,H:18,O:20,N:20,'N⁺':24,'O⁻':24,'Na⁺':29,Br:26,Cl:24,F:18,I:28,'*':0};
-const polymers = new Set([51,52,60,61,62,63,64,65,66,67,68,69,70]);
+const polymers = new Set([51,52,60,61,62,63,64,65,66,67,68,69,70,79]);
 
 // Expand grouped formulae, e.g. HOOC-(CH2)2-COOH. For a polymer count one unit.
 function formula(text) {
@@ -28,8 +28,8 @@ const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
 const orient=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);
 const crosses=([p,q],[r,s])=>orient(p,q,r)*orient(p,q,s)<0 && orient(r,s,p)*orient(r,s,q)<0;
 const ids=new Set(rows.map(r=>r.id));
-assert.equal(rows.length,74);
-assert.equal(ids.size,74);
+assert.equal(rows.length,79);
+assert.equal(ids.size,79);
 let bonds=0, atoms=0, implicit=0;
 const fingerprints=new Map();
 for(const [index,row] of rows.entries()){
@@ -110,6 +110,15 @@ for(const [index,row] of rows.entries()){
   if(id===65)linked('C2','C4');
   if(id===69){linked('N','C1');linked('C6','C6O',2);}
   if(id===70){up('atom7','atom5');up('atom9','atom6');linked('atom5','atom6',2);}
+  if(id===79){up('atom7','atom5');up('atom6','atom9');linked('atom5','atom6',2);}
+  if([10,75,76].includes(id)){
+    linked('atom19','atom26');
+    linked(({10:'atom20',75:'atom21',76:'atom22'})[id],'atom30');
+  }
+  if([56,77,78].includes(id)){
+    const byC=['C1','C2'].map(k=>[...map.get(k).adj.keys()].filter(x=>map.get(x).element==='Br').length);
+    assert.deepEqual(byC,({56:[1,1],77:[1,0],78:[2,0]})[id],name);
+  }
   const candidates=JSON.parse(row.choice_ids_json);
   assert(candidates.length>=1 && candidates.length<=3 && candidates.every(x=>ids.has(x)) && new Set([row.id,...candidates]).size===candidates.length+1,name);
   // Compare visible drawings independently of atom ids and ordering.

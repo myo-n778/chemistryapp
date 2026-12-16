@@ -1,3 +1,4 @@
+import { knowledgeReason } from '../../utils/knowledgeHints';
 import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
 import { useAnswerFeedback } from '../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../utils/quizFeedback';
@@ -501,7 +502,7 @@ export const ExperimentQuiz: React.FC<ExperimentQuizProps> = ({ experiments, cat
         {showResult && (
           <StudyResult correct={selectedAnswer === currentExperiment.correctAnswer} next={handleNext}>
             <AiTutorPanel question={{ id: currentExperiment.questionId || currentExperiment.question, mode: 'experiment', category, prompt: currentExperiment.question, correct: options.find(o => o.id === currentExperiment.correctAnswer)?.text || '', selected: options.find(o => o.id === selectedAnswer)?.text || '', explanation: currentExperiment.explanation, correctId: String(currentExperiment.correctAnswer), selectedId: String(selectedAnswer), }} />
-            <LearningPoint point={currentExperiment.explanation} />
+            <LearningPoint point={currentExperiment.explanation} reason={knowledgeReason(currentExperiment, selectedAnswer)} />
           </StudyResult>
         )}
       </StudyBoard>

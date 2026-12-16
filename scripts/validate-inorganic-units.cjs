@@ -21,7 +21,7 @@ const fixtures = Object.fromEntries(['inorganic','compounds','reactions','experi
       const checks=[];
       const ensure=(ok,message)=>{if(!ok)throw Error(message)};
       const allIds=m.inorganicUnits.flatMap(u=>u.questionIds);
-      ensure(allIds.length===90 && new Set(allIds).size===90, '90 IDs classified exactly once');
+      ensure(allIds.length===96 && new Set(allIds).size===96, '96 IDs classified exactly once');
       ensure(rows.every(r=>allIds.includes(r.question_id)), 'All source IDs mapped');
       for(const key of ['products','conditions','observations']) {
         const eligible=active.filter(r=>r[key]); const units=m.getInorganicUnits(eligible);

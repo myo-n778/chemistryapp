@@ -1,10 +1,21 @@
+import { useState, type ReactNode } from 'react';
 import { ChemicalText } from './ChemicalText';
-interface Props { point?: string; reason?: string }
-export function LearningPoint({ point, reason }: Props) {
-  if (!point) return null;
-  return <section className="learning-point" style={{ margin: '1rem 0', padding: '0.9rem', border: '1px solid #9a762f', borderRadius: '8px', background: 'rgba(255, 191, 64, 0.08)', textAlign: 'left', overflowWrap: 'anywhere', minWidth: 0 }}>
-    <strong>覚えるポイント</strong>
-    <p style={{ margin: '0.4rem 0 0', lineHeight: 1.7 }}><ChemicalText text={point} /></p>
-    {reason && reason !== point && <p style={{ margin: '0.5rem 0 0', lineHeight: 1.7 }}><strong>選んだ答えとの違い：</strong><ChemicalText text={reason} /></p>}
+
+interface Props { point?: string; reason?: string; extra?: ReactNode }
+
+export function LearningPoint({ point, reason, extra }: Props) {
+  const [review, setReview] = useState(false);
+  if (!point && !reason && !extra) return null;
+  const comparison = Boolean(reason && point && reason !== point);
+  const body = comparison && !review ? reason : (point || reason);
+
+  const heading = comparison ? <div className="point-switch" role="group" aria-label="解説の切り替え">
+      <button type="button" aria-pressed={!review} onClick={() => setReview(false)}>{extra ? '誤答の理由' : '選んだ答えとの違い'}</button>
+      <button type="button" aria-pressed={review} onClick={() => setReview(true)}>覚えるポイント</button>
+    </div> : <strong>覚えるポイント</strong>;
+
+  return <section className="learning-point">
+    {extra ? <div className="point-heading">{heading}{extra}</div> : heading}
+    <p aria-live="polite"><ChemicalText text={body || ''} /></p>
   </section>;
 }

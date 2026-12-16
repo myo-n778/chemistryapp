@@ -94,7 +94,9 @@ async function run(browser, mode, width) {
     await options.first().waitFor();
     assert.match(await page.locator('.progress-text').innerText(), new RegExp((index + 1) + ' / ' + rows.length + '$'));
     const diagrams = await drawings(page);
-    const answer = ['', row.name, row.name, row.type, row.to, row.reagent][mode];
+    const unit = row.reagent?.match(/^付加重合（(–.+–)）$/u)?.[1];
+    const condition = unit ? '付加重合' : row.reagent;
+    const answer = ['', row.name, row.name, row.type?.replace(/^高分子・/, ''), row.to, unit || row.reagent][mode];
     const items = mode === 2 ? diagrams : await options.allTextContents();
     const correct = items.findIndex(s => normalize(s) === normalize(answer));
     assert(correct >= 0 && new Set(items).size === items.length, label);
@@ -105,8 +107,9 @@ async function run(browser, mode, width) {
     } else if (mode <= 3) assert.deepEqual(diagrams, [row.name], label);
     else {
       assert.equal((await page.locator('.reactant-block .name-box').innerText()).trim(), row.from, label);
-      assert.equal((await page.locator('.product-block .name-box').innerText()).trim(), mode === 4 ? '?' : row.to, label);
-      assert.equal(normalize(await page.locator('.reagent-box').innerText()), mode === 4 ? normalize(row.reagent) : '?', label);
+      assert.equal((await page.locator('.product-block .name-box').innerText()).trim(), mode === 4 || unit ? '?' : row.to, label);
+      assert.equal(normalize(await page.locator('.reagent-box').innerText()), mode === 4 || unit ? normalize(condition) : '?', label);
+      if (unit) assert.deepEqual(diagrams, [row.from], label);
     }
     await checkLayout(page, label);
     const right = index % 2 === 0;
@@ -121,7 +124,7 @@ async function run(browser, mode, width) {
     } else assert.equal(normalize(await page.locator(selector + '.correct').innerText()), normalize(answer), label);
     if (mode > 3) {
       assert.equal((await page.locator('.product-block .name-box').innerText()).trim(), row.to, label);
-      assert.equal(normalize(await page.locator('.reagent-box').innerText()), normalize(row.reagent), label);
+      assert.equal(normalize(await page.locator('.reagent-box').innerText()), normalize(condition), label);
       const observation = row.to === '紫色になる';
       assert.deepEqual(await drawings(page), observation ? [row.from] : [row.from, row.to], label);
       if (observation) assert.equal(await page.locator('.product-block .label').innerText(), '観察結果');

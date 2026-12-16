@@ -43,8 +43,8 @@ test('overlap is rejected while provider runs; repeated request returns pending'
 test('session expiry, lock contention and session-start rate cap',()=>{const r=runtime();r.configure();const t=session(r);r.advance(3*3600000);assert.equal(r.post(request(t)).error,'session_expired');for(let i=0;i<10;i++)session(r);assert.equal(r.post({operation:'session'}).error,'session_limit');r.setLocked(true);assert.equal(r.post({operation:'session'}).error,'request_busy');});
 test('oversized/malformed provider response rejected without losing reservation',()=>{const r=runtime();r.configure();const t=session(r);r.hook=()=>r.response({status:'ok',conclusion:'あ'.repeat(1200),distinction:'あ'.repeat(1200),checkQuestion:'あ'.repeat(1200)});assert.equal(r.post(request(t)).error,'invalid_response');assert.equal(r.calls,1);});
 test('follow-up uses previous explanation without sending any user identity',()=>{const r=runtime();r.configure();const t=session(r);r.post(request(t));r.hook=input=>{const data=JSON.parse(input.input);assert.equal(data.history.length,1);assert.equal(data.question.id,question.id);assert(!('token' in data));assert(!('userKey' in data));return r.response();};assert(r.post({...request(t),action:'question',text:'もう少し簡単に'}).reply);});
-test('all 618 questions read from Sheets match canonical question/signature',()=>{
- const r=runtime();for(const [key,q] of bank.questions){const got=r.context.chemAiQuestion_(q.category,q.mode,q.id);assert.deepEqual(JSON.parse(JSON.stringify(got)),q,key);}assert.equal(r.sheetReads,618);
+test('all 639 questions read from Sheets match canonical question/signature',()=>{
+ const r=runtime();for(const [key,q] of bank.questions){const got=r.context.chemAiQuestion_(q.category,q.mode,q.id);assert.deepEqual(JSON.parse(JSON.stringify(got)),q,key);}assert.equal(r.sheetReads,639);
 });
 test('changing a sheet takes effect without rebuild; old screen signature is rejected',()=>{
  const r=runtime();r.configure();const d=request(session(r));

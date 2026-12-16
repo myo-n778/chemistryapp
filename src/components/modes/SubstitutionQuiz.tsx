@@ -1,3 +1,4 @@
+import { reactionCondition, reagentPrompt, repeatUnit } from '../../utils/studyQuestions';
 import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
 import { FigureViewer } from '../FigureViewer';
 import { ReactionProduct } from '../ReactionProduct';
@@ -108,6 +109,7 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
   // 名前の比較をトリミング考慮で行う（全角スペースなどにも対応）
   const cleanString = (s: string | undefined) => s ? s.replace(/[\s\u3000]+/g, '').trim() : '';
   const fromCompound = compounds.find(c => c?.name && cleanString(c.name) === cleanString(currentReaction?.from));
+  const unitQuestion = !!repeatUnit(currentReaction?.reagent || '');
   const toCompound = compounds.find(c => c?.name && cleanString(c.name) === cleanString(currentReaction?.to));
 
   const correctValue = currentReaction?.reagent;
@@ -443,13 +445,13 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
       <StudyBoard className="reaction-quiz-wrapper" onAdvance={showResult && !isFinished ? handleNext : undefined}>
         <div className="question-header">
           <div className="reaction-question-line">
-            <span className="question-text-inline">この反応の条件は？</span>
+            <span className="question-text-inline">{reagentPrompt(currentReaction.questionId, currentReaction.reagent)}</span>
           </div>
         </div>
         <div className="reaction-equation-area">
           <FigureViewer key={currentIndex} figures={[
             ...(fromCompound ? [{ label: '反応前', diagram: <StructureViewer structure={fromCompound.structure} /> }] : []),
-            ...((toCompound || currentReaction.to === '二酸化炭素')
+            ...((!unitQuestion || showResult) && (toCompound || currentReaction.to === '二酸化炭素')
               ? [{ label: '生成物', diagram: <ReactionProduct value={currentReaction.to} compound={toCompound} revealed /> }] : []),
           ]} />
           <div className="reactant-block">
@@ -460,12 +462,12 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
 
           <div className="arrow-block">
             <div className="reagent-box">
-              {!showResult ? <span className="placeholder">?</span> : <ChemicalText text={currentReaction.reagent} />}
+              {!showResult && !unitQuestion ? <span className="placeholder">?</span> : <ChemicalText text={reactionCondition(currentReaction.reagent)} />}
             </div>
             <div className="reaction-arrow">→</div>
           </div>
 
-          <ReactionProduct value={currentReaction.to} compound={toCompound} revealed />
+          <ReactionProduct value={currentReaction.to} compound={toCompound} revealed={!unitQuestion || showResult} />
         </div>
         <div className="options-container reaction-options-grid">
           {options.map((option) => {
@@ -481,7 +483,7 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
                 onClick={(e) => { e.stopPropagation(); handleAnswer(option); }}
                 disabled={showResult}
               >
-                <ChemicalText text={option} />
+                <ChemicalText text={repeatUnit(option) || option} />
                 {showCorrect && <span className="result-icon">✓</span>}
                 {showIncorrect && <span className="result-icon">✗</span>}
               </button>
@@ -491,7 +493,7 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
         {showResult && (
           <StudyResult correct={selectedAnswer === correctValue} next={handleNext}>
             <AiTutorPanel question={{ id: currentReaction.questionId || `${currentReaction.from}-${currentReaction.to}-${currentReaction.reagent}`, mode: 'substitution', category, prompt: `${currentReaction.from}から${currentReaction.to}：何をした？`, correct: currentReaction.reagent, selected: selectedAnswer || '', explanation: currentReaction.learningPoint,  }} />
-            <LearningPoint point={currentReaction.learningPoint} />
+            <LearningPoint point={currentReaction.learningPoint} reason={currentReaction.reagentDistractors?.find(d => d.text === selectedAnswer)?.reason} />
             {selectedAnswer === correctValue && currentReaction.description && (
               <details className="study-review"><summary>生成物の問題</summary>
                 <p><ChemicalText text={currentReaction.description} /></p>

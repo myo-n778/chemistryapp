@@ -349,7 +349,7 @@ async function allQuestions(b) {
   const p = await open(b);
   await choose(p,'white');
   await resize(p,320,800,2);
-  const totals = [74,74,74,32,32,78,88,40,66,60];
+  const totals = [79,79,79,32,32,78,94,40,66,60];
   let graded = 0;
   for (const [index,expected] of totals.entries()) {
     const category = index<6?'organic':'inorganic';
@@ -399,7 +399,7 @@ async function allQuestions(b) {
     await p.reload();
     await p.waitForSelector('.category-grid');
   }
-  assert.equal(graded,618);
+  assert.equal(graded,639);
   await p.close();
 }
 

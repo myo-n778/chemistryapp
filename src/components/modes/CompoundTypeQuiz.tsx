@@ -1,3 +1,5 @@
+import { classificationLabel, polymerQuestion } from '../../utils/studyQuestions';
+import { typeReason } from '../../utils/compoundHints';
 import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
 import { FigureViewer } from '../FigureViewer';
 import { useAnswerFeedback } from '../../utils/useAnswerFeedback';
@@ -30,6 +32,8 @@ interface CompoundTypeQuizProps {
 // 分類の階層を勝手に統合しない。糖・アミノ酸は高分子、エステルは油脂とは限らない。
 export const normalizeType = (type: string | undefined): string => type === '芳香族（キノン）' ? 'キノン' : (type || '').trim();
 export const typeDistractors = (type: string): string[] => {
+  const polymer = polymerQuestion(type);
+  if (polymer) return polymer.alternatives;
   if (/キノン/.test(type)) return ['芳香族炭化水素', 'フェノール類', '芳香族カルボン酸'];
   if (/糖/.test(type) && !/由来/.test(type)) return ['単糖', '二糖', '多糖'].filter(x => x !== type);
   if (/高分子/.test(type)) return ['合成高分子', '天然高分子', '単糖', '二糖'].filter(x => x !== type);
@@ -92,6 +96,7 @@ export const CompoundTypeQuiz: React.FC<CompoundTypeQuizProps> = ({ compounds, c
   }
 
   const correctType = isFinished ? '' : normalizeType(currentCompound?.type);
+  const polymer = polymerQuestion(correctType);
   const sortedTypes = useMemo(() => currentCompound
     ? shuffleLearning([normalizeType(currentCompound.type), ...typeDistractors(normalizeType(currentCompound.type))])
     : [], [currentCompound]);
@@ -407,8 +412,8 @@ export const CompoundTypeQuiz: React.FC<CompoundTypeQuizProps> = ({ compounds, c
         <StudyBoard onAdvance={showResult && !isFinished ? handleNext : undefined}>
           <div className="question-header">
             <div className="reaction-question-line">
-              <span className="question-text-inline">この化合物の分類は？</span>
-              <div className="question-name-area"><h2>{currentCompound.name}</h2></div>
+              <span className="question-text-inline">{polymer?.prompt || 'この化合物の分類は？'}</span>
+              {!polymer && <div className="question-name-area"><h2>{currentCompound.name}</h2></div>}
             </div>
             <FigureViewer key={currentIndex} figures={[{ label: '問題の構造式', diagram: <StructureViewer structure={currentCompound.structure} /> }]} />
           </div>
@@ -430,7 +435,7 @@ export const CompoundTypeQuiz: React.FC<CompoundTypeQuizProps> = ({ compounds, c
                   }}
                   disabled={showResult}
                 >
-                  <span className="option-text-small">{option}</span>
+                  <span className="option-text-small">{classificationLabel(option)}</span>
                   {showCorrect && <span className="result-icon-small">✓</span>}
                   {showIncorrect && <span className="result-icon-small">✗</span>}
                 </button>
@@ -440,7 +445,7 @@ export const CompoundTypeQuiz: React.FC<CompoundTypeQuizProps> = ({ compounds, c
           {showResult && (
             <StudyResult correct={selectedAnswer === correctType} next={handleNext}>
               <AiTutorPanel question={{ id: currentCompound.id, mode: 'compound-type', category, prompt: `${currentCompound.name}の化合物の種類は？`, correct: correctType, selected: selectedAnswer || '', explanation: currentCompound.learningPoint,  }} />
-              <LearningPoint point={currentCompound.learningPoint} />
+              <LearningPoint point={currentCompound.learningPoint} reason={typeReason(currentCompound, selectedAnswer, correctType)} />
             </StudyResult>
           )}
         </StudyBoard>
