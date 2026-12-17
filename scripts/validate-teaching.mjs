@@ -76,6 +76,11 @@ for (const c of C) {
   check('organic','compound-type',c.id,correct,alternatives,c.learningPoint,c.name+'の化合物の種類は？');
 }
 for(const r of R) {
+  // The previous screen names only ethanol, which acid hydrolysis also produces.
+  if (r.questionId==='org-r-018') {
+    assert.equal(r.reagent,'NaOH（水溶液）');
+    assert(!r.reagentDistractors.some(d=>d.text===R.find(q=>q.questionId==='org-r-017').reagent));
+  }
   const u=lib.targetUnit(r);
   if(u) {
     assert.equal(r.reagent,'付加重合');
