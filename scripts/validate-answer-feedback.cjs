@@ -73,6 +73,15 @@ async function exercise({components}) {
     const index=mode===2?buttons.findIndex(b=>Array.from(b.querySelectorAll('svg g > circle')).map(p=>
       [+p.getAttribute('cx'),+p.getAttribute('cy'),p.nextElementSibling.textContent.replace(/^CH$/,'C')].join(' ')).sort().join('/')===atoms):buttons.findIndex(b=>norm(b.textContent)===norm(display(picked.text)));
     assert(index>=0,'missing '+picked.text);
+    const coefficientBox=()=>{
+      const box=one('.missing-coefficient b'), range=document.createRange();
+      range.selectNodeContents(box);
+      const r=box.getBoundingClientRect(), text=range.getBoundingClientRect();
+      assert(range.getClientRects().length===1 && text.left>=r.left && text.right<=r.right &&
+        box.scrollHeight<=box.clientHeight+1 && box.scrollWidth<=box.clientWidth+1,'coefficient must fit on one line');
+      return [r.left,r.top,r.width,r.height].map(Math.round).join(',');
+    };
+    const blank=coefficient?coefficientBox():null;
     if(coefficient){
       assert(txt('.missing-coefficient b')==='?','mask');
       assert(!all('.reaction-terms annotation').some(a=>a.textContent.includes(coefficient+'H^+')),'hidden coefficient');
@@ -91,7 +100,10 @@ async function exercise({components}) {
       assert(txt('.correct .option-compound-name-hint')===correct,'correct diagram');
       flushSync(()=>one('.show-names-button').click());
     } else assert(norm(txt('button.correct'))===norm(display(correct)), 'correct choice');
-    if(coefficient)assert(txt('.missing-coefficient b')===coefficient,'reveal');
+    if(coefficient){
+      assert(txt('.missing-coefficient b')===coefficient,'reveal');
+      assert(coefficientBox()===blank,'coefficient moved');
+    }
     if(unit)assert(one('.product-block svg'),'product not revealed');
     const feedback=()=>norm(txt('.learning-point p'));
     assert(feedback()===norm(picked.reason),'reason '+txt('.learning-point p'));

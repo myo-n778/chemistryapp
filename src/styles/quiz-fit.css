@@ -1411,13 +1411,17 @@ body:has(.study) .quiz-correct-circle { display: none; }
 }
 #root .study .reaction-term .missing-coefficient {
   display: inline-flex;
+  flex: none;
+  white-space: nowrap;
   align-items: center;
   gap: 1px;
 }
 #root .study .missing-coefficient > b {
   display: inline-grid;
   place-items: center;
-  width: 1.45em;
+  /* Reserve both digits before revealing the coefficient, even when the formula wraps. */
+  flex: none;
+  width: 1.75em;
   height: 1.4em;
   border: 1.5px solid currentColor;
   border-radius: 4px;
