@@ -278,7 +278,7 @@
   {
     "type": "polymerization",
     "from": "プロピレン（プロペン）",
-    "reagent": "付加重合（–CH₂–CH(CH₃)–）",
+    "reagent": "付加重合",
     "to": "ポリプロピレン",
     "description": "プロピレン（プロペン）の二重結合が開いて多数の分子がつながる。生じる高分子はどれか。",
     "question_id": "org-r-024",
@@ -290,7 +290,7 @@
   {
     "type": "polymerization",
     "from": "塩化ビニル",
-    "reagent": "付加重合（–CH₂–CHCl–）",
+    "reagent": "付加重合",
     "to": "ポリ塩化ビニル（PVC）",
     "description": "塩化ビニルの二重結合が開いて多数の分子がつながる。生じる高分子はどれか。",
     "question_id": "org-r-025",
@@ -302,7 +302,7 @@
   {
     "type": "polymerization",
     "from": "スチレン",
-    "reagent": "付加重合（–CH₂–CH(C₆H₅)–）",
+    "reagent": "付加重合",
     "to": "ポリスチレン",
     "description": "スチレンの二重結合が開いて多数の分子がつながる。生じる高分子はどれか。",
     "question_id": "org-r-026",

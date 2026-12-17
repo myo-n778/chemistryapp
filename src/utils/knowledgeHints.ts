@@ -62,7 +62,7 @@ const items: Record<string, { key: number; reasons: Record<string, string> }> = 
   } },
   'org-e-013': { key: 1426607525, reasons: {
     'メタノール': 'メタノールを酸化するとHCHO。CH₃–CO– に相当する炭素の並びがない。',
-    '1-プロパノール': '1-プロパノールでは酸化後がCH₃CH₂CHO。ヨードホルム反応を示すのは2-プロパノール。',
+    '1-プロパノール': '酸化すると1-プロパノールはCH₃CH₂CHOになる。エタノールからできるCH₃CHOと違い、CH₃–CO– がない。',
     'ジエチルエーテル': 'エーテルには酸化でCH₃–CO– をつくる –CH(OH)– の部分がない。',
   } },
   'org-e-014': { key: 1165619192, reasons: {

@@ -117,7 +117,22 @@ for (const q of inorganic) {
     totals(chemical(q.reactants_tex));
     katex.renderToString(q.equation_tex, {throwOnError:true});
   } else {
-    const sides = chemical(q.equation_tex).split(/\s+(?:->|\\rightarrow|\\rightleftharpoons)\s+/);
+    const coefficient = q.b_answer.match(/^H⁺の係数 (\d+)$/u)?.[1];
+    if (coefficient) {
+      assert.match(q.b_prompt, /H⁺の係数/u);
+      assert.equal(q.equation_tex.split('?H^+').length, 2, q.question_id);
+      const candidates = [q.b_answer, ...JSON.parse(q.b_distractors_json).map(d => d.text)];
+      assert(candidates.every(value => /^H⁺の係数 \d+$/u.test(value)));
+      const balanced = candidates.filter(value => {
+        const [left, right] = chemical(q.equation_tex.replace('?H^+', value.split(' ')[1] + 'H^+')).split(' \\rightarrow ');
+        const a=totals(left), b=totals(right);
+        return [...Object.keys(a),...Object.keys(b)].every(key => a[key] === b[key]);
+      });
+      assert.deepEqual(balanced, [q.b_answer], q.question_id);
+    }
+    chemical(q.equation_tex);
+    const complete = coefficient ? q.equation_tex.replace('?H^+', coefficient + 'H^+') : q.equation_tex;
+    const sides = chemical(complete).split(/\s+(?:->|\\rightarrow|\\rightleftharpoons)\s+/);
     assert.deepEqual(sides, [chemical(q.reactants_tex), chemical(q.products_tex)], q.question_id);
     assert.deepEqual(totals(sides[0]), totals(sides[1]), q.question_id);
   }

@@ -12,7 +12,7 @@ const { outputFiles } = await build({
   stdin: { contents: [
     "export {structureReason,typeReason} from './src/utils/compoundHints';",
     "export {knowledgeReason} from './src/utils/knowledgeHints';",
-    "export {repeatUnit,polymerQuestion,reactionCondition} from './src/utils/studyQuestions';",
+    "export {repeatUnit,polymerQuestion,targetUnit,hydrogenCoefficient,completedEquation} from './src/utils/studyQuestions';",
     "export {parseExperimentCSV} from './src/utils/experimentParser';",
     "export {parseReactionCSV} from './src/utils/reactionParser';",
     "export {parseCSV,csvToCompounds} from './src/utils/csvParser';",
@@ -76,9 +76,11 @@ for (const c of C) {
   check('organic','compound-type',c.id,correct,alternatives,c.learningPoint,c.name+'の化合物の種類は？');
 }
 for(const r of R) {
-  const u=lib.repeatUnit(r.reagent);
+  const u=lib.targetUnit(r);
   if(u) {
-    assert.equal(lib.reactionCondition(r.reagent),'付加重合');
+    assert.equal(r.reagent,'付加重合');
+    assert.equal(lib.targetUnit({...r,to:'変更後'}),undefined);
+    assert.equal(lib.targetUnit({...r,reagentDistractors:[]}),undefined);
     assert.equal(new Set([u,...r.reagentDistractors.map(d=>lib.repeatUnit(d.text))].filter(Boolean)).size,4);
   }
   check('organic','reaction',r.questionId,r.to,r.productDistractors,r.learningPoint,r.from+'に'+r.reagent+'：何ができる？');
@@ -99,14 +101,15 @@ for(const q of I) {
   }
   if(q.conditions) assert(q.b_distractors.length>=2,q.id);
   if(q.b_prompt.includes('H⁺の係数')) {
-    assert(/^\d+$/.test(q.conditions),q.id);
+    const n=lib.hydrogenCoefficient(q.conditions);
+    assert(n && q.equation.includes('?H^+'),q.id);
     assert.equal(q.equation,q.equation_tex);
-    assert(q.equation.split('\\rightarrow')[0].trim().split(' + ').includes(q.conditions+'H^+'),q.id);
+    assert(lib.completedEquation(q.equation,q.conditions).split('\\rightarrow')[0].trim().split(' + ').includes(n+'H^+'),q.id);
   }
 }
 assert.equal(I.filter(q=>q.b_prompt.includes('H⁺の係数')).length,5);
 assert.equal(I.filter(q=>q.products==='反応しない').length,6);
-assert.equal(R.filter(q=>lib.repeatUnit(q.reagent)).length,3);
+assert.equal(R.filter(q=>lib.targetUnit(q)).length,3);
 assert.equal(known.size,questions.size);
 assert.equal(totals.questions,639);
 assert.equal(totals.wrong,1878);

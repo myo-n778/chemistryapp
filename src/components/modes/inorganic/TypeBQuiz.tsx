@@ -1,3 +1,4 @@
+import { hydrogenCoefficient } from '../../../utils/studyQuestions';
 import { StudyHeader, StudyResult } from '../../StudyControls';
 import { useAnswerFeedback } from '../../../utils/useAnswerFeedback';
 import { correct as showCorrectFeedback } from '../../../utils/quizFeedback';
@@ -36,7 +37,7 @@ const QuestionDisplay: React.FC<{ text: string; tex?: string; label?: string; co
         {side.split(/\s+\+\s+/).map((term, j) => (
           <div className="reaction-term" key={j}>
             {j > 0 ? <span>+</span> : i > 0 ? <span>{arrow === 'rightarrow' ? '→' : '⇌'}</span> : null}
-            {i === 0 && coefficient && term === coefficient + 'H^+' ?
+            {i === 0 && coefficient && (term === '?H^+' || term === coefficient + 'H^+') ?
               <span className="missing-coefficient">
                 <b aria-label={reveal ? undefined : '係数の空欄'}>{reveal ? coefficient : '?'}</b>
                 <TeXRenderer equation={'\\ce{H^+}'} />
@@ -151,6 +152,7 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
 
   useEffect(() => {
     if (quizSettings?.startIndex !== undefined) {
+      questionLogsRef.current = [];
       setCurrentIndex(0);
       setSelectedAnswer(null);
       resetAnswerFeedback();
@@ -424,6 +426,7 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
           total={totalAnswered}
           pointScore={pointScore}
           onRestart={() => {
+            questionLogsRef.current = [];
             setCurrentIndex(0);
             setSelectedAnswer(null);
             resetAnswerFeedback();
@@ -462,8 +465,7 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
               text={currentReaction.equation}
               tex={currentReaction.equation_tex}
               label="反応式"
-              coefficient={currentReaction.b_prompt?.includes('H⁺の係数') && /^\d+$/.test(currentReaction.conditions)
-                ? currentReaction.conditions : undefined}
+              coefficient={hydrogenCoefficient(currentReaction.conditions)}
               reveal={showResult}
             />
           </div>
@@ -484,7 +486,7 @@ export const TypeBQuiz: React.FC<TypeBQuizProps> = ({
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
               >
                 <div style={{ flex: 1, textAlign: 'left' }}>
-                  <ChoiceDisplay text={choice} />
+                  <ChoiceDisplay text={hydrogenCoefficient(choice) || choice} />
                 </div>
                 {showCorrect && <span className="result-icon" style={{ marginLeft: '8px' }}>✓</span>}
                 {showIncorrect && <span className="result-icon" style={{ marginLeft: '8px' }}>✗</span>}

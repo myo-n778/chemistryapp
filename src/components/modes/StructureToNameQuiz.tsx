@@ -286,6 +286,7 @@ export const StructureToNameQuiz: React.FC<StructureToNameQuizProps> = ({ compou
   };
 
   const handleReset = () => {
+    questionLogsRef.current = [];
     setCurrentIndex(0);
     setSelectedAnswer(null);
     resetAnswerFeedback();

@@ -1,4 +1,3 @@
-import { reactionCondition } from '../../utils/studyQuestions';
 import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
 import { FigureViewer } from '../FigureViewer';
 import { ReactionProduct } from '../ReactionProduct';
@@ -85,6 +84,7 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
   // quizSettings.startIndexが変更された時（Next押下時）に状態をリセット
   useEffect(() => {
     if (quizSettings?.startIndex !== undefined) {
+      questionLogsRef.current = [];
       setCurrentIndex(0);
       setSelectedAnswer(null);
       resetAnswerFeedback();
@@ -462,7 +462,7 @@ export const ReactionQuiz: React.FC<ReactionQuizProps> = ({ compounds, category,
 
           <div className="arrow-block">
             <div className="reagent-box">
-              <ChemicalText text={reactionCondition(currentReaction.reagent)} />
+              <ChemicalText text={currentReaction.reagent} />
             </div>
             <div className="reaction-arrow">→</div>
           </div>

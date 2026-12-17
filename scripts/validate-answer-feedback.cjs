@@ -63,18 +63,21 @@ async function exercise({components}) {
     await wait(()=>one(selector)&&!one('.study-result'),'load '+key);
     const buttons=all(selector);
     assert(buttons.length===choices.length+1,'count');
-    const picked=choices[wrongIndex], display=s=>s.replace(/^高分子・/u,'').replace(/^付加重合（(–.+–)）$/u,'$1');
+    const unit=mode===5&&{'org-r-024':'–CH₂–CH(CH₃)–','org-r-025':'–CH₂–CHCl–','org-r-026':'–CH₂–CH(C₆H₅)–'}[id];
+    const coefficient=mode===8&&correct.match(/^H⁺の係数 (\d+)$/u)?.[1];
+    const picked=choices[wrongIndex], display=s=>unit&&s===correct?unit:s.replace(/^糖鎖をもたない高分子・/u,'')
+      .replace(/^付加重合（(–.+–)）$/u,'$1').replace(/^H⁺の係数 /u,'');
     // Compare actual atom positions and labels, without assuming a shuffle order.
     const diagram=mode===2?C.find(c=>c.name===picked.text)?.structure:null;
     const atoms=diagram?.atoms.filter(a=>a.element!=='*').map(a=>[a.x,a.y,a.element].join(' ')).sort().join('/');
     const index=mode===2?buttons.findIndex(b=>Array.from(b.querySelectorAll('svg g > circle')).map(p=>
       [+p.getAttribute('cx'),+p.getAttribute('cy'),p.nextElementSibling.textContent.replace(/^CH$/,'C')].join(' ')).sort().join('/')===atoms):buttons.findIndex(b=>norm(b.textContent)===norm(display(picked.text)));
     assert(index>=0,'missing '+picked.text);
-    if(mode===8&&/^\d+$/.test(correct)){
+    if(coefficient){
       assert(txt('.missing-coefficient b')==='?','mask');
-      assert(!all('.reaction-terms annotation').some(a=>a.textContent.includes(correct+'H^+')),'hidden coefficient');
+      assert(!all('.reaction-terms annotation').some(a=>a.textContent.includes(coefficient+'H^+')),'hidden coefficient');
     }
-    if(mode===5&&correct.startsWith('付加重合（'))assert(!one('.product-block svg')&&txt('.product-block .name-box')==='?','hidden repeat unit');
+    if(unit)assert(!one('.product-block svg')&&txt('.product-block .name-box')==='?','hidden repeat unit');
     if(mode===3&&[60,61,62,63,64,65,66,67,68,69,70,79].includes(+id))assert(!one('.question-name-area'),'hidden name');
     const before=snap();
     flushSync(()=>buttons[index].click());
@@ -88,8 +91,8 @@ async function exercise({components}) {
       assert(txt('.correct .option-compound-name-hint')===correct,'correct diagram');
       flushSync(()=>one('.show-names-button').click());
     } else assert(norm(txt('button.correct'))===norm(display(correct)), 'correct choice');
-    if(mode===8&&/^\d+$/.test(correct))assert(txt('.missing-coefficient b')===correct,'reveal');
-    if(mode===5&&correct.startsWith('付加重合（'))assert(one('.product-block svg'),'product not revealed');
+    if(coefficient)assert(txt('.missing-coefficient b')===coefficient,'reveal');
+    if(unit)assert(one('.product-block svg'),'product not revealed');
     const feedback=()=>norm(txt('.learning-point p'));
     assert(feedback()===norm(picked.reason),'reason '+txt('.learning-point p'));
     assert(!one('.ai-tutor-body'),'unexpected request');
@@ -117,6 +120,12 @@ async function exercise({components}) {
     flushSync(()=>toggles[0].click());
     assert(feedback()===norm(picked.reason)&&snap()===before,'second toggle');
     assert(one('.ai-tutor')?.dataset.questionId===id&&!one('.ai-tutor-body'),'advance');
+    if(coefficient) {
+      flushSync(()=>one('.equation-toggle').click());
+      const full=all('.inorganic-detail .katex annotation').map(a=>a.textContent).join('');
+      assert(full.includes(coefficient+'H^+')&&!full.includes('?H^+'),'solved equation');
+      flushSync(()=>one('.equation-toggle').click());
+    }
     if(send){
       const number=window.testPosts.length;
       flushSync(()=>one('.ai-tutor-toggle').click());

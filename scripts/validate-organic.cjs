@@ -94,9 +94,9 @@ async function run(browser, mode, width) {
     await options.first().waitFor();
     assert.match(await page.locator('.progress-text').innerText(), new RegExp((index + 1) + ' / ' + rows.length + '$'));
     const diagrams = await drawings(page);
-    const unit = row.reagent?.match(/^付加重合（(–.+–)）$/u)?.[1];
+    const unit = {'org-r-024':'–CH₂–CH(CH₃)–','org-r-025':'–CH₂–CHCl–','org-r-026':'–CH₂–CH(C₆H₅)–'}[row.question_id];
     const condition = unit ? '付加重合' : row.reagent;
-    const answer = ['', row.name, row.name, row.type?.replace(/^高分子・/, ''), row.to, unit || row.reagent][mode];
+    const answer = ['', row.name, row.name, row.type?.replace(/^糖鎖をもたない高分子・/, ''), row.to, unit || row.reagent][mode];
     const items = mode === 2 ? diagrams : await options.allTextContents();
     const correct = items.findIndex(s => normalize(s) === normalize(answer));
     assert(correct >= 0 && new Set(items).size === items.length, label);

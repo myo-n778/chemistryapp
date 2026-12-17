@@ -149,6 +149,7 @@ export const TypeAQuiz: React.FC<TypeAQuizProps> = ({
 
   useEffect(() => {
     if (quizSettings?.startIndex !== undefined) {
+      questionLogsRef.current = [];
       setCurrentIndex(0);
       setSelectedAnswer(null);
       resetAnswerFeedback();
@@ -423,6 +424,7 @@ export const TypeAQuiz: React.FC<TypeAQuizProps> = ({
           total={totalAnswered}
           pointScore={pointScore}
           onRestart={() => {
+            questionLogsRef.current = [];
             setCurrentIndex(0);
             setSelectedAnswer(null);
             resetAnswerFeedback();

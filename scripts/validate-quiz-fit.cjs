@@ -127,6 +127,18 @@ async function verify(browser, width, height, mode, theme, size, wrong = false) 
     await choice.evaluate(el => el.click());
     await p.waitForTimeout(800);
     assert.deepEqual(await geometry(p, true), before);
+    if (mode === 1) {
+      await p.evaluate(() => {
+        document.activeElement?.blur();
+        window.getSelection().selectAllChildren(document.querySelector('.learning-point p'));
+      });
+      await p.keyboard.press('Enter');
+      await p.keyboard.press('Space');
+      assert.equal(await p.locator('.progress-text').innerText(), number);
+      assert.equal(await p.locator('.study-result').count(), 1);
+      await p.evaluate(() => window.getSelection().removeAllRanges());
+      await p.evaluate(() => window.scrollTo(0,0));
+    }
     if (mode === 2) {
       await p.locator('.show-names-button').press('Enter');
       assert.equal(await p.locator('.option-compound-name-hint').count(), await buttons.count());

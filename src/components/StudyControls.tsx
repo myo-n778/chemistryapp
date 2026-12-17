@@ -61,6 +61,7 @@ export function StudyResult({ correct, next, children, extra, inorganic = false 
     const advance = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey ||
         event.altKey || event.metaKey || event.shiftKey ||
+        !window.getSelection()?.isCollapsed || (window.visualViewport?.scale ?? 1) > 1.01 ||
         (event.key !== 'Enter' && event.key !== ' ') ||
         (event.target instanceof Element && event.target.closest(interactive)) ||
         document.querySelector('dialog[open],.quiz-summary-overlay')) return;

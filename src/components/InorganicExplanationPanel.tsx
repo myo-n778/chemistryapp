@@ -1,3 +1,4 @@
+import { completedEquation } from '../utils/studyQuestions';
 import { ChoiceDisplay } from './ChoiceDisplay';
 import { LearningPoint } from './LearningPoint';
 import React, { useId } from 'react';
@@ -65,11 +66,11 @@ export const InorganicExplanationPanel: React.FC<InorganicExplanationPanelProps>
               <div className="explanation-content-inline">
                 {showEquationTeX && reaction.equation_tex ? (
                   <TeXRenderer
-                    equation={reaction.equation_tex}
+                    equation={completedEquation(reaction.equation_tex, reaction.conditions)}
                     displayMode={true}
                   />
                 ) : (
-                  <RenderMaybeTeX value={reaction.equation} displayMode={true} />
+                  <RenderMaybeTeX value={completedEquation(reaction.equation, reaction.conditions)} displayMode={true} />
                 )}
               </div>
             </div>

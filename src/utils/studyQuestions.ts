@@ -1,14 +1,34 @@
-// 前の問題データを読み込んだままの場合は従来の問い方を保つ。
+import type { ReactionCSVRow } from './reactionParser';
+
+export function hydrogenCoefficient(value?: string): string | undefined {
+  return value?.match(/^H⁺の係数 (\d+)$/u)?.[1];
+}
+
+export function completedEquation(equation: string, answer?: string) {
+  const n = hydrogenCoefficient(answer);
+  return n ? equation.replace('?H^+', n + 'H^+') : equation;
+}
+
+const units = {
+  'org-r-024': ['プロピレン（プロペン）', 'ポリプロピレン', '–CH₂–CH(CH₃)–'],
+  'org-r-025': ['塩化ビニル', 'ポリ塩化ビニル（PVC）', '–CH₂–CHCl–'],
+  'org-r-026': ['スチレン', 'ポリスチレン', '–CH₂–CH(C₆H₅)–'],
+} as const;
 export function repeatUnit(condition: string): string | undefined {
   return condition.match(/^付加重合（(–.+–)）$/u)?.[1];
 }
 
-export function reactionCondition(condition: string): string {
-  return repeatUnit(condition) ? '付加重合' : condition;
+// The reagent is shared by modes 4 and 5. Keep the product out of the
+// condition, and switch mode 5 only when all its alternatives are units.
+export function targetUnit(row?: ReactionCSVRow): string | undefined {
+  const entry = units[row?.questionId as keyof typeof units];
+  if (!row || !entry || row.reagent !== '付加重合' || row.from !== entry[0] || row.to !== entry[1]) return;
+  const options = row.reagentDistractors?.map(d => repeatUnit(d.text));
+  if (options?.length === 3 && options.every(Boolean) && new Set([...options,entry[2]]).size === 4) return entry[2];
 }
 
-export function reagentPrompt(id: string | undefined, condition: string): string {
-  if (repeatUnit(condition)) return '付加重合でできる繰り返し単位は？';
+export function reagentPrompt(id: string | undefined, unit?: string): string {
+  if (unit) return '付加重合でできる繰り返し単位は？';
   if (id === 'org-r-017') return '酢酸とエタノールを得る条件は？';
   if (id === 'org-r-018') return 'エタノールと酢酸ナトリウムを得る条件は？';
   return 'この反応の条件は？';
@@ -29,8 +49,8 @@ const groups: Record<keyof typeof features, (keyof typeof features)[]> = {
   70: [79], 79: [70],
 };
 
-// 旧画面も「高分子」として読み込める値を配信する。質問の照合には配信値をそのまま使う。
-const prefix = '高分子・';
+// 旧画面では糖類と区別する設問。配信値を採点と質問の照合に使う。
+const prefix = '糖鎖をもたない高分子・';
 export const classificationLabel = (type: string) => type.startsWith(prefix) ? type.slice(prefix.length) : type;
 
 export function polymerQuestion(type: string) {

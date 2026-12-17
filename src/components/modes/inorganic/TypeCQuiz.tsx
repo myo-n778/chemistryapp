@@ -168,6 +168,7 @@ export const TypeCQuiz: React.FC<TypeCQuizProps> = ({
 
   useEffect(() => {
     if (quizSettings?.startIndex !== undefined) {
+      questionLogsRef.current = [];
       setCurrentIndex(0);
       setSelectedAnswer(null);
       resetAnswerFeedback();

@@ -416,6 +416,7 @@ export const ExperimentQuiz: React.FC<ExperimentQuizProps> = ({ experiments, cat
         total={totalAnswered}
         pointScore={pointScore}
         onRestart={() => {
+          questionLogsRef.current = [];
           setCurrentIndex(0);
           setSelectedAnswer(null);
           resetAnswerFeedback();

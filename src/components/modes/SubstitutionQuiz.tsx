@@ -1,4 +1,4 @@
-import { reactionCondition, reagentPrompt, repeatUnit } from '../../utils/studyQuestions';
+import { targetUnit, reagentPrompt, repeatUnit } from '../../utils/studyQuestions';
 import { StudyHeader, StudyResult, StudyBoard } from '../StudyControls';
 import { FigureViewer } from '../FigureViewer';
 import { ReactionProduct } from '../ReactionProduct';
@@ -109,7 +109,7 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
   // 名前の比較をトリミング考慮で行う（全角スペースなどにも対応）
   const cleanString = (s: string | undefined) => s ? s.replace(/[\s\u3000]+/g, '').trim() : '';
   const fromCompound = compounds.find(c => c?.name && cleanString(c.name) === cleanString(currentReaction?.from));
-  const unitQuestion = !!repeatUnit(currentReaction?.reagent || '');
+  const unitQuestion = targetUnit(currentReaction);
   const toCompound = compounds.find(c => c?.name && cleanString(c.name) === cleanString(currentReaction?.to));
 
   const correctValue = currentReaction?.reagent;
@@ -445,7 +445,7 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
       <StudyBoard className="reaction-quiz-wrapper" onAdvance={showResult && !isFinished ? handleNext : undefined}>
         <div className="question-header">
           <div className="reaction-question-line">
-            <span className="question-text-inline">{reagentPrompt(currentReaction.questionId, currentReaction.reagent)}</span>
+            <span className="question-text-inline">{reagentPrompt(currentReaction.questionId, unitQuestion)}</span>
           </div>
         </div>
         <div className="reaction-equation-area">
@@ -462,7 +462,7 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
 
           <div className="arrow-block">
             <div className="reagent-box">
-              {!showResult && !unitQuestion ? <span className="placeholder">?</span> : <ChemicalText text={reactionCondition(currentReaction.reagent)} />}
+              {!showResult && !unitQuestion ? <span className="placeholder">?</span> : <ChemicalText text={currentReaction.reagent} />}
             </div>
             <div className="reaction-arrow">→</div>
           </div>
@@ -483,7 +483,7 @@ export const SubstitutionQuiz: React.FC<SubstitutionQuizProps> = ({ compounds, c
                 onClick={(e) => { e.stopPropagation(); handleAnswer(option); }}
                 disabled={showResult}
               >
-                <ChemicalText text={repeatUnit(option) || option} />
+                <ChemicalText text={unitQuestion ? (isCorrect ? unitQuestion : repeatUnit(option)!) : option} />
                 {showCorrect && <span className="result-icon">✓</span>}
                 {showIncorrect && <span className="result-icon">✗</span>}
               </button>
